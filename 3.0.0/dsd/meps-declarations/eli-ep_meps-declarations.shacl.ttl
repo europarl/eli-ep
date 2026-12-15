@@ -1,0 +1,683 @@
+@prefix adms:                <http://www.w3.org/ns/adms#> .
+@prefix api:                 <https://data.europarl.europa.eu/def/api#> .
+@prefix daci-core:           <https://data.europarl.europa.eu/def/daci-core#> .
+@prefix daci-format:         <https://data.europarl.europa.eu/def/daci-format#> .
+@prefix daci-lg:             <https://data.europarl.europa.eu/def/daci-lg#> .
+@prefix dc:                  <http://purl.org/dc/elements/1.1/> .
+@prefix dcat:                <http://www.w3.org/ns/dcat#> .
+@prefix dcterms:             <http://purl.org/dc/terms/> .
+@prefix doap:                <http://usefulinc.com/ns/doap#> .
+@prefix eli:                 <http://data.europa.eu/eli/ontology#> .
+@prefix eli-dl:              <http://data.europa.eu/eli/eli-draft-legislation-ontology#> .
+@prefix eli-ep:              <https://data.europarl.europa.eu/def/eli-ep#> .
+@prefix ep-activities:       <https://data.europarl.europa.eu/def/ep-activities/> .
+@prefix ep-decision-methods: <https://data.europarl.europa.eu/def/ep-decision-methods/> .
+@prefix ep-doc:              <https://data.europarl.europa.eu/eli/dl/doc/> .
+@prefix ep-document-types:   <https://data.europarl.europa.eu/def/ep-document-types/> .
+@prefix ep-entities:         <https://data.europarl.europa.eu/def/ep-entities/> .
+@prefix ep-event:            <https://data.europarl.europa.eu/eli/dl/event/> .
+@prefix ep-org:              <https://data.europarl.europa.eu/org/> .
+@prefix ep-person:           <https://data.europarl.europa.eu/person/> .
+@prefix ep-proc:             <https://data.europarl.europa.eu/eli/dl/proc/> .
+@prefix ep-procedure-types:  <https://data.europarl.europa.eu/def/ep-procedure-types/> .
+@prefix ep-roles:            <https://data.europarl.europa.eu/def/ep-roles/> .
+@prefix ep-statuses:         <https://data.europarl.europa.eu/def/ep-statuses/> .
+@prefix epvoc:               <https://data.europarl.europa.eu/def/epvoc#> .
+@prefix euvoc:               <http://publications.europa.eu/ontology/euvoc#> .
+@prefix file-status:         <http://publications.europa.eu/resource/authority/file-status/> .
+@prefix file-type:           <http://publications.europa.eu/resource/authority/file-type/> .
+@prefix foaf:                <http://xmlns.com/foaf/0.1/> .
+@prefix iana:                <https://www.iana.org/assignments/media-types/application/> .
+@prefix language:            <http://publications.europa.eu/resource/authority/language/> .
+@prefix locn:                <http://www.w3.org/ns/locn#> .
+@prefix meps-decl:           <https://data.europarl.europa.eu/def/meps-declarations#> .
+@prefix org:                 <http://www.w3.org/ns/org#> .
+@prefix owl:                 <http://www.w3.org/2002/07/owl#> .
+@prefix person:              <http://www.w3.org/ns/person#> .
+@prefix place:               <http://publications.europa.eu/resource/authority/place/> .
+@prefix procedure-phase:     <http://publications.europa.eu/resource/authority/procedure-phase/> .
+@prefix prov:                <http://www.w3.org/ns/prov#> .
+@prefix qb:                  <http://purl.org/linked-data/cube#> .
+@prefix rdf:                 <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:                <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema:              <http://schema.org/> .
+@prefix sh:                  <http://www.w3.org/ns/shacl#> .
+@prefix shacl-ep:            <https://data.europarl.europa.eu/def/shacl-ep#> .
+@prefix shacl-play:          <https://shacl-play.sparna.fr/ontology#> .
+@prefix shui:                <http://www.w3.org/ns/shacl-ui#> .
+@prefix site:                <http://publications.europa.eu/resource/authority/site/> .
+@prefix skos:                <http://www.w3.org/2004/02/skos/core#> .
+@prefix skosthes:            <http://purl.org/iso25964/skos-thes#> .
+@prefix skosxl:              <http://www.w3.org/2008/05/skos-xl#> .
+@prefix subdivision:         <http://publications.europa.eu/resource/authority/subdivision/> .
+@prefix vann:                <http://purl.org/vocab/vann/> .
+@prefix vcard:               <http://www.w3.org/2006/vcard/ns#> .
+@prefix xls2rdf:             <https://xls2rdf.sparna.fr/vocabulary#> .
+@prefix xsd:                 <http://www.w3.org/2001/XMLSchema#> .
+
+meps-decl:Participation
+        rdf:type              sh:NodeShape ;
+        owl:versionInfo       "3.0.0" ;
+        skos:example          "https://data.europarl.europa.eu/eli/dl/participation/DCI-197491-2024-07-19-123456-AUTHOR" ;
+        sh:closed             true ;
+        sh:ignoredProperties  ( rdf:type ) ;
+        sh:minCount           1 ;
+        sh:node               shacl-ep:Participation-Person-Work-DCI-Node ;
+        sh:nodeKind           sh:IRI ;
+        sh:order              2 ;
+        sh:property           meps-decl:Participation_politicalGroup , meps-decl:Participation_inCapacityOf , meps-decl:Participation_activity_id , meps-decl:Participation_had_participant_person , meps-decl:Participation_type , meps-decl:Participation_participation_role , meps-decl:Participation_activity_date , meps-decl:Participation_parliamentary_term ;
+        sh:targetClass        eli-dl:Participation .
+
+meps-decl:Expression_type
+        owl:versionInfo  "3.0.0" ;
+        sh:in            [ rdf:type   rdf:List ;
+                           rdf:first  eli:Expression ;
+                           rdf:rest   ()
+                         ] ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "type"@en ;
+        sh:nodeKind      sh:IRI ;
+        sh:path          rdf:type ;
+        epvoc:variant    daci-lg:Expression_type .
+
+meps-decl:ForeseenCapacity_capacityOrganization
+        owl:versionInfo  "2.5.0" ;
+        skos:example     "https://data.europarl.europa.eu/org/IMCO" ;
+        sh:maxCount      1 ;
+        sh:minCount      0 ;
+        sh:name          "capacity organization"@en ;
+        sh:node          shacl-ep:Organization-Node ;
+        sh:nodeKind      sh:IRI ;
+        sh:path          epvoc:capacityOrganization ;
+        epvoc:variant    daci-core:ForeseenCapacity-DCI_capacityOrganization .
+
+meps-decl:Participation_parliamentary_term
+        owl:versionInfo  "3.0.0" ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "parliamentary term"@en ;
+        sh:node          shacl-ep:ParliamentaryTerm-Node ;
+        sh:nodeKind      sh:IRI ;
+        sh:path          eli-dl:parliamentary_term .
+
+meps-decl:Expression_is_embodied_by
+        owl:versionInfo  "2.5.0" ;
+        skos:example     "https://data.europarl.europa.eu/eli/dl/doc/DCI-197491-2024-07-19-123456/en/pdf" ;
+        sh:minCount      1 ;
+        sh:name          "is embodied by"@en ;
+        sh:node          meps-decl:Manifestation ;
+        sh:nodeKind      sh:IRI ;
+        sh:path          eli:is_embodied_by ;
+        epvoc:variant    daci-format:Expression_is_embodied_by .
+
+meps-decl:ForeseenCapacity_capacityActivityLabel
+        owl:versionInfo  "2.5.0" ;
+        sh:datatype      xsd:string ;
+        sh:description   "Parliamentary Procedure Specification (free text)"@en ;
+        sh:maxCount      1 ;
+        sh:minCount      0 ;
+        sh:name          "capacity activity label"@en ;
+        sh:nodeKind      sh:Literal ;
+        sh:path          epvoc:capacityActivityLabel ;
+        epvoc:variant    daci-core:ForeseenCapacity-DCI_capacityActivityLabel .
+
+meps-decl:Manifestation_byteSize
+        owl:versionInfo  "2.5.0" ;
+        skos:example     "59254" ;
+        sh:datatype      xsd:long ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "byte size"@en ;
+        sh:nodeKind      sh:Literal ;
+        sh:path          epvoc:byteSize ;
+        epvoc:variant    daci-format:Manifestation_byteSize .
+
+meps-decl:Expression_language
+        owl:versionInfo  "2.5.0" ;
+        skos:example     "http://publications.europa.eu/resource/authority/language/ITA" ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "language"@en ;
+        sh:node          shacl-ep:LinguisticSystem-Node ;
+        sh:nodeKind      sh:IRI ;
+        sh:path          eli:language ;
+        epvoc:variant    daci-lg:Expression_language .
+
+meps-decl:Work-DCI_identifier
+        owl:versionInfo    "2.5.0" ;
+        skos:example       "DCI-197491-2024-07-19-123456" ;
+        sh:datatype        xsd:string ;
+        sh:maxCount        1 ;
+        sh:minCount        1 ;
+        sh:name            "identifier"@en ;
+        sh:node            shacl-ep:identifier-Work-DCI-Node ;
+        sh:nodeKind        sh:Literal ;
+        sh:path            dcterms:identifier ;
+        shui:propertyRole  shui:IDRole ;
+        epvoc:variant      daci-core:Work-DCI_identifier .
+
+meps-decl:Work-DCI_notation_providerId
+        owl:versionInfo         "3.0.0" ;
+        skos:example            "123456" ;
+        sh:name                 "data provider identifier"@en ;
+        sh:nodeKind             sh:Literal ;
+        sh:path                 skos:notation ;
+        sh:qualifiedMaxCount    1 ;
+        sh:qualifiedMinCount    1 ;
+        sh:qualifiedValueShape  shacl-ep:providerId-Node ;
+        epvoc:variant           daci-core:Work-DCI_notation_providerId .
+
+meps-decl:Manifestation_media_type
+        owl:versionInfo  "3.0.0" ;
+        sh:in            [ rdf:type   rdf:List ;
+                           rdf:first  iana:pdf ;
+                           rdf:rest   ()
+                         ] ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "format"@en ;
+        sh:node          shacl-ep:MediaType-Node ;
+        sh:nodeKind      sh:IRI ;
+        sh:path          eli:media_type ;
+        epvoc:variant    daci-format:Manifestation_media_type .
+
+meps-decl:  rdf:type             adms:Asset , owl:Ontology , sh:ShapesGraph ;
+        rdfs:label               "MEPs declarations"@en ;
+        dc:type                  "DUMP" , "API" ;
+        dcterms:conformsTo       <https://www.w3.org/TR/shacl> ;
+        dcterms:created          "2025-04-10"^^xsd:date ;
+        dcterms:creator          <https://publications.europa.eu/resource/authority/corporate-body/EP> ;
+        dcterms:dateCopyrighted  "2025"^^xsd:gYear ;
+        dcterms:description      "MEPs declarations dataset description"@en ;
+        dcterms:license          <https://creativecommons.org/licenses/by/4.0/> ;
+        dcterms:modified         "2026-09-16T00:00:00.000Z"^^xsd:dateTime ;
+        dcterms:publisher        <https://publications.europa.eu/resource/authority/corporate-body/EP> ;
+        dcterms:rigthsHolder     <https://publications.europa.eu/resource/authority/corporate-body/EURUN> ;
+        dcterms:title            "MEPs declarations dataset description"@en ;
+        dcterms:type             <https://publications.europa.eu/resource/authority/dataset-type/DSCRP_SERV> ;
+        owl:imports              <https://data.europarl.europa.eu/def/shacl-ep> ;
+        owl:versionIRI           meps-decl: ;
+        owl:versionInfo          "3.0.0" ;
+        adms:status              <http://publications.europa.eu/resource/dataset/dataset-status/DEVELOP> ;
+        adms:versionNotes        "3.0.0 - 2026-09-16 - 2025-09\n- (info) improve template: add shacl-play:isRootOf\n- (info) add BASE prefix\n- (new) epvoc:relatedToProcess replace eli:refers_to\n- (info) add min/maxCount to classes\n- (info) move values from sh:hasValue to sh:in\n- (info) improve constraints\n- (bug) pattern \".*\" -> \".+\" => \"is_exemplified_by\" \"sh:node = shacl-ep:IsExemplifiedBy-Node\"\n- (rfc) add sh:node (remove pattern) for \"eli:is_exemplified_by\"\n- (rfc) remove patterns from \"other shapes\" (as linked to shacl-ep)\n- (rfc) change xsd:string to xsd:integer for epvoc:identifierYear\n- (new) add eli-dl:activity_date, eli-dl:parliamentary_term and epvoc:politicalGroup for meps-decl:Participation and meps-decl:ForeseenCapacity\n- (new) add dcterms:alternative for meps-decl:Work-DCI\n\n2.5.0 - 2025-06-06 - 2025-04-22\n- (rfc) epvoc:absenceOfConflict changed to epvoc:awarenessOfConflict\n- (rfc) change cardinality for eli:refers_to to manage multiple procedures (test case: DCI-197469-2023-11-28-326883)\n- (rfc) correct sh:pattern for meps-decl:Expression, meps-decl:Manifestation\n- minor correction. notation dossier cardinality, notation provider uri.\n- pattern correction of distribution and expression id\n- change cardinality of capacityOrganization 0,1 instead of 1,1\n- (rfc) epvoc:conflictDescription changed to xsd:string\n- (info) minor improvements\n- (info) rename prefix as this file will not be used only for DACI documents\n- (info) make it clear what the target is\n\n2.5.0 - 2025-04-10\ncreation"@en ;
+        dcat:distribution        [ dcterms:format    <https://www.iana.org/assignments/media-types/text/turtle> ;
+                                   dcat:downloadURL  <https://europarl.github.io/eli-ep/3.0.0/dsd/meps-declarations/eli-ep_meps-declarations.shacl.ttl>
+                                 ] .
+
+meps-decl:ForeseenCapacity
+        rdf:type              sh:NodeShape ;
+        owl:versionInfo       "3.0.0" ;
+        skos:example          "https://data.europarl.europa.eu/eli/dl/capacity/DCI-197491-2024-07-19-123456-AUTHOR" ;
+        sh:closed             true ;
+        sh:ignoredProperties  ( rdf:type ) ;
+        sh:minCount           1 ;
+        sh:node               shacl-ep:ForeseenCapacity-Work-DCI-Node ;
+        sh:nodeKind           sh:IRI ;
+        sh:order              3 ;
+        sh:property           meps-decl:ForeseenCapacity_capacityPerson , meps-decl:ForeseenCapacity_parliamentary_term , meps-decl:ForeseenCapacity_activity_id , meps-decl:ForeseenCapacity_capacityRole , meps-decl:ForeseenCapacity_type , meps-decl:ForeseenCapacity_politicalGroup , meps-decl:ForeseenCapacity_capacityActivityLabel , meps-decl:ForeseenCapacity_activity_date , meps-decl:ForeseenCapacity_capacityOrganization , meps-decl:ForeseenCapacity_capacityActivity ;
+        sh:sparql             meps-decl:Constraint-Process ;
+        sh:targetClass        epvoc:ForeseenCapacity .
+
+meps-decl:ForeseenCapacity_parliamentary_term
+        owl:versionInfo  "3.0.0" ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "parliamentary term"@en ;
+        sh:node          shacl-ep:ParliamentaryTerm-Node ;
+        sh:nodeKind      sh:IRI ;
+        sh:path          eli-dl:parliamentary_term .
+
+meps-decl:ForeseenCapacity_politicalGroup
+        owl:versionInfo  "3.0.0" ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "political group"@en ;
+        sh:node          shacl-ep:Organization-PoliticalGroup-Node ;
+        sh:nodeKind      sh:IRI ;
+        sh:path          epvoc:politicalGroup .
+
+meps-decl:Participation_had_participant_person
+        owl:versionInfo  "3.0.0" ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "had participant person"@en ;
+        sh:node          shacl-ep:Person-MEP-Node ;
+        sh:nodeKind      sh:IRI ;
+        sh:path          eli-dl:had_participant_person ;
+        epvoc:variant    daci-core:Participation-DCI_had_participant_person .
+
+meps-decl:Expression_title
+        owl:versionInfo  "2.5.0" ;
+        skos:example     "Declaration on awareness of conflicts of interest - Peter AGIUS - Shadow rapporteur - Committee on Petitions - 2024-09-10" ;
+        sh:datatype      rdf:langString ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "title"@en ;
+        sh:nodeKind      sh:Literal ;
+        sh:path          eli:title ;
+        epvoc:variant    daci-lg:Expression_title .
+
+meps-decl:Work-DCI_relatedToProcess
+        owl:versionInfo  "2.5.0" ;
+        sh:minCount      0 ;
+        sh:name          "related to process"@en ;
+        sh:node          shacl-ep:Process-Node ;
+        sh:nodeKind      sh:IRI ;
+        sh:path          epvoc:relatedToProcess ;
+        epvoc:variant    daci-core:Work-DCI_relatedToProcess .
+
+meps-decl:Work-DCI_conflictDescription
+        owl:versionInfo  "2.5.0" ;
+        sh:datatype      xsd:string ;
+        sh:description   "Present only is absenceOfConflict is false."@en ;
+        sh:maxCount      1 ;
+        sh:minCount      0 ;
+        sh:name          "conflict description"@en ;
+        sh:nodeKind      sh:Literal ;
+        sh:path          epvoc:conflictDescription ;
+        epvoc:variant    daci-core:Work-DCI_conflictDescription .
+
+meps-decl:Participation_type
+        owl:versionInfo  "3.0.0" ;
+        sh:in            [ rdf:type   rdf:List ;
+                           rdf:first  eli-dl:Participation ;
+                           rdf:rest   ()
+                         ] ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "type"@en ;
+        sh:nodeKind      sh:IRI ;
+        sh:path          rdf:type ;
+        epvoc:variant    daci-core:Participation-DCI_type .
+
+meps-decl:Work-DCI_inversePath_previousVersion
+        owl:versionInfo  "2.5.0" ;
+        sh:minCount      0 ;
+        sh:name          "inverse previous version"@en ;
+        sh:node          shacl-ep:Work-DCI-Node ;
+        sh:nodeKind      sh:IRI ;
+        sh:path          [ sh:inversePath  dcat:previousVersion ] ;
+        epvoc:variant    daci-core:Work-DCI_inversePath_previousVersion .
+
+meps-decl:ForeseenCapacity_type
+        owl:versionInfo  "3.0.0" ;
+        sh:in            [ rdf:type   rdf:List ;
+                           rdf:first  epvoc:ForeseenCapacity ;
+                           rdf:rest   ()
+                         ] ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "type"@en ;
+        sh:nodeKind      sh:IRI ;
+        sh:path          rdf:type ;
+        epvoc:variant    daci-core:ForeseenCapacity-DCI_type .
+
+meps-decl:Manifestation_issued
+        owl:versionInfo  "2.5.0" ;
+        skos:example     "2024-01-19T13:35:07.000+01:00" ;
+        sh:datatype      xsd:dateTime ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "issued"@en ;
+        sh:node          shacl-ep:dateTimeEP-TimeZone-Node ;
+        sh:nodeKind      sh:Literal ;
+        sh:path          dcterms:issued ;
+        epvoc:variant    daci-format:Manifestation_issued .
+
+meps-decl:Work-DCI  rdf:type  sh:NodeShape ;
+        rdfs:comment          "This node shape represents a subset of eli:Work"@en ;
+        owl:versionInfo       "3.0.0" ;
+        skos:example          "https://data.europarl.europa.eu/eli/dl/doc/DCI-256902-2025-10-27-502107" ;
+        sh:closed             true ;
+        sh:ignoredProperties  ( rdf:type ) ;
+        sh:minCount           1 ;
+        sh:node               shacl-ep:Work-DCI-Node ;
+        sh:order              1 ;
+        sh:property           meps-decl:Work-DCI_label , meps-decl:Work-DCI_inversePath_previousVersion , meps-decl:Work-DCI_alternative , meps-decl:Work-DCI_awarenessOfConflict , meps-decl:Work-DCI_work_type , meps-decl:Work-DCI_type , meps-decl:Work-DCI_is_realized_by , meps-decl:Work-DCI_identifierYear , meps-decl:Work-DCI_conflictDescription , meps-decl:Work-DCI_notation_providerId , meps-decl:Work-DCI_publisher , meps-decl:Work-DCI_date_document , meps-decl:Work-DCI_parliamentary_term , meps-decl:Work-DCI_relatedToProcess , meps-decl:Work-DCI_workHadParticipation , meps-decl:Work-DCI_notation_dossierId , meps-decl:Work-DCI_title , meps-decl:Work-DCI_previousVersion , meps-decl:Work-DCI_identifier ;
+        sh:sparql             shacl-ep:Constraint-URI-identifier ;
+        sh:target             meps-decl:Work-DCI-target ;
+        shacl-play:isRootOf   meps-decl: .
+
+meps-decl:Participation_activity_id
+        owl:versionInfo    "3.0.0" ;
+        sh:datatype        xsd:string ;
+        sh:maxCount        1 ;
+        sh:minCount        0 ;
+        sh:name            "activity id"@en ;
+        sh:nodeKind        sh:Literal ;
+        sh:path            eli-dl:activity_id ;
+        sh:pattern         "^(?<participationId>.+)$" ;
+        shui:propertyRole  shui:IDRole .
+
+meps-decl:Work-DCI_workHadParticipation
+        owl:versionInfo  "2.5.0" ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "work had participation"@en ;
+        sh:node          meps-decl:Participation ;
+        sh:nodeKind      sh:IRI ;
+        sh:path          epvoc:workHadParticipation ;
+        epvoc:variant    daci-core:Work-DCI_workHadParticipation .
+
+meps-decl:ForeseenCapacity_capacityRole
+        owl:versionInfo  "3.0.0" ;
+        sh:in            [ rdf:type   rdf:List ;
+                           rdf:first  ep-roles:PRESIDENT_VICE ;
+                           rdf:rest   ( ep-roles:QUAESTOR ep-roles:CHAIR_COMMITTEE ep-roles:CHAIR_VICE_COMMITTEE ep-roles:RAPPORTEUR ep-roles:RAPPORTEUR_OPINION ep-roles:RAPPORTEUR_SHADOW_REPORT ep-roles:RAPPORTEUR_SHADOW_OPINION ep-roles:MEMBER_NEGOTIATION_INTERINSTITUTIONAL ep-roles:CHAIR_DELEGATION ep-roles:CHAIR_VICE_DELEGATION ep-roles:MEMBER_DELEGATION_OFFICIAL )
+                         ] ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "capacity role"@en ;
+        sh:node          shacl-ep:Role-Node ;
+        sh:nodeKind      sh:IRI ;
+        sh:path          epvoc:capacityRole ;
+        epvoc:variant    daci-core:ForeseenCapacity-DCI_capacityRole .
+
+meps-decl:Participation_inCapacityOf
+        owl:versionInfo  "2.5.0" ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "in capacity of"@en ;
+        sh:node          meps-decl:ForeseenCapacity ;
+        sh:nodeKind      sh:IRI ;
+        sh:path          epvoc:inCapacityOf ;
+        epvoc:variant    daci-core:Participation-DCI_inCapacityOf .
+
+meps-decl:Work-DCI-target
+        sh:select  "PREFIX eli: <http://data.europa.eu/eli/ontology#>\nPREFIX dcterms: <http://purl.org/dc/terms/>\nSELECT ?this\nWHERE {\n ?this eli:work_type <https://data.europarl.europa.eu/def/ep-document-types/MEMBER_DECLARATION_INTEREST_CONFLICT>.\n ?this dcterms:publisher ?o .\n}" .
+
+meps-decl:Participation_activity_date
+        owl:versionInfo  "3.0.0" ;
+        sh:datatype      xsd:date ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "activity date"@en ;
+        sh:node          shacl-ep:dateEP-Node ;
+        sh:nodeKind      sh:Literal ;
+        sh:path          eli-dl:activity_date ;
+        epvoc:variant    daci-core:Participation-DCI_activity_date .
+
+meps-decl:Constraint-Process
+        rdf:type             sh:SPARQLConstraint ;
+        dcterms:description  "If the ForeseenCapacity is linked to a Process, then the capacity role must be RAPPORTEUR, RAPPORTEUR_OPINION, RAPPORTEUR_SHADOW_REPORT, RAPPORTEUR_SHADOW_OPINION or MEMBER_NEGOTIATION_INTERINSTITUTIONAL"@en ;
+        sh:message           "The ForeseenCapacity is linked to a Process, but its role is not one of RAPPORTEUR, RAPPORTEUR_OPINION, RAPPORTEUR_SHADOW_REPORT, RAPPORTEUR_SHADOW_OPINION or MEMBER_NEGOTIATION_INTERINSTITUTIONAL"@en ;
+        sh:select            "PREFIX epvoc: <https://data.europarl.europa.eu/def/epvoc#>\nPREFIX ep-roles: <https://data.europarl.europa.eu/def/ep-roles/>\nSELECT $this\nWHERE {\n $this epvoc:capacityActivity ?process .\n FILTER(regex(STR(?process), \"proc/[0-9]{4}-[0-9]{4}[A-Z]?\"))\n $this epvoc:capacityRole ?role .\n FILTER(?role NOT IN (ep-roles:RAPPORTEUR, ep-roles:RAPPORTEUR_OPINION, ep-roles:RAPPORTEUR_SHADOW_REPORT, ep-roles:RAPPORTEUR_SHADOW_OPINION, ep-roles:MEMBER_NEGOTIATION_INTERINSTITUTIONAL))\n}" .
+
+meps-decl:Work-DCI_publisher
+        owl:versionInfo  "3.0.0" ;
+        skos:example     "https://data.europarl.europa.eu/org/EU_PARLIAMENT" ;
+        sh:in            [ rdf:type   rdf:List ;
+                           rdf:first  ep-org:EU_PARLIAMENT ;
+                           rdf:rest   ()
+                         ] ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "publisher"@en ;
+        sh:node          shacl-ep:Organization-Node ;
+        sh:nodeKind      sh:IRI ;
+        sh:path          dcterms:publisher ;
+        epvoc:variant    daci-core:Work-DCI_publisher .
+
+meps-decl:Work-DCI_alternative
+        owl:versionInfo  "3.0.0" ;
+        sh:datatype      rdf:langString ;
+        sh:minCount      0 ;
+        sh:name          "alternative"@en ;
+        sh:nodeKind      sh:Literal ;
+        sh:path          dcterms:alternative ;
+        epvoc:variant    daci-lg:Work-DACI_alternative .
+
+meps-decl:Work-DCI_identifierYear
+        owl:versionInfo  "2.5.0" ;
+        skos:example     "2023" ;
+        sh:datatype      xsd:integer ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "identifier year"@en ;
+        sh:node          shacl-ep:yearEP-Node ;
+        sh:nodeKind      sh:Literal ;
+        sh:path          epvoc:identifierYear ;
+        epvoc:variant    daci-core:Work-DCI_identifierYear .
+
+meps-decl:Work-DCI_date_document
+        owl:versionInfo  "2.5.0" ;
+        skos:example     "2024-01-18" ;
+        sh:datatype      xsd:date ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "date document"@en ;
+        sh:node          shacl-ep:dateEP-Node ;
+        sh:nodeKind      sh:Literal ;
+        sh:path          eli:date_document ;
+        epvoc:variant    daci-core:Work-DCI_date_document .
+
+meps-decl:Participation_participation_role
+        owl:versionInfo  "3.0.0" ;
+        sh:in            [ rdf:type   rdf:List ;
+                           rdf:first  ep-roles:AUTHOR ;
+                           rdf:rest   ()
+                         ] ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "participation role"@en ;
+        sh:node          shacl-ep:Role-Node ;
+        sh:nodeKind      sh:IRI ;
+        sh:path          eli-dl:participation_role ;
+        epvoc:variant    daci-core:Participation-DCI_participation_role .
+
+meps-decl:Manifestation
+        rdf:type              sh:NodeShape ;
+        owl:versionInfo       "3.0.0" ;
+        skos:example          "https://data.europarl.europa.eu/eli/dl/doc/DCI-197491-2024-07-19-123456/en/pdf" ;
+        sh:closed             true ;
+        sh:ignoredProperties  ( rdf:type ) ;
+        sh:minCount           1 ;
+        sh:node               shacl-ep:Manifestation-ISO2-Node ;
+        sh:nodeKind           sh:IRI ;
+        sh:order              5 ;
+        sh:property           meps-decl:Manifestation_byteSize , meps-decl:Manifestation_format , meps-decl:Manifestation_is_exemplified_by , meps-decl:Manifestation_issued , meps-decl:Manifestation_type , meps-decl:Manifestation_media_type ;
+        sh:targetClass        eli:Manifestation .
+
+meps-decl:Manifestation_format
+        owl:versionInfo  "3.0.0" ;
+        sh:in            [ rdf:type   rdf:List ;
+                           rdf:first  file-type:PDF ;
+                           rdf:rest   ()
+                         ] ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "format"@en ;
+        sh:node          shacl-ep:MediaTypeOrExtent-Node ;
+        sh:nodeKind      sh:IRI ;
+        sh:path          dcterms:format ;
+        epvoc:variant    daci-format:Manifestation_format .
+
+meps-decl:Work-DCI_parliamentary_term
+        owl:versionInfo  "2.5.0" ;
+        skos:example     "https://data.europarl.europa.eu/org/ep-9" ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "parliamentary term"@en ;
+        sh:node          shacl-ep:ParliamentaryTerm-Node ;
+        sh:nodeKind      sh:IRI ;
+        sh:path          eli-dl:parliamentary_term ;
+        epvoc:variant    daci-core:Work-DCI_parliamentary_term .
+
+meps-decl:Work-DCI_title
+        owl:versionInfo    "2.5.0" ;
+        skos:example       "Declaration on awareness of conflicts of interest - Peter AGIUS - Shadow rapporteur - Committee on Petitions - 2024-09-10" ;
+        sh:datatype        rdf:langString ;
+        sh:minCount        1 ;
+        sh:name            "title"@en ;
+        sh:nodeKind        sh:Literal ;
+        sh:path            dcterms:title ;
+        shui:propertyRole  shui:LabelRole ;
+        epvoc:variant      daci-lg:Work-DACI_title .
+
+meps-decl:ForeseenCapacity_capacityActivity
+        owl:versionInfo  "2.5.0" ;
+        sh:maxCount      1 ;
+        sh:minCount      0 ;
+        sh:name          "capacity activity"@en ;
+        sh:node          shacl-ep:Process-Node ;
+        sh:nodeKind      sh:IRI ;
+        sh:path          epvoc:capacityActivity ;
+        epvoc:variant    daci-core:ForeseenCapacity-DCI_capacityActivity .
+
+meps-decl:ForeseenCapacity_capacityPerson
+        owl:versionInfo  "3.0.0" ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "capacity person"@en ;
+        sh:node          shacl-ep:Person-MEP-Node ;
+        sh:nodeKind      sh:IRI ;
+        sh:path          epvoc:capacityPerson ;
+        epvoc:variant    daci-core:ForeseenCapacity-DCI_capacityPerson .
+
+meps-decl:Expression  rdf:type  sh:NodeShape ;
+        owl:versionInfo       "3.0.0" ;
+        skos:example          "https://data.europarl.europa.eu/eli/dl/doc/DCI-197491-2024-07-19-123456/en" ;
+        sh:closed             true ;
+        sh:ignoredProperties  ( rdf:type ) ;
+        sh:minCount           1 ;
+        sh:node               shacl-ep:Expression-ISO2-Node ;
+        sh:nodeKind           sh:IRI ;
+        sh:order              4 ;
+        sh:property           meps-decl:Expression_language , meps-decl:Expression_is_embodied_by , meps-decl:Expression_title , meps-decl:Expression_type ;
+        sh:targetClass        eli:Expression .
+
+meps-decl:Work-DCI_awarenessOfConflict
+        owl:versionInfo  "2.5.0" ;
+        sh:datatype      xsd:boolean ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "awareness of conflict"@en ;
+        sh:nodeKind      sh:Literal ;
+        sh:path          epvoc:awarenessOfConflict ;
+        epvoc:variant    daci-core:Work-DCI_awarenessOfConflict .
+
+meps-decl:Work-DCI_notation_dossierId
+        owl:versionInfo         "3.0.0" ;
+        skos:example            "INTA/10/00367" ;
+        sh:name                 "dossier identifier"@en ;
+        sh:nodeKind             sh:Literal ;
+        sh:path                 skos:notation ;
+        sh:qualifiedMaxCount    1 ;
+        sh:qualifiedMinCount    0 ;
+        sh:qualifiedValueShape  shacl-ep:dossierId-Node ;
+        epvoc:variant           daci-core:Work-DCI_notation_dossierId .
+
+meps-decl:Manifestation_is_exemplified_by
+        owl:versionInfo  "2.5.0" ;
+        skos:example     "https://data.europarl.europa.eu/distribution/doc/DCI-197400-2025-01-13-429690_it.pdf" ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "is exemplified by"@en ;
+        sh:node          shacl-ep:IsExemplifiedBy-Node ;
+        sh:nodeKind      sh:IRI ;
+        sh:path          eli:is_exemplified_by ;
+        epvoc:variant    daci-format:Manifestation_is_exemplified_by .
+
+meps-decl:Work-DCI_previousVersion
+        owl:versionInfo  "2.5.0" ;
+        sh:minCount      0 ;
+        sh:name          "previous version"@en ;
+        sh:node          shacl-ep:Work-DCI-Node ;
+        sh:nodeKind      sh:IRI ;
+        sh:path          dcat:previousVersion ;
+        epvoc:variant    daci-core:Work-DCI_previousVersion .
+
+meps-decl:Work-DCI_type
+        owl:versionInfo  "3.0.0" ;
+        sh:in            [ rdf:type   rdf:List ;
+                           rdf:first  eli:Work ;
+                           rdf:rest   ()
+                         ] ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "type"@en ;
+        sh:nodeKind      sh:IRI ;
+        sh:path          rdf:type ;
+        epvoc:variant    daci-core:Work-DCI_type .
+
+meps-decl:Work-DCI_work_type
+        owl:versionInfo  "3.0.0" ;
+        skos:example     "https://data.europarl.europa.eu/def/ep-document-types/MEMBER_DECLARATION_INTEREST_CONFLICT" ;
+        sh:in            [ rdf:type   rdf:List ;
+                           rdf:first  ep-document-types:MEMBER_DECLARATION_INTEREST_CONFLICT ;
+                           rdf:rest   ()
+                         ] ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "work type"@en ;
+        sh:node          shacl-ep:WorkType-Node ;
+        sh:nodeKind      sh:IRI ;
+        sh:path          eli:work_type ;
+        epvoc:variant    daci-core:Work-DCI_work_type .
+
+meps-decl:ForeseenCapacity_activity_id
+        owl:versionInfo    "3.0.0" ;
+        sh:datatype        xsd:string ;
+        sh:maxCount        1 ;
+        sh:minCount        0 ;
+        sh:name            "activity id"@en ;
+        sh:nodeKind        sh:Literal ;
+        sh:path            eli-dl:activity_id ;
+        sh:pattern         "^(?<capacityId>.+)$" ;
+        shui:propertyRole  shui:IDRole .
+
+meps-decl:Work-DCI_is_realized_by
+        owl:versionInfo  "2.5.0" ;
+        skos:example     "https://data.europarl.europa.eu/eli/dl/doc/DCI-197491-2024-07-19-123456/en" ;
+        sh:minCount      1 ;
+        sh:name          "is realized by"@en ;
+        sh:node          meps-decl:Expression ;
+        sh:nodeKind      sh:IRI ;
+        sh:path          eli:is_realized_by ;
+        epvoc:variant    daci-lg:Work-DACI_is_realized_by .
+
+meps-decl:Participation_politicalGroup
+        owl:versionInfo  "3.0.0" ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "political group"@en ;
+        sh:node          shacl-ep:Organization-PoliticalGroup-Node ;
+        sh:nodeKind      sh:IRI ;
+        sh:path          epvoc:politicalGroup .
+
+meps-decl:ForeseenCapacity_activity_date
+        owl:versionInfo  "3.0.0" ;
+        sh:datatype      xsd:date ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "activity date"@en ;
+        sh:node          shacl-ep:dateEP-Node ;
+        sh:nodeKind      sh:Literal ;
+        sh:path          eli-dl:activity_date ;
+        epvoc:variant    daci-core:ForeseenCapacity-DCI_activity_date .
+
+meps-decl:Work-DCI_label
+        owl:versionInfo  "3.0.0" ;
+        skos:example     "DCI-197491-2024-07-19-123456" ;
+        sh:datatype      xsd:string ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "label"@en ;
+        sh:node          shacl-ep:label-Work-DCI-Node ;
+        sh:nodeKind      sh:Literal ;
+        sh:path          rdfs:label ;
+        epvoc:variant    daci-core:Work-DCI_label .
+
+meps-decl:Manifestation_type
+        owl:versionInfo  "3.0.0" ;
+        sh:in            [ rdf:type   rdf:List ;
+                           rdf:first  eli:Manifestation ;
+                           rdf:rest   ()
+                         ] ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "type"@en ;
+        sh:nodeKind      sh:IRI ;
+        sh:path          rdf:type ;
+        epvoc:variant    daci-format:Manifestation_type .
