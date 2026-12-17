@@ -406,9 +406,9 @@
         "url": "https://publications.europa.eu/resource/authority/corporate-body/EP"
     }],
     "@context": "https://schema.org",
-    "version": "2.5.0",
+    "version": "3.0.0",
     "url": "https://data.europarl.europa.eu/def/meps-declarations#"
-}</script><script language="javascript" src="https://shacl-play.sparna.fr/play/resources/respec/respec-w3c.js" class="remove" defer="true"></script><script class="remove">
+}</script><link rel="stylesheet" href="https://unpkg.com/@matdata/yasgui/build/yasgui.min.css"><script language="javascript" src="../../respec/respec-w3c.js" class="remove" defer="true"></script><script class="remove">
 					// Turtle
 					async function loadTurtleLang() {
 						//this is the function you call in 'preProcess', to load the highlighter
@@ -460,13 +460,13 @@
 
 					// All config options at https://respec.org/docs/
 					var respecConfig = {
-						preProcess: [loadTurtleLang,loadSparqlLang],
+						
 						specStatus: "base",
 						latestVersion: null,
 						maxTocLevel: 2,
 						license: "w3c-software-doc",
 						
-		modificationDate: "2026-09-22 00:00:00",						
+		modificationDate: "2026-09-16 00:00:00",						
 						// this section is custom
 						
 		editors: [
@@ -494,7 +494,7 @@
 			key: "Version: ",
 			data: [
 				{
-					value: "2.5.0",
+					value: "3.0.0",
           			href: ""
 				}
 			]
@@ -520,13 +520,13 @@
 					href: "https://data.europarl.europa.eu/def/shacl-ep",
 		},		
 			]
-		},							
+		},
 						]				
 					};
 				</script></head>
    <body>
       <p class="copyright">
-         						© 2025</p><b id="formats">Formats available: </b><div><span class="sp_serialization_badge"><a href="https://europarl.github.io/eli-ep/2.5.0/dsd/meps-declarations/eli-ep_meps-declarations.shacl.ttl" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Format-TTL-blue.png" alt="Turtle"><span class="sr-only">(opens TTL file in a new tab)</span></a></span></div>
+         						© 2025</p><b id="formats">Formats available: </b><div><span class="sp_serialization_badge"><a href="https://europarl.github.io/eli-ep/3.0.0/dsd/meps-declarations/eli-ep_meps-declarations.shacl.ttl" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Format-TTL-blue.png" alt="Turtle"><span class="sr-only">(opens TTL file in a new tab)</span></a></span></div>
       <section id="abstract" class="notoc remove"></section>
       <section id="prefixes">
          <h2>Namespaces</h2>
@@ -555,28 +555,8 @@
                   <td><a href="http://data.europa.eu/eli/eli-draft-legislation-ontology#" target="_blank">http://data.europa.eu/eli/eli-draft-legislation-ontology#</a></td>
                </tr>
                <tr>
-                  <td>ep-document-types</td>
-                  <td><a href="https://data.europarl.europa.eu/def/ep-document-types/" target="_blank">https://data.europarl.europa.eu/def/ep-document-types/</a></td>
-               </tr>
-               <tr>
-                  <td>ep-org</td>
-                  <td><a href="https://data.europarl.europa.eu/org/" target="_blank">https://data.europarl.europa.eu/org/</a></td>
-               </tr>
-               <tr>
-                  <td>ep-roles</td>
-                  <td><a href="https://data.europarl.europa.eu/def/ep-roles/" target="_blank">https://data.europarl.europa.eu/def/ep-roles/</a></td>
-               </tr>
-               <tr>
                   <td>epvoc</td>
                   <td><a href="https://data.europarl.europa.eu/def/epvoc#" target="_blank">https://data.europarl.europa.eu/def/epvoc#</a></td>
-               </tr>
-               <tr>
-                  <td>file-type</td>
-                  <td><a href="http://publications.europa.eu/resource/authority/file-type/" target="_blank">http://publications.europa.eu/resource/authority/file-type/</a></td>
-               </tr>
-               <tr>
-                  <td>iana</td>
-                  <td><a href="https://www.iana.org/assignments/media-types/application/" target="_blank">https://www.iana.org/assignments/media-types/application/</a></td>
                </tr>
                <tr>
                   <td>meps-decl</td>
@@ -617,14 +597,16 @@
                <div class="sp_target">
                   <div class="sp_target-header">SPARQL Definition</div><code>
                      <pre class="sparql">PREFIX eli: &lt;http://data.europa.eu/eli/ontology#&gt;
+PREFIX dcterms: &lt;http://purl.org/dc/terms/&gt;
 SELECT ?this
 WHERE {
  ?this eli:work_type &lt;https://data.europarl.europa.eu/def/ep-document-types/MEMBER_DECLARATION_INTEREST_CONFLICT&gt;.
+ ?this dcterms:publisher ?o .
 }</pre></code></div>
                <div class="sp_syntax">
-                  <div class="sp_syntax-header">Identifier or value specification (IRI)</div>
+                  <div class="sp_syntax-header">Identifier or value specification</div>
                   <ul>
-                     <li>Example: <code>https://data.europarl.europa.eu/eli/dl/doc/DCI-197491-2024-07-19-123456</code></li>
+                     <li>Example: <code>https://data.europarl.europa.eu/eli/dl/doc/DCI-256902-2025-10-27-502107</code></li>
                      <li>Conforms to: <a href="#shacl-ep:Work-DCI-Node">Work DCI Node</a></li>
                   </ul>
                </div>
@@ -632,7 +614,7 @@ WHERE {
             <section id="meps-decl:Work-DCI-diagram" style="margin-top: -25px;">
                <h4>Diagram</h4>
                <div>
-                  <div class="sp_section_nodeshape_center"><?xml version="1.0" encoding="UTF-8"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-labelledby="schema-title schema-desc" contentStyleType="text/css" data-diagram-type="CLASS" height="488px" preserveAspectRatio="none" role="img" style="width:748px;height:488px;background:#FFFFFF;" version="1.1" viewBox="0 0 748 488" width="748px" zoomAndPan="magnify"><?plantuml 1.2026.8?><defs xmlns=""/><g font-family="sans-serif" ><!--class meps-decl:Work-DCI--><g class="entity" data-qualified-name="meps-decl.Work-DCI" data-source-line="9" id="ent0001"><a href="#meps-decl:Work-DCI" target="_top" title="#meps-decl:Work-DCI" xlink:actuate="onRequest" xlink:href="#meps-decl:Work-DCI" xlink:show="new" xlink:title="#meps-decl:Work-DCI" xlink:type="simple"><rect fill="#A0522D" height="246.156" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="376.444" x="42.5" y="125"/><text fill="#FFF" font-size="14"  x="159.075" y="142.995">meps-decl:Work-DCI</text><line style="stroke:#181818;stroke-width:0.5;" x1="43.5" x2="417.944" y1="151.297" y2="151.297"/><text fill="#FFF" font-size="14"  x="48.5" y="168.292">dcterms:alternative  : rdf:langString  [1..*]</text><text fill="#FFF" font-size="14"  x="48.5" y="184.589">dcterms:identifier  : xsd:string  [1..1]</text><text fill="#FFF" font-size="14"  x="48.5" y="200.886">dcterms:publisher  [1..1]  = ep-org:EU_PARLIAMENT</text><text fill="#FFF" font-size="14"  x="48.5" y="217.183">dcterms:title  : rdf:langString  [1..*]</text><text fill="#FFF" font-size="14"  x="48.5" y="233.479">eli-dl:parliamentary_term  [1..1]</text><text fill="#FFF" font-size="14"  x="48.5" y="249.776">eli:date_document  : xsd:date  [1..1]</text><text fill="#FFF" font-size="14"  x="48.5" y="266.073">epvoc:awarenessOfConflict  : xsd:boolean  [1..1]</text><text fill="#FFF" font-size="14"  x="48.5" y="282.37">epvoc:conflictDescription  : xsd:string  [0..1]</text><text fill="#FFF" font-size="14"  x="48.5" y="298.667">epvoc:identifierYear  : xsd:string  [1..1]</text><text fill="#FFF" font-size="14"  x="48.5" y="314.964">rdf:type  [1..1]  = eli:Work</text><text fill="#FFF" font-size="14"  x="48.5" y="331.261">rdfs:label  : xsd:string  [1..1]</text><text fill="#FFF" font-size="14"  x="48.5" y="347.558">skos:notation  : epvoc:providerId  null</text><text fill="#FFF" font-size="14"  x="48.5" y="363.854">skos:notation  : epvoc:dossierId  null</text></a></g><!--class shacl-ep:Work-DCI-Node--><g class="entity" data-qualified-name="shacl-ep.Work-DCI-Node" data-source-line="10" id="ent0002"><a href="#shacl-ep:Work-DCI-Node" target="_top" title="#shacl-ep:Work-DCI-Node" xlink:actuate="onRequest" xlink:href="#shacl-ep:Work-DCI-Node" xlink:show="new" xlink:title="#shacl-ep:Work-DCI-Node" xlink:type="simple"><rect fill="#A0522D" height="26.297" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="177.199" x="172" y="7"/><text fill="#FFF" font-size="14"  x="175" y="24.995">shacl-ep:Work-DCI-Node</text></a></g><!--class eli:Expression--><g class="entity" data-qualified-name="eli.Expression" data-source-line="24" id="ent0005"><a href="#meps-decl:Expression" target="_top" title="#meps-decl:Expression" xlink:actuate="onRequest" xlink:href="#meps-decl:Expression" xlink:show="new" xlink:title="#meps-decl:Expression" xlink:type="simple"><rect fill="#4169E1" height="26.297" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="103.412" x="7" y="7"/><text fill="#FFF" font-size="14"  x="10" y="24.995">eli:Expression</text></a></g><!--class eli-dl:Participation--><g class="entity" data-qualified-name="eli-dl.Participation" data-source-line="25" id="ent0008"><a href="#meps-decl:Participation" target="_top" title="#meps-decl:Participation" xlink:actuate="onRequest" xlink:href="#meps-decl:Participation" xlink:show="new" xlink:title="#meps-decl:Participation" xlink:type="simple"><rect fill="#FFFAF0" height="26.297" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="132.964" x="33" y="448"/><text fill="#000" font-size="14"  x="36" y="465.995">eli-dl:Participation</text></a></g><!--class shacl-ep:Process-Node--><g class="entity" data-qualified-name="shacl-ep.Process-Node" data-source-line="26" id="ent0010"><a href="#shacl-ep:Process-Node" target="_top" title="#shacl-ep:Process-Node" xlink:actuate="onRequest" xlink:href="#shacl-ep:Process-Node" xlink:show="new" xlink:title="#shacl-ep:Process-Node" xlink:type="simple"><rect fill="#8B0000" height="26.297" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="164.854" x="569" y="235"/><text fill="#FFF" font-size="14"  x="572" y="252.995">shacl-ep:Process-Node</text></a></g><!--class shacl-ep:WorkType-Node--><g class="entity" data-qualified-name="shacl-ep.WorkType-Node" data-source-line="28" id="ent0014"><a href="#shacl-ep:WorkType-Node" target="_top" title="#shacl-ep:WorkType-Node" xlink:actuate="onRequest" xlink:href="#shacl-ep:WorkType-Node" xlink:show="new" xlink:title="#shacl-ep:WorkType-Node" xlink:type="simple"><rect fill="#F0E68C" height="26.297" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="181.8" x="271.5" y="448"/><text fill="#000" font-size="14"  x="274.5" y="465.995">shacl-ep:WorkType-Node</text></a></g><!--reverse link shacl-ep:Work-DCI-Node to meps-decl:Work-DCI--><g class="link" data-entity-1="ent0002" data-entity-2="ent0001" data-link-type="extension" data-source-line="10" id="lnk4"><path codeLine="10" d="M254.387,50.73 C252.687,59.1 254.07,52.88 252.5,63 C249.42,82.87 246.54,104.01 243.93,124.6" fill="none" id="shacl-ep:Work-DCI-Node-backto-meps-decl:Work-DCI" style="stroke:#808080;stroke-width:2;"/><polygon fill="none" points="257.97,33.09,248.507,49.536,260.267,51.924,257.97,33.09" style="stroke:#808080;stroke-width:2;stroke-linejoin:miter;stroke-miterlimit:10;"/></g><!--reverse link shacl-ep:Work-DCI-Node to meps-decl:Work-DCI--><g class="link" data-entity-1="ent0002" data-entity-2="ent0001" data-link-type="dependency" data-source-line="27" id="lnk13"><path codeLine="27" d="M258.232,38.106 C255.822,56.256 251.69,87.4 246.72,124.84" fill="none" id="shacl-ep:Work-DCI-Node-backto-meps-decl:Work-DCI-1" style="stroke:#800000;stroke-width:1;"/><polygon fill="#800000" points="258.89,33.15,253.74,41.545,258.232,38.106,261.671,42.598,258.89,33.15" style="stroke:#800000;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/><text fill="#000" font-size="13"  x="256.5" y="76.067">^dcat:previousVersion [0..*]</text><text fill="#000" font-size="13"  x="256.5" y="91.2">dcat:previousVersion [0..*]</text></g><!--reverse link eli:Expression to meps-decl:Work-DCI--><g class="link" data-entity-1="ent0005" data-entity-2="ent0001" data-link-type="dependency" data-source-line="24" id="lnk7"><path codeLine="24" d="M64.206,37.854 C69.566,53.024 78.24,74.76 91.5,95 C98.07,105.02 105.29,115.02 112.9,124.83" fill="none" id="eli:Expression-backto-meps-decl:Work-DCI" style="stroke:#800000;stroke-width:1;"/><polygon fill="#800000" points="62.54,33.14,61.767,42.958,64.206,37.854,69.31,40.293,62.54,33.14" style="stroke:#800000;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/><text fill="#000" font-size="13"  x="92.5" y="83.567">eli:is_realized_by [1..*]</text></g><!--link meps-decl:Work-DCI to eli-dl:Participation--><g class="link" data-entity-1="ent0001" data-entity-2="ent0008" data-link-type="dependency" data-source-line="25" id="lnk9"><path codeLine="25" d="M110.85,371.21 C105.24,380.84 100.35,390.8 96.5,401 C90.7,416.35 92.213,430.684 94.993,442.934" fill="none" id="meps-decl:Work-DCI-to-eli-dl:Participation" style="stroke:#800000;stroke-width:1;"/><polygon fill="#800000" points="96.1,447.81,98.009,438.148,94.993,442.934,90.207,439.918,96.1,447.81" style="stroke:#800000;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/><text fill="#000" font-size="13"  x="97.5" y="414.067">epvoc:workHadParticipation [1..1]</text></g><!--link meps-decl:Work-DCI to shacl-ep:Process-Node--><g class="link" data-entity-1="ent0001" data-entity-2="ent0010" data-link-type="dependency" data-source-line="26" id="lnk11"><path codeLine="26" d="M418.53,248 C471.22,248 520.82,248 563.9,248" fill="none" id="meps-decl:Work-DCI-to-shacl-ep:Process-Node" style="stroke:#800000;stroke-width:1;"/><polygon fill="#800000" points="568.9,248,559.9,244,563.9,248,559.9,252,568.9,248" style="stroke:#800000;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/><text fill="#000" font-size="13"  x="436.75" y="241.067">eli:refers_to [0..*]</text></g><!--link meps-decl:Work-DCI to shacl-ep:WorkType-Node--><g class="link" data-entity-1="ent0001" data-entity-2="ent0014" data-link-type="dependency" data-source-line="28" id="lnk15"><path codeLine="28" d="M306.9,371.13 C326.63,402.66 342.428,427.922 352.328,443.742" fill="none" id="meps-decl:Work-DCI-to-shacl-ep:WorkType-Node" style="stroke:#800000;stroke-width:1;"/><polygon fill="#800000" points="354.98,447.98,353.596,438.229,352.328,443.742,346.815,442.473,354.98,447.98" style="stroke:#800000;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/><text fill="#000" font-size="13"  x="335.5" y="414.067">eli:work_type [1..1]</text></g><?plantuml-src dPLjRzem4CVVyoayUBSj5KpJNcHRDKffYzOdGRjsOWmTzW4MZctP3fHf7tvEWP3GyD2z0lbyl_pl_fUBHKSaH6WrKEoW1WDE6IALn9ATS9aSH8GAiFPCITVXVv3KFfRUC1noYUIoTNvnTzEkNvytIs-qWL44n4v7pzU-tB-hdNsgLO_9usEMfIBjwPxbvW9978aFcUZCWBv2Qs643vovCQbLgvbmtHWrQoZX9LQkm2WbItPx1QJKI8IJSeJQ1Wof21-KcGIdZLQPTBkLbyUz7gaCW4x23aSfuRF39nS-ZBd3KY4aY7MtCZ8mVpzGWlM2lyUaRCT0HO0wlHPSAuRbOa1867Le8Xk2yByI79yYySU63KC1SjHnXiiH8TtQqT7R7Y7xC9pvrl8XHvDGdYmBROPGEu2Wuu7WTfm0LYbV2Uf0cL7OlE_VrjkNhVfLy_fkFyfn9_wh6XGyO2BqPWhklPKEpBoVCFUNuLD31WxxJD4uILtr8Jay85rF5GrX1WQbdyEROKF9eU0qnGoK4WZoK19Tff-YfOPhnvLyOKpr4D3Qs9y8hpOtCS3DDUOyzPrAxkpCijwt0OhNFizEb0sbSh0gU564Dchg2p4jHeYCXNWrW2bh-Vxy80xycvWKs7pInlle8QlXuBPl48HVKQm_cFijLQtMgyUx9p9WIruobRTW7ATSFqjR6pJpjo-0vQ9P-lPs1IR8xerRewYNl5WRIz46XsXitwcKMDsfDmwsRoAF_CqeEEy6JhcAxG-FpefTed-9GsxjQbXEm9qVlrnDISFwoL2-wD9oRM_JxrTtSMZ7-buYDqSYznLO1r9GMyr1d8WO2rXR3CkgoqPIvYcOIHlPBk96lpOBJaCfy_iO9dn1F17-85DlmSZcgix5Kk2P_yQ2U5PNW4tLh5_e0gaRmOIz0vM-sWMaV6m3DFRF89GRAd3n7oFjvYJ2QE17jcGmKlwR-YsMWii9idy0?></g><title id="schema-title">Diagram for shape meps-decl:Work-DCI</title><desc id="schema-desc">This diagram shows a UML model centered around the meps-decl:Work-DCI entity</desc></svg></div><small class="form-text text-muted">Click diagram to navigate to corresponding section | <a href="http://www.plantuml.com/plantuml/png/dPLjRzem4CVVyoayUBSj5KpJNcHRDKffYzOdGRjsOWmTzW4MZctP3fHf7tvEWP3GyD2z0lbyl_pl_fUBHKSaH6WrKEoW1WDE6IALn9ATS9aSH8GAiFPCITVXVv3KFfRUC1noYUIoTNvnTzEkNvytIs-qWL44n4v7pzU-tB-hdNsgLO_9usEMfIBjwPxbvW9978aFcUZCWBv2Qs643vovCQbLgvbmtHWrQoZX9LQkm2WbItPx1QJKI8IJSeJQ1Wof21-KcGIdZLQPTBkLbyUz7gaCW4x23aSfuRF39nS-ZBd3KY4aY7MtCZ8mVpzGWlM2lyUaRCT0HO0wlHPSAuRbOa1867Le8Xk2yByI79yYySU63KC1SjHnXiiH8TtQqT7R7Y7xC9pvrl8XHvDGdYmBROPGEu2Wuu7WTfm0LYbV2Uf0cL7OlE_VrjkNhVfLy_fkFyfn9_wh6XGyO2BqPWhklPKEpBoVCFUNuLD31WxxJD4uILtr8Jay85rF5GrX1WQbdyEROKF9eU0qnGoK4WZoK19Tff-YfOPhnvLyOKpr4D3Qs9y8hpOtCS3DDUOyzPrAxkpCijwt0OhNFizEb0sbSh0gU564Dchg2p4jHeYCXNWrW2bh-Vxy80xycvWKs7pInlle8QlXuBPl48HVKQm_cFijLQtMgyUx9p9WIruobRTW7ATSFqjR6pJpjo-0vQ9P-lPs1IR8xerRewYNl5WRIz46XsXitwcKMDsfDmwsRoAF_CqeEEy6JhcAxG-FpefTed-9GsxjQbXEm9qVlrnDISFwoL2-wD9oRM_JxrTtSMZ7-buYDqSYznLO1r9GMyr1d8WO2rXR3CkgoqPIvYcOIHlPBk96lpOBJaCfy_iO9dn1F17-85DlmSZcgix5Kk2P_yQ2U5PNW4tLh5_e0gaRmOIz0vM-sWMaV6m3DFRF89GRAd3n7oFjvYJ2QE17jcGmKlwR-YsMWii9idy0" target="_blank" aria-label="Opens the diagram as an image in a new tab">Download as an image<svg xmlns="http://www.w3.org/2000/svg" style="width:18px; vertical-align: middle; margin-left: 4px;" viewBox="0 0 640 640">
+                  <div class="sp_section_nodeshape_center"><?xml version="1.0" encoding="UTF-8"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-labelledby="schema-title schema-desc" contentStyleType="text/css" data-diagram-type="CLASS" height="404px" preserveAspectRatio="none" role="img" style="width:1512px;height:404px;background:#FFFFFF;" version="1.1" viewBox="0 0 1512 404" width="1512px" zoomAndPan="magnify"><?plantuml 1.2026.8?><defs xmlns=""/><g font-family="sans-serif" ><!--class meps-decl:Work-DCI--><g class="entity" data-qualified-name="meps-decl.Work-DCI" data-source-line="9" id="ent0001"><a href="#meps-decl:Work-DCI" target="_top" title="#meps-decl:Work-DCI" xlink:actuate="onRequest" xlink:href="#meps-decl:Work-DCI" xlink:show="new" xlink:title="#meps-decl:Work-DCI" xlink:type="simple"><rect fill="#A0522D" height="153.516" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="330.247" x="366.5" y="132.74"/><text fill="#FFF" font-size="14"  x="461.295" y="151.303">meps-decl:Work-DCI</text><line style="stroke:#181818;stroke-width:0.5;" x1="367.5" x2="695.747" y1="159.679" y2="159.679"/><text fill="#FFF" font-size="14"  x="372.5" y="177.242">dcterms:alternative  : rdf:langString  [0..*]</text><text fill="#FFF" font-size="14"  x="372.5" y="194.181">dcterms:title  : rdf:langString  [1..*]</text><text fill="#FFF" font-size="14"  x="372.5" y="211.121">epvoc:awarenessOfConflict  : xsd:boolean  [1..1]</text><text fill="#FFF" font-size="14"  x="372.5" y="228.06">epvoc:conflictDescription  : xsd:string  [0..1]</text><text fill="#FFF" font-size="14"  x="372.5" y="245">rdf:type  [1..1]</text><text fill="#FFF" font-size="14"  x="372.5" y="261.939">skos:notation  : epvoc:providerId  null</text><text fill="#FFF" font-size="14"  x="372.5" y="278.879">skos:notation  : epvoc:dossierId  null</text></a></g><!--class shacl-ep:Work-DCI-Node--><g class="entity" data-qualified-name="shacl-ep.Work-DCI-Node" data-source-line="10" id="ent0002"><a href="#shacl-ep:Work-DCI-Node" target="_top" title="#shacl-ep:Work-DCI-Node" xlink:actuate="onRequest" xlink:href="#shacl-ep:Work-DCI-Node" xlink:show="new" xlink:title="#shacl-ep:Work-DCI-Node" xlink:type="simple"><rect fill="#A0522D" height="26.939" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="175.914" x="1321.5" y="196.24"/><text fill="#FFF" font-size="14"  x="1324.5" y="214.803">shacl-ep:Work-DCI-Node</text></a></g><!--class shacl-ep:identifier-Work-DCI-Node--><g class="entity" data-qualified-name="shacl-ep.identifier-Work-DCI-Node" data-source-line="18" id="ent0005"><a href="#shacl-ep:identifier-Work-DCI-Node" target="_top" title="#shacl-ep:identifier-Work-DCI-Node" xlink:actuate="onRequest" xlink:href="#shacl-ep:identifier-Work-DCI-Node" xlink:show="new" xlink:title="#shacl-ep:identifier-Work-DCI-Node" xlink:type="simple"><rect fill="#F1F1F1" height="26.939" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="240.726" x="625" y="12.74"/><text fill="#000" font-size="14"  x="628" y="31.303">shacl-ep:identifier-Work-DCI-Node</text></a></g><!--class shacl-ep:Organization-Node--><g class="entity" data-qualified-name="shacl-ep.Organization-Node" data-source-line="19" id="ent0008"><a href="#shacl-ep:Organization-Node" target="_top" title="#shacl-ep:Organization-Node" xlink:actuate="onRequest" xlink:href="#shacl-ep:Organization-Node" xlink:show="new" xlink:title="#shacl-ep:Organization-Node" xlink:type="simple"><rect fill="#AFEEEE" height="26.939" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="194.556" x="90" y="363.74"/><text fill="#000" font-size="14"  x="93" y="382.303">shacl-ep:Organization-Node</text></a></g><!--class eli:Expression--><g class="entity" data-qualified-name="eli.Expression" data-source-line="20" id="ent0010"><a href="#meps-decl:Expression" target="_top" title="#meps-decl:Expression" xlink:actuate="onRequest" xlink:href="#meps-decl:Expression" xlink:show="new" xlink:title="#meps-decl:Expression" xlink:type="simple"><rect fill="#4169E1" height="26.939" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="97.875" x="1188.5" y="196.24"/><text fill="#FFF" font-size="14"  x="1191.5" y="214.803">eli:Expression</text></a></g><!--class shacl-ep:dateEP-Node--><g class="entity" data-qualified-name="shacl-ep.dateEP-Node" data-source-line="21" id="ent0012"><a href="#shacl-ep:dateEP-Node" target="_top" title="#shacl-ep:dateEP-Node" xlink:actuate="onRequest" xlink:href="#shacl-ep:dateEP-Node" xlink:show="new" xlink:title="#shacl-ep:dateEP-Node" xlink:type="simple"><rect fill="#F1F1F1" height="26.939" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="156.773" x="433" y="12.74"/><text fill="#000" font-size="14"  x="436" y="31.303">shacl-ep:dateEP-Node</text></a></g><!--class shacl-ep:label-Work-DCI-Node--><g class="entity" data-qualified-name="shacl-ep.label-Work-DCI-Node" data-source-line="22" id="ent0015"><a href="#shacl-ep:label-Work-DCI-Node" target="_top" title="#shacl-ep:label-Work-DCI-Node" xlink:actuate="onRequest" xlink:href="#shacl-ep:label-Work-DCI-Node" xlink:show="new" xlink:title="#shacl-ep:label-Work-DCI-Node" xlink:type="simple"><rect fill="#F1F1F1" height="26.939" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="213.73" x="320.5" y="363.74"/><text fill="#000" font-size="14"  x="323.5" y="382.303">shacl-ep:label-Work-DCI-Node</text></a></g><!--class shacl-ep:ParliamentaryTerm-Node--><g class="entity" data-qualified-name="shacl-ep.ParliamentaryTerm-Node" data-source-line="23" id="ent0017"><a href="#shacl-ep:ParliamentaryTerm-Node" target="_top" title="#shacl-ep:ParliamentaryTerm-Node" xlink:actuate="onRequest" xlink:href="#shacl-ep:ParliamentaryTerm-Node" xlink:show="new" xlink:title="#shacl-ep:ParliamentaryTerm-Node" xlink:type="simple"><rect fill="#AFEEEE" height="26.939" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="235.968" x="917.5" y="196.24"/><text fill="#000" font-size="14"  x="920.5" y="214.803">shacl-ep:ParliamentaryTerm-Node</text></a></g><!--class eli-dl:Participation--><g class="entity" data-qualified-name="eli-dl.Participation" data-source-line="24" id="ent0019"><a href="#meps-decl:Participation" target="_top" title="#meps-decl:Participation" xlink:actuate="onRequest" xlink:href="#meps-decl:Participation" xlink:show="new" xlink:title="#meps-decl:Participation" xlink:type="simple"><rect fill="#FFFAF0" height="26.939" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="125.882" x="221.5" y="12.74"/><text fill="#000" font-size="14"  x="224.5" y="31.303">eli-dl:Participation</text></a></g><!--class shacl-ep:Process-Node--><g class="entity" data-qualified-name="shacl-ep.Process-Node" data-source-line="25" id="ent0022"><a href="#shacl-ep:Process-Node" target="_top" title="#shacl-ep:Process-Node" xlink:actuate="onRequest" xlink:href="#shacl-ep:Process-Node" xlink:show="new" xlink:title="#shacl-ep:Process-Node" xlink:type="simple"><rect fill="#8B0000" height="26.939" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="163.787" x="569.5" y="363.74"/><text fill="#FFF" font-size="14"  x="572.5" y="382.303">shacl-ep:Process-Node</text></a></g><!--class shacl-ep:WorkType-Node--><g class="entity" data-qualified-name="shacl-ep.WorkType-Node" data-source-line="27" id="ent0025"><a href="#shacl-ep:WorkType-Node" target="_top" title="#shacl-ep:WorkType-Node" xlink:actuate="onRequest" xlink:href="#shacl-ep:WorkType-Node" xlink:show="new" xlink:title="#shacl-ep:WorkType-Node" xlink:type="simple"><rect fill="#F0E68C" height="26.939" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="179.024" x="7" y="12.74"/><text fill="#000" font-size="14"  x="10" y="31.303">shacl-ep:WorkType-Node</text></a></g><!--class shacl-ep:yearEP-Node--><g class="entity" data-qualified-name="shacl-ep.yearEP-Node" data-source-line="28" id="ent0028"><a href="#shacl-ep:yearEP-Node" target="_top" title="#shacl-ep:yearEP-Node" xlink:actuate="onRequest" xlink:href="#shacl-ep:yearEP-Node" xlink:show="new" xlink:title="#shacl-ep:yearEP-Node" xlink:type="simple"><rect fill="#F1F1F1" height="26.939" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="156.76" x="784" y="363.74"/><text fill="#000" font-size="14"  x="787" y="382.303">shacl-ep:yearEP-Node</text></a></g><!--reverse link shacl-ep:Work-DCI-Node to meps-decl:Work-DCI--><g class="link" data-entity-1="ent0002" data-entity-2="ent0001" data-link-type="extension" data-source-line="10" id="lnk4"><path codeLine="10" d="M1391.58,180.692 C1374.35,153.482 1341.36,108.89 1287,86.24 C1094.39,6 853.87,70.63 696.65,132.62" fill="none" id="shacl-ep:Work-DCI-Node-backto-meps-decl:Work-DCI" style="stroke:#808080;stroke-width:2;"/><polygon fill="none" points="1401.21,195.9,1396.649,177.483,1386.511,183.902,1401.21,195.9" style="stroke:#808080;stroke-width:2;stroke-linejoin:miter;stroke-miterlimit:10;"/></g><!--link meps-decl:Work-DCI to shacl-ep:Work-DCI-Node--><g class="link" data-entity-1="ent0001" data-entity-2="ent0002" data-link-type="dependency" data-source-line="26" id="lnk24"><path codeLine="26" d="M696.74,138.96 C751.62,118.89 813.73,99.78 872.5,89.74 C967.6,73.5 1215.6,95.26 1304.5,132.74 C1340.95,148.11 1372.974,175.039 1391.904,192.699" fill="none" id="meps-decl:Work-DCI-to-shacl-ep:Work-DCI-Node" style="stroke:#800000;stroke-width:1;"/><polygon fill="#800000" points="1395.56,196.11,1391.708,187.046,1391.904,192.699,1386.251,192.895,1395.56,196.11" style="stroke:#800000;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/><text fill="#000" font-size="13"  x="873.5" y="83.334">^dcat:previousVersion [0..*]</text><text fill="#000" font-size="13"  x="873.5" y="99.063">dcat:previousVersion [0..*]</text></g><!--reverse link shacl-ep:identifier-Work-DCI-Node to meps-decl:Work-DCI--><g class="link" data-entity-1="ent0005" data-entity-2="ent0001" data-link-type="dependency" data-source-line="18" id="lnk7"><path codeLine="18" d="M731.099,43.589 C717.259,59.079 695.87,82.1 672.5,102.74 C661.14,112.77 648.9,122.89 636.54,132.68" fill="none" id="shacl-ep:identifier-Work-DCI-Node-backto-meps-decl:Work-DCI" style="stroke:#800000;stroke-width:1;"/><polygon fill="#800000" points="734.43,39.86,725.451,43.906,731.099,43.589,731.416,49.236,734.43,39.86" style="stroke:#800000;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/><text fill="#000" font-size="13"  x="706.5" y="91.334">dcterms:identifier [1..1]</text></g><!--link meps-decl:Work-DCI to shacl-ep:Organization-Node--><g class="link" data-entity-1="ent0001" data-entity-2="ent0008" data-link-type="dependency" data-source-line="19" id="lnk9"><path codeLine="19" d="M366.29,286.16 C344.76,296.3 323.06,306.67 302.5,316.74 C270.6,332.36 238.688,349.029 215.548,361.289" fill="none" id="meps-decl:Work-DCI-to-shacl-ep:Organization-Node" style="stroke:#800000;stroke-width:1;"/><polygon fill="#800000" points="211.13,363.63,220.955,362.951,215.548,361.289,217.21,355.882,211.13,363.63" style="stroke:#800000;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/><text fill="#000" font-size="13"  x="303.5" y="330.334">dcterms:publisher [1..1]</text></g><!--link meps-decl:Work-DCI to eli:Expression--><g class="link" data-entity-1="ent0001" data-entity-2="ent0010" data-link-type="dependency" data-source-line="20" id="lnk11"><path codeLine="20" d="M696.77,164.8 C798.37,139.52 931.71,110.54 1052,97.74 C1112.55,91.3 1138.1,64.32 1189,97.74 C1222.83,119.96 1232.563,166.408 1235.633,191.078" fill="none" id="meps-decl:Work-DCI-to-eli:Expression" style="stroke:#800000;stroke-width:1;"/><polygon fill="#800000" points="1236.25,196.04,1239.108,186.615,1235.633,191.078,1231.169,187.603,1236.25,196.04" style="stroke:#800000;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/><text fill="#000" font-size="13"  x="1053" y="91.334">eli:is_realized_by [1..*]</text></g><!--reverse link shacl-ep:dateEP-Node to meps-decl:Work-DCI--><g class="link" data-entity-1="ent0012" data-entity-2="ent0001" data-link-type="dependency" data-source-line="21" id="lnk14"><path codeLine="21" d="M513.456,44.97 C515.576,64.26 519.22,97.34 523.09,132.43" fill="none" id="shacl-ep:dateEP-Node-backto-meps-decl:Work-DCI" style="stroke:#800000;stroke-width:1;"/><polygon fill="#800000" points="512.91,40,509.917,49.383,513.456,44.97,517.869,48.509,512.91,40" style="stroke:#800000;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/><text fill="#000" font-size="13"  x="520.5" y="91.334">eli:date_document [1..1]</text></g><!--link meps-decl:Work-DCI to shacl-ep:label-Work-DCI-Node--><g class="link" data-entity-1="ent0001" data-entity-2="ent0015" data-link-type="dependency" data-source-line="22" id="lnk16"><path codeLine="22" d="M483.46,287.19 C465.04,316.5 448.621,342.627 438.181,359.237" fill="none" id="meps-decl:Work-DCI-to-shacl-ep:label-Work-DCI-Node" style="stroke:#800000;stroke-width:1;"/><polygon fill="#800000" points="435.52,363.47,443.696,357.979,438.181,359.237,436.923,353.722,435.52,363.47" style="stroke:#800000;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/><text fill="#000" font-size="13"  x="464.5" y="330.334">rdfs:label [1..1]</text></g><!--link meps-decl:Work-DCI to shacl-ep:ParliamentaryTerm-Node--><g class="link" data-entity-1="ent0001" data-entity-2="ent0017" data-link-type="dependency" data-source-line="23" id="lnk18"><path codeLine="23" d="M696.53,209.74 C768.59,209.74 846.46,209.74 912.22,209.74" fill="none" id="meps-decl:Work-DCI-to-shacl-ep:ParliamentaryTerm-Node" style="stroke:#800000;stroke-width:1;"/><polygon fill="#800000" points="917.22,209.74,908.22,205.74,912.22,209.74,908.22,213.74,917.22,209.74" style="stroke:#800000;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/><text fill="#000" font-size="13"  x="715" y="203.334">eli-dl:parliamentary_term [1..1]</text></g><!--reverse link eli-dl:Participation to meps-decl:Work-DCI--><g class="link" data-entity-1="ent0019" data-entity-2="ent0001" data-link-type="dependency" data-source-line="24" id="lnk21"><path codeLine="24" d="M283.856,44.91 C283.746,61.2 285.94,84.53 300.5,102.74 C318.14,124.79 341.4,142.44 366.36,156.52" fill="none" id="eli-dl:Participation-backto-meps-decl:Work-DCI" style="stroke:#800000;stroke-width:1;"/><polygon fill="#800000" points="283.89,39.91,279.829,48.883,283.856,44.91,287.829,48.937,283.89,39.91" style="stroke:#800000;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/><text fill="#000" font-size="13"  x="301.5" y="91.334">epvoc:workHadParticipation [1..1]</text></g><!--link meps-decl:Work-DCI to shacl-ep:Process-Node--><g class="link" data-entity-1="ent0001" data-entity-2="ent0022" data-link-type="dependency" data-source-line="25" id="lnk23"><path codeLine="25" d="M586.93,287.19 C608.18,316.5 627.266,342.812 639.306,359.422" fill="none" id="meps-decl:Work-DCI-to-shacl-ep:Process-Node" style="stroke:#800000;stroke-width:1;"/><polygon fill="#800000" points="642.24,363.47,640.197,353.835,639.306,359.422,633.719,358.531,642.24,363.47" style="stroke:#800000;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/><text fill="#000" font-size="13"  x="619.5" y="330.334">epvoc:relatedToProcess [0..*]</text></g><!--reverse link shacl-ep:WorkType-Node to meps-decl:Work-DCI--><g class="link" data-entity-1="ent0025" data-entity-2="ent0001" data-link-type="dependency" data-source-line="27" id="lnk27"><path codeLine="27" d="M107.354,44.066 C118.704,60.906 138.19,86.26 164.5,102.74 C225.21,140.75 300.01,165.55 366.21,181.53" fill="none" id="shacl-ep:WorkType-Node-backto-meps-decl:Work-DCI" style="stroke:#800000;stroke-width:1;"/><polygon fill="#800000" points="104.56,39.92,106.273,49.619,107.354,44.066,112.907,45.148,104.56,39.92" style="stroke:#800000;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/><text fill="#000" font-size="13"  x="165.5" y="91.334">eli:work_type [1..1]</text></g><!--link meps-decl:Work-DCI to shacl-ep:yearEP-Node--><g class="link" data-entity-1="ent0001" data-entity-2="ent0028" data-link-type="dependency" data-source-line="28" id="lnk29"><path codeLine="28" d="M696.52,256.37 C736.89,271.83 778.51,291.72 813.5,316.74 C831.35,329.5 843.743,346.12 852.283,359.45" fill="none" id="meps-decl:Work-DCI-to-shacl-ep:yearEP-Node" style="stroke:#800000;stroke-width:1;"/><polygon fill="#800000" points="854.98,363.66,853.493,353.924,852.283,359.45,846.757,358.24,854.98,363.66" style="stroke:#800000;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/><text fill="#000" font-size="13"  x="832.5" y="330.334">epvoc:identifierYear [1..1]</text></g><?plantuml-src dPPRRzem5CVV-HHkUTkM2gPf3-bKhQLNRRsePMkdZg53V00Bn_PiXvPg7tvEIeCJGg1z0kL_yZjNdzYW9G9YD0eYl4456gpKH4Y13JDX8dqGauY3CSTIs1lsXAJzgR55SSW4akzd9wVTo-lzYvEZnfRIC8g1cEaeC_louttx-7ExjKVkxdoMZ9MZEvQTSIH9p3zwweC6TOx6m0Xl6RLZqcwrF7bVQ_dGaTo5s3m7BQLecDKPa4Od3PninwXCG37YuQtKa-2mSxPDxk-RouzxFT8SG3G9RnWA0RiM7sruEsOM6vMG857tpP66sOU1vBGN_DiZssOC4GzGvMR1XQIuNGq82OqiwjY4mDsl0CkcIDnZJOSX1p6wiPg94I7thPsTTpr2rc4iixmQqAu7e9hAA8G7q2XS0ow77Ic6d4KsXJqQ6Wwav0ZYcTHUIuhchn-YYJHJbadnGZ9UJdMWD0KxKxZUfPb84mffuSNDSmnAoocZgCye8IBX_DK0AerXwzyFai1ll7CfB1kw5uFY37XzMjYuSz9gxRVswdCCQC75fHw1O4zPk4jibGmuC-EDqJf58sVXqQFIhlUEcVNHFM6chn6uEy-qFvZvlDMpLAe61Oj7LtcGAJLzrASoIc9NX3Vbps60VBcwRcBCi_QQr7Fg5MZE80qAzAphQkb77L0UAj-WdrPxGp_9lCGfn7cnB68gQzxYm3muwrEW1VLDjRdICd9TNCIUuJLoLtNQbNCvHzSkbbA1bWh-XqPWtJd3APE9-OdQ-57FqR_v9bOR3LCgTDrAA8nJMhb-kYZULAuPWlRdCwlMudZ-Sl8IT_vTMLKNzssfbcg-BsNawYNYqrTPfOuo-05txfRW5Ul3fox9UTnNmB6RwB-9P0PtQpoiEag-csgRr_igR1ZVWITK5wIyz0gNWeMGXtGjPy0FU89rdIlDQ7aOSYcdVXl3XDKbM1XHd-S9QpfUN0g5BdXA7j8XwCarqeeqgvTOeN05BKSUkriRy8nLbslbPlVZhJ1Oa_lY6b21AubhKFc5e6hQ2be9D7O-ICHqnF7vFyRApaYCyS2jmuR6MBgBtzT4S2OcIFy3?></g><title id="schema-title">Diagram for shape meps-decl:Work-DCI</title><desc id="schema-desc">This diagram shows a UML model centered around the meps-decl:Work-DCI entity</desc></svg></div><small class="form-text text-muted">Click diagram to navigate to corresponding section | <a href="http://www.plantuml.com/plantuml/png/dPPRRzem5CVV-HHkUTkM2gPf3-bKhQLNRRsePMkdZg53V00Bn_PiXvPg7tvEIeCJGg1z0kL_yZjNdzYW9G9YD0eYl4456gpKH4Y13JDX8dqGauY3CSTIs1lsXAJzgR55SSW4akzd9wVTo-lzYvEZnfRIC8g1cEaeC_louttx-7ExjKVkxdoMZ9MZEvQTSIH9p3zwweC6TOx6m0Xl6RLZqcwrF7bVQ_dGaTo5s3m7BQLecDKPa4Od3PninwXCG37YuQtKa-2mSxPDxk-RouzxFT8SG3G9RnWA0RiM7sruEsOM6vMG857tpP66sOU1vBGN_DiZssOC4GzGvMR1XQIuNGq82OqiwjY4mDsl0CkcIDnZJOSX1p6wiPg94I7thPsTTpr2rc4iixmQqAu7e9hAA8G7q2XS0ow77Ic6d4KsXJqQ6Wwav0ZYcTHUIuhchn-YYJHJbadnGZ9UJdMWD0KxKxZUfPb84mffuSNDSmnAoocZgCye8IBX_DK0AerXwzyFai1ll7CfB1kw5uFY37XzMjYuSz9gxRVswdCCQC75fHw1O4zPk4jibGmuC-EDqJf58sVXqQFIhlUEcVNHFM6chn6uEy-qFvZvlDMpLAe61Oj7LtcGAJLzrASoIc9NX3Vbps60VBcwRcBCi_QQr7Fg5MZE80qAzAphQkb77L0UAj-WdrPxGp_9lCGfn7cnB68gQzxYm3muwrEW1VLDjRdICd9TNCIUuJLoLtNQbNCvHzSkbbA1bWh-XqPWtJd3APE9-OdQ-57FqR_v9bOR3LCgTDrAA8nJMhb-kYZULAuPWlRdCwlMudZ-Sl8IT_vTMLKNzssfbcg-BsNawYNYqrTPfOuo-05txfRW5Ul3fox9UTnNmB6RwB-9P0PtQpoiEag-csgRr_igR1ZVWITK5wIyz0gNWeMGXtGjPy0FU89rdIlDQ7aOSYcdVXl3XDKbM1XHd-S9QpfUN0g5BdXA7j8XwCarqeeqgvTOeN05BKSUkriRy8nLbslbPlVZhJ1Oa_lY6b21AubhKFc5e6hQ2be9D7O-ICHqnF7vFyRApaYCyS2jmuR6MBgBtzT4S2OcIFy3" target="_blank" aria-label="Opens the diagram as an image in a new tab">Download as an image<svg xmlns="http://www.w3.org/2000/svg" style="width:18px; vertical-align: middle; margin-left: 4px;" viewBox="0 0 640 640">
                            <path opacity=".4" d="M96 192L425.4 192L260.7 356.7L249.4 368L272 390.6L283.3 379.3L448 214.6L448 544L96 544L96 192z"></path>
                            <path d="M368 64L352 64L352 96L521.4 96L260.7 356.7L249.4 368L272 390.6L283.3 379.3L544 118.6L544 288L576 288L576 64L368 64zM80 160L64 160L64 576L480 576L480 384L448 384L448 544L96 544L96 192L256 192L256 160L80 160z"></path></svg></a></small>
                   <!--@startuml
@@ -646,29 +628,35 @@ skinparam ArrowColor #Maroon
 set namespaceSeparator none 
 Class "meps-decl:Work-DCI" [[#meps-decl:Work-DCI]] #back:Sienna;text:White
 "meps-decl:Work-DCI" -up[#gray,bold]-|> "shacl-ep:Work-DCI-Node"
-"meps-decl:Work-DCI" : dcterms:alternative  : rdf:langString  [1..*]  
-"meps-decl:Work-DCI" : dcterms:identifier  : xsd:string  [1..1]  
-"meps-decl:Work-DCI" : dcterms:publisher  [1..1]  = ep-org:EU_PARLIAMENT  
+"meps-decl:Work-DCI" : dcterms:alternative  : rdf:langString  [0..*]  
 "meps-decl:Work-DCI" : dcterms:title  : rdf:langString  [1..*]  
-"meps-decl:Work-DCI" : eli-dl:parliamentary_term  [1..1]  
-"meps-decl:Work-DCI" : eli:date_document  : xsd:date  [1..1]  
 "meps-decl:Work-DCI" : epvoc:awarenessOfConflict  : xsd:boolean  [1..1]  
 "meps-decl:Work-DCI" : epvoc:conflictDescription  : xsd:string  [0..1]  
-"meps-decl:Work-DCI" : epvoc:identifierYear  : xsd:string  [1..1]  
-"meps-decl:Work-DCI" : rdf:type  [1..1]  = eli:Work  
-"meps-decl:Work-DCI" : rdfs:label  : xsd:string  [1..1]  
+"meps-decl:Work-DCI" : rdf:type  [1..1]  
 "meps-decl:Work-DCI" : skos:notation  : epvoc:providerId  null  
 "meps-decl:Work-DCI" : skos:notation  : epvoc:dossierId  null  
-"meps-decl:Work-DCI" -u-> "eli:Expression" : eli:is_realized_by<U+00A0>[1..*]  
-"meps-decl:Work-DCI" -d-> "eli-dl:Participation" : epvoc:workHadParticipation<U+00A0>[1..1]  
-"meps-decl:Work-DCI" -r-> "shacl-ep:Process-Node" : eli:refers_to<U+00A0>[0..*]  
-"meps-decl:Work-DCI" -u-> "shacl-ep:Work-DCI-Node" : ^dcat:previousVersion<U+00A0>[0..*]  \ldcat:previousVersion<U+00A0>[0..*]  
-"meps-decl:Work-DCI" -d-> "shacl-ep:WorkType-Node" : eli:work_type<U+00A0>[1..1]  
+"meps-decl:Work-DCI" -u-> "shacl-ep:identifier-Work-DCI-Node" : dcterms:identifier<U+00A0>[1..1]  
+"meps-decl:Work-DCI" -d-> "shacl-ep:Organization-Node" : dcterms:publisher<U+00A0>[1..1]  
+"meps-decl:Work-DCI" -r-> "eli:Expression" : eli:is_realized_by<U+00A0>[1..*]  
+"meps-decl:Work-DCI" -u-> "shacl-ep:dateEP-Node" : eli:date_document<U+00A0>[1..1]  
+"meps-decl:Work-DCI" -d-> "shacl-ep:label-Work-DCI-Node" : rdfs:label<U+00A0>[1..1]  
+"meps-decl:Work-DCI" -r-> "shacl-ep:ParliamentaryTerm-Node" : eli-dl:parliamentary_term<U+00A0>[1..1]  
+"meps-decl:Work-DCI" -u-> "eli-dl:Participation" : epvoc:workHadParticipation<U+00A0>[1..1]  
+"meps-decl:Work-DCI" -d-> "shacl-ep:Process-Node" : epvoc:relatedToProcess<U+00A0>[0..*]  
+"meps-decl:Work-DCI" -r-> "shacl-ep:Work-DCI-Node" : ^dcat:previousVersion<U+00A0>[0..*]  \ldcat:previousVersion<U+00A0>[0..*]  
+"meps-decl:Work-DCI" -u-> "shacl-ep:WorkType-Node" : eli:work_type<U+00A0>[1..1]  
+"meps-decl:Work-DCI" -d-> "shacl-ep:yearEP-Node" : epvoc:identifierYear<U+00A0>[1..1]  
 Class "shacl-ep:Work-DCI-Node" [[#shacl-ep:Work-DCI-Node]] #back:Sienna;text:White
+Class "shacl-ep:identifier-Work-DCI-Node" [[#shacl-ep:identifier-Work-DCI-Node]] #text:Black
+Class "shacl-ep:Organization-Node" [[#shacl-ep:Organization-Node]] #back:PaleTurquoise;text:Black
+Class "shacl-ep:ParliamentaryTerm-Node" [[#shacl-ep:ParliamentaryTerm-Node]] #back:PaleTurquoise;text:Black
+Class "shacl-ep:dateEP-Node" [[#shacl-ep:dateEP-Node]] #text:Black
 Class "eli:Expression" [[#meps-decl:Expression]] #back:RoyalBlue;text:White
-Class "shacl-ep:Process-Node" [[#shacl-ep:Process-Node]] #back:DarkRed;text:White
 Class "shacl-ep:WorkType-Node" [[#shacl-ep:WorkType-Node]] #back:Khaki;text:Black
+Class "shacl-ep:yearEP-Node" [[#shacl-ep:yearEP-Node]] #text:Black
+Class "shacl-ep:Process-Node" [[#shacl-ep:Process-Node]] #back:DarkRed;text:White
 Class "eli-dl:Participation" [[#meps-decl:Participation]] #back:FloralWhite;text:Black
+Class "shacl-ep:label-Work-DCI-Node" [[#shacl-ep:label-Work-DCI-Node]] #text:Black
 Class "shacl-ep:providerId-Node" [[#shacl-ep:providerId-Node]] #text:Black
 Class "shacl-ep:dossierId-Node" [[#shacl-ep:dossierId-Node]] #text:Black
 hide circle
@@ -698,7 +686,7 @@ remove @unlinked
                         <td>inverse previous version</td>
                         <td id="meps-decl:Work-DCI_^dcat:previousVersion" style="position: relative; width: 100px; overflow: hidden;" onmouseover="this.style.overflow='';" onmouseout="this.style.overflow='hidden';">
                            <div>
-                              <div class="anchors-doc"><a href="#meps-decl:Work-DCI_^dcat:previousVersion">#</a></div><code>^dcat:previousVersion</code></div>
+                              <div class="anchors-doc"><a href="#meps-decl:Work-DCI_^dcat:previousVersion">#</a></div><code><a href="5ddb462930394dd7aee8f1b82778c6b28">^dcat:previousVersion</a></code></div>
                         </td>
                         <td><code><a href="#shacl-ep:Work-DCI-Node">Work DCI Node</a></code><br><small></small></td>
                         <td>
@@ -728,7 +716,7 @@ remove @unlinked
                         </td>
                         <td><code>rdf:langString</code><br><small></small></td>
                         <td>
-                           <div style="width:30px">1..*</div>
+                           <div style="width:30px">0..*</div>
                         </td>
                      </tr>
                   </tbody>
@@ -739,7 +727,7 @@ remove @unlinked
                            <div>
                               <div class="anchors-doc"><a href="#meps-decl:Work-DCI_dcterms:identifier">#</a></div><code><a href="http://purl.org/dc/terms/identifier">dcterms:identifier</a></code></div>
                         </td>
-                        <td><code>xsd:string</code><br><small>^[A-Z]{2,8}-[0-9]+-[0-9]{4}-[0-9]{2}-[0-9]{2}-[0-9]+$</small></td>
+                        <td><code><a href="#shacl-ep:identifier-Work-DCI-Node">identifier pattern Node</a></code><br><small></small></td>
                         <td>
                            <div style="width:30px">1..1</div>
                         </td>
@@ -760,7 +748,7 @@ remove @unlinked
                            <div>
                               <div class="anchors-doc"><a href="#meps-decl:Work-DCI_dcterms:publisher">#</a></div><code><a href="http://purl.org/dc/terms/publisher">dcterms:publisher</a></code></div>
                         </td>
-                        <td><code><a href="https://data.europarl.europa.eu/org/EU_PARLIAMENT">ep-org:EU_PARLIAMENT</a></code><br><small></small></td>
+                        <td><code><a href="#shacl-ep:Organization-Node">Organization Node</a></code><br><small><a href="https://data.europarl.europa.eu/org/EU_PARLIAMENT">ep-org:EU_PARLIAMENT</a></small><br><small></small></td>
                         <td>
                            <div style="width:30px">1..1</div>
                         </td>
@@ -779,7 +767,11 @@ remove @unlinked
                         <td>title</td>
                         <td id="meps-decl:Work-DCI_dcterms:title" style="position: relative; width: 100px; overflow: hidden;" onmouseover="this.style.overflow='';" onmouseout="this.style.overflow='hidden';">
                            <div>
-                              <div class="anchors-doc"><a href="#meps-decl:Work-DCI_dcterms:title">#</a></div><code><a href="http://purl.org/dc/terms/title">dcterms:title</a></code></div>
+                              <div class="anchors-doc"><a href="#meps-decl:Work-DCI_dcterms:title">#</a></div><code><a href="http://purl.org/dc/terms/title">dcterms:title</a></code>
+                              			&nbsp;
+                              			<span title="Main human-readable label of the entity (LabelRole)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" style="width:18px; vertical-align: middle;">
+                                    <path class="fa-secondary" opacity=".4" fill="#af0e16" d="M16 80l0 149.5c0 12.7 5.1 24.9 14.1 33.9l176 176c18.7 18.7 49.1 18.7 67.9 0L407.4 305.9c18.7-18.7 18.7-49.1 0-67.9l-176-176c-9-9-21.2-14.1-33.9-14.1L48 48C30.3 48 16 62.3 16 80zm136 64a40 40 0 1 1 -80 0 40 40 0 1 1 80 0z"></path>
+                                    <path class="fa-primary" fill="#af0e16" d="M16 229.5c0 12.7 5.1 24.9 14.1 33.9l176 176c18.7 18.7 49.1 18.7 67.9 0L407.4 305.9c18.7-18.7 18.7-49.1 0-67.9l-176-176c-9-9-21.2-14.1-33.9-14.1L48 48C30.3 48 16 62.3 16 80l0 149.5zm-16 0L0 80C0 53.5 21.5 32 48 32l149.5 0c17 0 33.3 6.7 45.3 18.7l176 176c25 25 25 65.5 0 90.5L285.3 450.7c-25 25-65.5 25-90.5 0l-176-176C6.7 262.7 0 246.5 0 229.5zM112 104a40 40 0 1 1 0 80 40 40 0 1 1 0-80zm24 40a24 24 0 1 0 -48 0 24 24 0 1 0 48 0z"></path></svg></span></div>
                         </td>
                         <td><code>rdf:langString</code><br><small></small></td>
                         <td>
@@ -803,7 +795,7 @@ remove @unlinked
                            <div>
                               <div class="anchors-doc"><a href="#meps-decl:Work-DCI_eli-dl:parliamentary_term">#</a></div><code><a href="http://data.europa.eu/eli/eli-draft-legislation-ontology#parliamentary_term">eli-dl:parliamentary_term</a></code></div>
                         </td>
-                        <td><code>IRI</code><br><small>^https://data.europarl.europa.eu/org/ep-[0-9][0-9]?$</small></td>
+                        <td><code><a href="#shacl-ep:ParliamentaryTerm-Node">ParliamentaryTerm Node</a></code><br><small></small></td>
                         <td>
                            <div style="width:30px">1..1</div>
                         </td>
@@ -824,7 +816,7 @@ remove @unlinked
                            <div>
                               <div class="anchors-doc"><a href="#meps-decl:Work-DCI_eli:date_document">#</a></div><code><a href="http://data.europa.eu/eli/ontology#date_document">eli:date_document</a></code></div>
                         </td>
-                        <td><code>xsd:date</code><br><small></small></td>
+                        <td><code><a href="#shacl-ep:dateEP-Node">shacl-ep:dateEP-Node</a></code><br><small></small></td>
                         <td>
                            <div style="width:30px">1..1</div>
                         </td>
@@ -850,17 +842,12 @@ remove @unlinked
                            <div style="width:30px">1..*</div>
                         </td>
                      </tr>
-                  </tbody>
-                  <tbody>
-                     <tr style="" id="meps-decl:Work-DCI_refers_to">
-                        <td>refers to</td>
-                        <td id="meps-decl:Work-DCI_eli:refers_to" style="position: relative; width: 100px; overflow: hidden;" onmouseover="this.style.overflow='';" onmouseout="this.style.overflow='hidden';">
-                           <div>
-                              <div class="anchors-doc"><a href="#meps-decl:Work-DCI_eli:refers_to">#</a></div><code><a href="http://data.europa.eu/eli/ontology#refers_to">eli:refers_to</a></code></div>
-                        </td>
-                        <td><code><a href="#shacl-ep:Process-Node">Process Node</a></code><br><small></small></td>
-                        <td>
-                           <div style="width:30px">0..*</div>
+                     <tr style="" class="sp_hidden_line">
+                        <td colspan="4">
+                           <div style="padding-left: 3.5em; margin-top: -15px; font-size:smaller;">
+                              <div>
+                                 									➙ Example: https://data.europarl.europa.eu/eli/dl/doc/DCI-197491-2024-07-19-123456/en</div>
+                           </div>
                         </td>
                      </tr>
                   </tbody>
@@ -926,7 +913,7 @@ remove @unlinked
                            <div>
                               <div class="anchors-doc"><a href="#meps-decl:Work-DCI_epvoc:identifierYear">#</a></div><code><a href="https://data.europarl.europa.eu/def/epvoc#identifierYear">epvoc:identifierYear</a></code></div>
                         </td>
-                        <td><code>xsd:string</code><br><small></small></td>
+                        <td><code><a href="#shacl-ep:yearEP-Node">yearEP Node</a></code><br><small></small></td>
                         <td>
                            <div style="width:30px">1..1</div>
                         </td>
@@ -937,6 +924,19 @@ remove @unlinked
                               <div>
                                  									➙ Example: 2023</div>
                            </div>
+                        </td>
+                     </tr>
+                  </tbody>
+                  <tbody>
+                     <tr style="" id="meps-decl:Work-DCI_relatedToProcess">
+                        <td>related to process</td>
+                        <td id="meps-decl:Work-DCI_epvoc:relatedToProcess" style="position: relative; width: 100px; overflow: hidden;" onmouseover="this.style.overflow='';" onmouseout="this.style.overflow='hidden';">
+                           <div>
+                              <div class="anchors-doc"><a href="#meps-decl:Work-DCI_epvoc:relatedToProcess">#</a></div><code><a href="https://data.europarl.europa.eu/def/epvoc#relatedToProcess">epvoc:relatedToProcess</a></code></div>
+                        </td>
+                        <td><code><a href="#shacl-ep:Process-Node">Process Node</a></code><br><small></small></td>
+                        <td>
+                           <div style="width:30px">0..*</div>
                         </td>
                      </tr>
                   </tbody>
@@ -960,7 +960,7 @@ remove @unlinked
                            <div>
                               <div class="anchors-doc"><a href="#meps-decl:Work-DCI_rdf:type">#</a></div><code><a href="http://www.w3.org/1999/02/22-rdf-syntax-ns#type">rdf:type</a></code></div>
                         </td>
-                        <td><code><a href="http://data.europa.eu/eli/ontology#Work">eli:Work</a></code><br><small></small></td>
+                        <td><code>IRI</code><br><small><a href="http://data.europa.eu/eli/ontology#Work">eli:Work</a></small><br><small></small></td>
                         <td>
                            <div style="width:30px">1..1</div>
                         </td>
@@ -973,7 +973,7 @@ remove @unlinked
                            <div>
                               <div class="anchors-doc"><a href="#meps-decl:Work-DCI_rdfs:label">#</a></div><code><a href="http://www.w3.org/2000/01/rdf-schema#label">rdfs:label</a></code></div>
                         </td>
-                        <td><code>xsd:string</code><br><small>^[A-Z]{2,8}-[0-9]+-[0-9]{4}-[0-9]{2}-[0-9]{2}-[0-9]+$</small></td>
+                        <td><code><a href="#shacl-ep:label-Work-DCI-Node">shacl-ep:label-Work-DCI-Node</a></code><br><small></small></td>
                         <td>
                            <div style="width:30px">1..1</div>
                         </td>
@@ -988,7 +988,7 @@ remove @unlinked
                      </tr>
                   </tbody>
                   <tbody>
-                     <tr style="" id="meps-decl:Work-DCI_notationProviderId">
+                     <tr style="" id="meps-decl:Work-DCI_notation_providerId">
                         <td>data provider identifier</td>
                         <td id="meps-decl:Work-DCI_skos:notation" style="position: relative; width: 100px; overflow: hidden;" onmouseover="this.style.overflow='';" onmouseout="this.style.overflow='hidden';">
                            <div>
@@ -1009,7 +1009,7 @@ remove @unlinked
                      </tr>
                   </tbody>
                   <tbody>
-                     <tr style="" id="meps-decl:Work-DCI_notationDossierId">
+                     <tr style="" id="meps-decl:Work-DCI_notation_dossierId">
                         <td>dossier identifier</td>
                         <td id="meps-decl:Work-DCI_skos:notation" style="position: relative; width: 100px; overflow: hidden;" onmouseover="this.style.overflow='';" onmouseout="this.style.overflow='hidden';">
                            <div>
@@ -1041,23 +1041,17 @@ remove @unlinked
                   <tr>
                      <td colspan="4"><em>No specific properties</em></td>
                   </tr>
+                  <tr class="sp_propertyGroup">
+                     <td colspan="4">Properties from <a href="#shacl-ep:Doc-Node">Doc Node</a></td>
+                  </tr>
+                  <tr>
+                     <td colspan="4"><em>No specific properties</em></td>
+                  </tr>
                </table>
             </section>
             <section id="meps-decl:Work-DCI-constraints">
                <h4>Additionnal constraints</h4>
                <ul class="constraint_list">
-                  <li>If a Work has a Participation with a foreseen participant (epvoc:capacityPerson) and
-                     a participant (eli-dl:had_participant_person), then both must refer to the same Person.<code>
-                        <pre class="sparql">PREFIX epvoc: &lt;https://data.europarl.europa.eu/def/epvoc#&gt;
-PREFIX eli-dl: &lt;http://data.europa.eu/eli/eli-draft-legislation-ontology#&gt;
-SELECT $this $person1 $person2
-WHERE {
- $this epvoc:workHadParticipation ?participation .
- ?participation epvoc:inCapacityOf ?foreseen_participation .
- ?foreseen_participation epvoc:capacityPerson ?person1 .
- ?participation eli-dl:had_participant_person ?person2 .
- FILTER(?person1 != ?person2)
-}</pre></code></li>
                   <li>The local part of the URI must be identical to the content of dcterms:identifier<code>
                         <pre class="sparql">PREFIX dcterms: &lt;http://purl.org/dc/terms/&gt;
 SELECT $this ?localName ?identifier
@@ -1070,6 +1064,9 @@ WHERE {
                </ul>
             </section>
          </section>
+      </section>
+      <section class="sp_space_sectoin">
+         <h2 id="supportive" class="sp_section_subtitle">Supportive Entities</h2>
          <section id="meps-decl:Participation" style="margin-top: -5px;">
             <h3>meps-decl:Participation</h3>
             <div class="sp_section_title_table_wrapper"><code class="sp_section_uri">https://data.europarl.europa.eu/def/meps-declarations#Participation</code></div>
@@ -1084,16 +1081,15 @@ WHERE {
                <div class="sp_syntax">
                   <div class="sp_syntax-header">Identifier or value specification (IRI)</div>
                   <ul>
-                     <li>URI or value pattern: <code>^https://data.europarl.europa.eu/eli/dl/participation/.*$</code></li>
                      <li>Example: <code>https://data.europarl.europa.eu/eli/dl/participation/DCI-197491-2024-07-19-123456-AUTHOR</code></li>
-                     <li>Conforms to: <a href="#shacl-ep:Participation-Node">Participation Node</a></li>
+                     <li>Conforms to: <a href="#shacl-ep:Participation-Person-Work-DCI-Node">Participation Person Work DCI Node</a></li>
                   </ul>
                </div>
             </section>
             <section id="meps-decl:Participation-diagram" style="margin-top: -25px;">
                <h4>Diagram</h4>
                <div>
-                  <div class="sp_section_nodeshape_center"><?xml version="1.0" encoding="UTF-8"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-labelledby="schema-title schema-desc" contentStyleType="text/css" data-diagram-type="CLASS" height="343px" preserveAspectRatio="none" role="img" style="width:434px;height:343px;background:#FFFFFF;" version="1.1" viewBox="0 0 434 343" width="434px" zoomAndPan="magnify"><?plantuml 1.2026.8?><defs xmlns=""/><g font-family="sans-serif" ><!--class eli-dl:Participation--><g class="entity" data-qualified-name="eli-dl.Participation" data-source-line="9" id="ent0001"><a href="#meps-decl:Participation" target="_top" title="#meps-decl:Participation" xlink:actuate="onRequest" xlink:href="#meps-decl:Participation" xlink:show="new" xlink:title="#meps-decl:Participation" xlink:type="simple"><rect fill="#FFFAF0" height="115.781" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="365.89" x="7" y="110"/><text fill="#000" font-size="14"  x="126.463" y="127.995">eli-dl:Participation</text><line style="stroke:#181818;stroke-width:0.5;" x1="8" x2="371.89" y1="136.297" y2="136.297"/><text fill="#000" font-size="14"  x="13" y="153.292">eli-dl:activity_date  : xsd:date  [1..1]</text><text fill="#000" font-size="14"  x="13" y="169.589">eli-dl:parliamentary_term  [1..1]</text><text fill="#000" font-size="14"  x="13" y="185.886">eli-dl:participation_role  [1..1]  = ep-roles:AUTHOR</text><text fill="#000" font-size="14"  x="13" y="202.183">epvoc:politicalGroup  [1..1]</text><text fill="#000" font-size="14"  x="13" y="218.479">rdf:type  [1..1]  = eli-dl:Participation</text></a></g><!--class epvoc:ForeseenCapacity--><g class="entity" data-qualified-name="epvoc.ForeseenCapacity" data-source-line="15" id="ent0002"><a href="#meps-decl:ForeseenCapacity" target="_top" title="#meps-decl:ForeseenCapacity" xlink:actuate="onRequest" xlink:href="#meps-decl:ForeseenCapacity" xlink:show="new" xlink:title="#meps-decl:ForeseenCapacity" xlink:type="simple"><rect fill="#F5DEB3" height="26.297" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="178.327" x="101" y="7"/><text fill="#000" font-size="14"  x="104" y="24.995">epvoc:ForeseenCapacity</text></a></g><!--class shacl-ep:Person-Node--><g class="entity" data-qualified-name="shacl-ep.Person-Node" data-source-line="16" id="ent0005"><a href="#shacl-ep:Person-Node" target="_top" title="#shacl-ep:Person-Node" xlink:actuate="onRequest" xlink:href="#shacl-ep:Person-Node" xlink:show="new" xlink:title="#shacl-ep:Person-Node" xlink:type="simple"><rect fill="#AFEEEE" height="26.297" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="158.735" x="110.5" y="303"/><text fill="#000" font-size="14"  x="113.5" y="320.995">shacl-ep:Person-Node</text></a></g><!--reverse link epvoc:ForeseenCapacity to eli-dl:Participation--><g class="link" data-entity-1="ent0002" data-entity-2="ent0001" data-link-type="dependency" data-source-line="15" id="lnk4"><path codeLine="15" d="M190,38.2 C190,55.06 190,81.6 190,109.83" fill="none" id="epvoc:ForeseenCapacity-backto-eli-dl:Participation" style="stroke:#800000;stroke-width:1;"/><polygon fill="#800000" points="190,33.2,186,42.2,190,38.2,194,42.2,190,33.2" style="stroke:#800000;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/><text fill="#000" font-size="13"  x="191" y="76.067">epvoc:inCapacityOf [1..1]</text></g><!--link eli-dl:Participation to shacl-ep:Person-Node--><g class="link" data-entity-1="ent0001" data-entity-2="ent0005" data-link-type="dependency" data-source-line="16" id="lnk6"><path codeLine="16" d="M190,226.28 C190,254.56 190,281.15 190,297.95" fill="none" id="eli-dl:Participation-to-shacl-ep:Person-Node" style="stroke:#800000;stroke-width:1;"/><polygon fill="#800000" points="190,302.95,194,293.95,190,297.95,186,293.95,190,302.95" style="stroke:#800000;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/><text fill="#000" font-size="13"  x="191" y="269.067">eli-dl:had_participant_person [1..1]</text></g><?plantuml-src bPBTRXen48NlzoacuRBQQBUgUh5jKIagf58JK49498HM4tjWBVnNsqkoVVeQaf8bXQQziywClpbZ7qy1D2ho5XbTaqM7mJZGHbFYLq9l10LCelS3eyEr-4cGlqjEE2s49lZ-RNW-6LtrBeTVanFhSAaG_7gvRVjuyoOVlC-pBjpUjbb6sKYFhD18Wbh9jwtglKDxGTxZagQ2XmhoB6kLUywP-xwHqMBd0fqnEl77Du2alp4EfoH5ocKnHXS44nQ3CFeKPhEE8kjJJkn5RJw7pXsoLJ68ar1EAn7eGw27K7oHKKwE00juqf45iHQXAJa6WgW_U5uydcVvsLa-1tYL4HUH8kwb0xgc3EJK_rr-rajdP6lo9o2RRYHVz6ucvwEhl_Bish326YcYZdBeJ6t_nOVZYo8qTd_iWTxZZBHEk_7djlC7nf4dqdsCdnpVzTcPs6cZHGnSblMoxclkKhuX-mgPJCaMOtBUwFJIS6gzO8MytBsY3gNTTlqnuYbWXs4nO8SAktIDKTAaTZzg8_nUldx7ziZoUy5zMTxHfnLXQ5ChmGcOS4pIuvcK3GqeKdVHNE98cJN1vrfBeLV4Vm40?></g><title id="schema-title">Diagram for shape meps-decl:Participation</title><desc id="schema-desc">This diagram shows a UML model centered around the meps-decl:Participation entity</desc></svg></div><small class="form-text text-muted">Click diagram to navigate to corresponding section | <a href="http://www.plantuml.com/plantuml/png/bPBTRXen48NlzoacuRBQQBUgUh5jKIagf58JK49498HM4tjWBVnNsqkoVVeQaf8bXQQziywClpbZ7qy1D2ho5XbTaqM7mJZGHbFYLq9l10LCelS3eyEr-4cGlqjEE2s49lZ-RNW-6LtrBeTVanFhSAaG_7gvRVjuyoOVlC-pBjpUjbb6sKYFhD18Wbh9jwtglKDxGTxZagQ2XmhoB6kLUywP-xwHqMBd0fqnEl77Du2alp4EfoH5ocKnHXS44nQ3CFeKPhEE8kjJJkn5RJw7pXsoLJ68ar1EAn7eGw27K7oHKKwE00juqf45iHQXAJa6WgW_U5uydcVvsLa-1tYL4HUH8kwb0xgc3EJK_rr-rajdP6lo9o2RRYHVz6ucvwEhl_Bish326YcYZdBeJ6t_nOVZYo8qTd_iWTxZZBHEk_7djlC7nf4dqdsCdnpVzTcPs6cZHGnSblMoxclkKhuX-mgPJCaMOtBUwFJIS6gzO8MytBsY3gNTTlqnuYbWXs4nO8SAktIDKTAaTZzg8_nUldx7ziZoUy5zMTxHfnLXQ5ChmGcOS4pIuvcK3GqeKdVHNE98cJN1vrfBeLV4Vm40" target="_blank" aria-label="Opens the diagram as an image in a new tab">Download as an image<svg xmlns="http://www.w3.org/2000/svg" style="width:18px; vertical-align: middle; margin-left: 4px;" viewBox="0 0 640 640">
+                  <div class="sp_section_nodeshape_center"><?xml version="1.0" encoding="UTF-8"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-labelledby="schema-title schema-desc" contentStyleType="text/css" data-diagram-type="CLASS" height="297px" preserveAspectRatio="none" role="img" style="width:1059px;height:297px;background:#FFFFFF;" version="1.1" viewBox="0 0 1059 297" width="1059px" zoomAndPan="magnify"><?plantuml 1.2026.8?><defs xmlns=""/><g font-family="sans-serif" ><!--class eli-dl:Participation--><g class="entity" data-qualified-name="eli-dl.Participation" data-source-line="9" id="ent0001"><a href="#meps-decl:Participation" target="_top" title="#meps-decl:Participation" xlink:actuate="onRequest" xlink:href="#meps-decl:Participation" xlink:show="new" xlink:title="#meps-decl:Participation" xlink:type="simple"><rect fill="#FFFAF0" height="68.818" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="236.916" x="142" y="111"/><text fill="#000" font-size="14"  x="200.517" y="129.563">eli-dl:Participation</text><line style="stroke:#181818;stroke-width:0.5;" x1="143" x2="377.916" y1="137.939" y2="137.939"/><text fill="#000" font-size="14"  x="148" y="155.502">eli-dl:activity_id  : xsd:string  [0..1]</text><text fill="#000" font-size="14"  x="148" y="172.441">rdf:type  [1..1]</text></a></g><!--class shacl-ep:Person-MEP-Node--><g class="entity" data-qualified-name="shacl-ep.Person-MEP-Node" data-source-line="12" id="ent0002"><a href="#shacl-ep:Person-MEP-Node" target="_top" title="#shacl-ep:Person-MEP-Node" xlink:actuate="onRequest" xlink:href="#shacl-ep:Person-MEP-Node" xlink:show="new" xlink:title="#shacl-ep:Person-MEP-Node" xlink:type="simple"><rect fill="#AFEEEE" height="26.939" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="193.113" x="193" y="7"/><text fill="#000" font-size="14"  x="196" y="25.563">shacl-ep:Person-MEP-Node</text></a></g><!--class shacl-ep:ParliamentaryTerm-Node--><g class="entity" data-qualified-name="shacl-ep.ParliamentaryTerm-Node" data-source-line="13" id="ent0005"><a href="#shacl-ep:ParliamentaryTerm-Node" target="_top" title="#shacl-ep:ParliamentaryTerm-Node" xlink:actuate="onRequest" xlink:href="#shacl-ep:ParliamentaryTerm-Node" xlink:show="new" xlink:title="#shacl-ep:ParliamentaryTerm-Node" xlink:type="simple"><rect fill="#AFEEEE" height="26.939" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="235.968" x="23.5" y="257"/><text fill="#000" font-size="14"  x="26.5" y="275.563">shacl-ep:ParliamentaryTerm-Node</text></a></g><!--class shacl-ep:Organization-PoliticalGroup-Node--><g class="entity" data-qualified-name="shacl-ep.Organization-PoliticalGroup-Node" data-source-line="14" id="ent0007"><a href="#shacl-ep:Organization-PoliticalGroup-Node" target="_top" title="#shacl-ep:Organization-PoliticalGroup-Node" xlink:actuate="onRequest" xlink:href="#shacl-ep:Organization-PoliticalGroup-Node" xlink:show="new" xlink:title="#shacl-ep:Organization-PoliticalGroup-Node" xlink:type="simple"><rect fill="#AFEEEE" height="26.939" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="293.294" x="751" y="132"/><text fill="#000" font-size="14"  x="754" y="150.563">shacl-ep:Organization-PoliticalGroup-Node</text></a></g><!--class shacl-ep:Role-Node--><g class="entity" data-qualified-name="shacl-ep.Role-Node" data-source-line="15" id="ent0009"><a href="#shacl-ep:Role-Node" target="_top" title="#shacl-ep:Role-Node" xlink:actuate="onRequest" xlink:href="#shacl-ep:Role-Node" xlink:show="new" xlink:title="#shacl-ep:Role-Node" xlink:type="simple"><rect fill="#F0E68C" height="26.939" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="139.198" x="7" y="7"/><text fill="#000" font-size="14"  x="10" y="25.563">shacl-ep:Role-Node</text></a></g><!--class epvoc:ForeseenCapacity--><g class="entity" data-qualified-name="epvoc.ForeseenCapacity" data-source-line="16" id="ent0012"><a href="#meps-decl:ForeseenCapacity" target="_top" title="#meps-decl:ForeseenCapacity" xlink:actuate="onRequest" xlink:href="#meps-decl:ForeseenCapacity" xlink:show="new" xlink:title="#meps-decl:ForeseenCapacity" xlink:type="simple"><rect fill="#F5DEB3" height="26.939" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="171.464" x="295" y="257"/><text fill="#000" font-size="14"  x="298" y="275.563">epvoc:ForeseenCapacity</text></a></g><!--class shacl-ep:dateEP-Node--><g class="entity" data-qualified-name="shacl-ep.dateEP-Node" data-source-line="17" id="ent0014"><a href="#shacl-ep:dateEP-Node" target="_top" title="#shacl-ep:dateEP-Node" xlink:actuate="onRequest" xlink:href="#shacl-ep:dateEP-Node" xlink:show="new" xlink:title="#shacl-ep:dateEP-Node" xlink:type="simple"><rect fill="#F1F1F1" height="26.939" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="156.773" x="559" y="132"/><text fill="#000" font-size="14"  x="562" y="150.563">shacl-ep:dateEP-Node</text></a></g><!--reverse link shacl-ep:Person-MEP-Node to eli-dl:Participation--><g class="link" data-entity-1="ent0002" data-entity-2="ent0001" data-link-type="dependency" data-source-line="12" id="lnk4"><path codeLine="12" d="M285.361,39.066 C281.131,56.986 274.42,85.48 268.44,110.83" fill="none" id="shacl-ep:Person-MEP-Node-backto-eli-dl:Participation" style="stroke:#800000;stroke-width:1;"/><polygon fill="#800000" points="286.51,34.2,280.549,42.04,285.361,39.066,288.335,43.878,286.51,34.2" style="stroke:#800000;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/><text fill="#000" font-size="13"  x="279.5" y="77.594">eli-dl:had_participant_person [1..1]</text></g><!--link eli-dl:Participation to shacl-ep:ParliamentaryTerm-Node--><g class="link" data-entity-1="ent0001" data-entity-2="ent0005" data-link-type="dependency" data-source-line="13" id="lnk6"><path codeLine="13" d="M182.81,180.05 C170.78,188.28 159.66,198.2 151.5,210 C141.85,223.96 140.317,239.081 140.557,251.971" fill="none" id="eli-dl:Participation-to-shacl-ep:ParliamentaryTerm-Node" style="stroke:#800000;stroke-width:1;"/><polygon fill="#800000" points="140.65,256.97,144.482,247.897,140.557,251.971,136.483,248.046,140.65,256.97" style="stroke:#800000;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/><text fill="#000" font-size="13"  x="152.5" y="223.594">eli-dl:parliamentary_term [1..1]</text></g><!--link eli-dl:Participation to shacl-ep:Organization-PoliticalGroup-Node--><g class="link" data-entity-1="ent0001" data-entity-2="ent0007" data-link-type="dependency" data-source-line="14" id="lnk8"><path codeLine="14" d="M360.47,110.95 C454.31,83.13 598.42,52.26 722.5,76 C778.37,86.69 834.691,112.668 867.881,129.688" fill="none" id="eli-dl:Participation-to-shacl-ep:Organization-PoliticalGroup-Node" style="stroke:#800000;stroke-width:1;"/><polygon fill="#800000" points="872.33,131.97,866.147,124.304,867.881,129.688,862.496,131.423,872.33,131.97" style="stroke:#800000;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/><text fill="#000" font-size="13"  x="563.5" y="77.594">epvoc:politicalGroup [1..1]</text></g><!--reverse link shacl-ep:Role-Node to eli-dl:Participation--><g class="link" data-entity-1="ent0009" data-entity-2="ent0001" data-link-type="dependency" data-source-line="15" id="lnk11"><path codeLine="15" d="M77.625,38.985 C78.945,52.245 82.44,68.04 94.5,81 C107.64,95.12 124.26,106.12 141.87,114.7" fill="none" id="shacl-ep:Role-Node-backto-eli-dl:Participation" style="stroke:#800000;stroke-width:1;"/><polygon fill="#800000" points="77.13,34.01,74.041,43.362,77.625,38.985,82.002,42.57,77.13,34.01" style="stroke:#800000;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/><text fill="#000" font-size="13"  x="95.5" y="77.594">eli-dl:participation_role [1..1]</text></g><!--link eli-dl:Participation to epvoc:ForeseenCapacity--><g class="link" data-entity-1="ent0001" data-entity-2="ent0012" data-link-type="dependency" data-source-line="16" id="lnk13"><path codeLine="16" d="M308.58,180.01 C320,189.07 331.71,199.34 341.5,210 C354.87,224.55 364.329,239.791 371.369,252.441" fill="none" id="eli-dl:Participation-to-epvoc:ForeseenCapacity" style="stroke:#800000;stroke-width:1;"/><polygon fill="#800000" points="373.8,256.81,372.919,247.001,371.369,252.441,365.928,250.891,373.8,256.81" style="stroke:#800000;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/><text fill="#000" font-size="13"  x="355.5" y="223.594">epvoc:inCapacityOf [1..1]</text></g><!--link eli-dl:Participation to shacl-ep:dateEP-Node--><g class="link" data-entity-1="ent0001" data-entity-2="ent0014" data-link-type="dependency" data-source-line="17" id="lnk15"><path codeLine="17" d="M379.01,145.5 C437.62,145.5 501.76,145.5 553.78,145.5" fill="none" id="eli-dl:Participation-to-shacl-ep:dateEP-Node" style="stroke:#800000;stroke-width:1;"/><polygon fill="#800000" points="558.78,145.5,549.78,141.5,553.78,145.5,549.78,149.5,558.78,145.5" style="stroke:#800000;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/><text fill="#000" font-size="13"  x="397.5" y="139.094">eli-dl:activity_date [1..1]</text></g><?plantuml-src dLHTRzem57tFhxY5nobLCarxo2OqXWgRDbhKCb498NGRNuY5OtksGqj_VGtjGi97QVSMtNDypl7rlR7aG69ELcDADwJHe5C6f98Ks0MNwq8EgK1hkqgw6_v847yApXZDk2Ju_RFtOtXrtRxiNGHdsk0yHx3B-ORszS-7kFivZbfmUrlLKhdswbxBhGH1aOkF5VJUeEwJjJYd4MSkWpYAAd3R67NVKS97RFRHA2K3U_m647JMmQ51WeTC90CqZgTSe-DADc0yRkQaRSWetS4c4sZUORf8kju9nIZZZhuuUd39T-7BmH7115xgc3g-v6urvGnyzS6on3h3vHnW79sVnnE0ung6pHAtqkIvyUlSi0XRqB0PfY8adGp8M2N3_iKWl5ICAdaoP5FzxwnqKxrX-WUAedRKEcd3wZPe1FSDbmxDQaWcttNJLSBKUSQRdKpDwShCKVB73HWEbE2UYw9dLA6tddgfqaJNm3VRrVjthGGTkClsnDHunlkwzXolgmnP8jb1FwH-BhR1ULcxclrdbnWwsd_oSWJNy9xooruSrl1xSGXOBqLb1tObzgQlAhC3blirG473mlmj5BUr3TjJFp9qDPE3dFTxLUQWAb-MIyLV6Ixu0QLZZrxxuUp2fUee8tIlvJkz5jNOfzYd-vDnHf1oamfw_gPSknNabD_vPmqCvMf9yAsGWii5iIS0?></g><title id="schema-title">Diagram for shape meps-decl:Participation</title><desc id="schema-desc">This diagram shows a UML model centered around the meps-decl:Participation entity</desc></svg></div><small class="form-text text-muted">Click diagram to navigate to corresponding section | <a href="http://www.plantuml.com/plantuml/png/dLHTRzem57tFhxY5nobLCarxo2OqXWgRDbhKCb498NGRNuY5OtksGqj_VGtjGi97QVSMtNDypl7rlR7aG69ELcDADwJHe5C6f98Ks0MNwq8EgK1hkqgw6_v847yApXZDk2Ju_RFtOtXrtRxiNGHdsk0yHx3B-ORszS-7kFivZbfmUrlLKhdswbxBhGH1aOkF5VJUeEwJjJYd4MSkWpYAAd3R67NVKS97RFRHA2K3U_m647JMmQ51WeTC90CqZgTSe-DADc0yRkQaRSWetS4c4sZUORf8kju9nIZZZhuuUd39T-7BmH7115xgc3g-v6urvGnyzS6on3h3vHnW79sVnnE0ung6pHAtqkIvyUlSi0XRqB0PfY8adGp8M2N3_iKWl5ICAdaoP5FzxwnqKxrX-WUAedRKEcd3wZPe1FSDbmxDQaWcttNJLSBKUSQRdKpDwShCKVB73HWEbE2UYw9dLA6tddgfqaJNm3VRrVjthGGTkClsnDHunlkwzXolgmnP8jb1FwH-BhR1ULcxclrdbnWwsd_oSWJNy9xooruSrl1xSGXOBqLb1tObzgQlAhC3blirG473mlmj5BUr3TjJFp9qDPE3dFTxLUQWAb-MIyLV6Ixu0QLZZrxxuUp2fUee8tIlvJkz5jNOfzYd-vDnHf1oamfw_gPSknNabD_vPmqCvMf9yAsGWii5iIS0" target="_blank" aria-label="Opens the diagram as an image in a new tab">Download as an image<svg xmlns="http://www.w3.org/2000/svg" style="width:18px; vertical-align: middle; margin-left: 4px;" viewBox="0 0 640 640">
                            <path opacity=".4" d="M96 192L425.4 192L260.7 356.7L249.4 368L272 390.6L283.3 379.3L448 214.6L448 544L96 544L96 192z"></path>
                            <path d="M368 64L352 64L352 96L521.4 96L260.7 356.7L249.4 368L272 390.6L283.3 379.3L544 118.6L544 288L576 288L576 64L368 64zM80 160L64 160L64 576L480 576L480 384L448 384L448 544L96 544L96 192L256 192L256 160L80 160z"></path></svg></a></small>
                   <!--@startuml
@@ -1106,15 +1102,20 @@ skinparam wrapMessageWidth 100
 skinparam ArrowColor #Maroon
 set namespaceSeparator none 
 Class "eli-dl:Participation" [[#meps-decl:Participation]] #back:FloralWhite;text:Black
-"eli-dl:Participation" : eli-dl:activity_date  : xsd:date  [1..1]  
-"eli-dl:Participation" : eli-dl:parliamentary_term  [1..1]  
-"eli-dl:Participation" : eli-dl:participation_role  [1..1]  = ep-roles:AUTHOR  
-"eli-dl:Participation" : epvoc:politicalGroup  [1..1]  
-"eli-dl:Participation" : rdf:type  [1..1]  = eli-dl:Participation  
-"eli-dl:Participation" -u-> "epvoc:ForeseenCapacity" : epvoc:inCapacityOf<U+00A0>[1..1]  
-"eli-dl:Participation" -d-> "shacl-ep:Person-Node" : eli-dl:had_participant_person<U+00A0>[1..1]  
-Class "shacl-ep:Person-Node" [[#shacl-ep:Person-Node]] #back:PaleTurquoise;text:Black
+"eli-dl:Participation" : eli-dl:activity_id  : xsd:string  [0..1]  
+"eli-dl:Participation" : rdf:type  [1..1]  
+"eli-dl:Participation" -u-> "shacl-ep:Person-MEP-Node" : eli-dl:had_participant_person<U+00A0>[1..1]  
+"eli-dl:Participation" -d-> "shacl-ep:ParliamentaryTerm-Node" : eli-dl:parliamentary_term<U+00A0>[1..1]  
+"eli-dl:Participation" -r-> "shacl-ep:Organization-PoliticalGroup-Node" : epvoc:politicalGroup<U+00A0>[1..1]  
+"eli-dl:Participation" -u-> "shacl-ep:Role-Node" : eli-dl:participation_role<U+00A0>[1..1]  
+"eli-dl:Participation" -d-> "epvoc:ForeseenCapacity" : epvoc:inCapacityOf<U+00A0>[1..1]  
+"eli-dl:Participation" -r-> "shacl-ep:dateEP-Node" : eli-dl:activity_date<U+00A0>[1..1]  
+Class "shacl-ep:dateEP-Node" [[#shacl-ep:dateEP-Node]] #text:Black
+Class "shacl-ep:Person-MEP-Node" [[#shacl-ep:Person-MEP-Node]] #back:PaleTurquoise;text:Black
+Class "shacl-ep:ParliamentaryTerm-Node" [[#shacl-ep:ParliamentaryTerm-Node]] #back:PaleTurquoise;text:Black
+Class "shacl-ep:Role-Node" [[#shacl-ep:Role-Node]] #back:Khaki;text:Black
 Class "epvoc:ForeseenCapacity" [[#meps-decl:ForeseenCapacity]] #back:Wheat;text:Black
+Class "shacl-ep:Organization-PoliticalGroup-Node" [[#shacl-ep:Organization-PoliticalGroup-Node]] #back:PaleTurquoise;text:Black
 hide circle
 hide empty members
 remove @unlinked
@@ -1144,9 +1145,22 @@ remove @unlinked
                            <div>
                               <div class="anchors-doc"><a href="#meps-decl:Participation_eli-dl:activity_date">#</a></div><code><a href="http://data.europa.eu/eli/eli-draft-legislation-ontology#activity_date">eli-dl:activity_date</a></code></div>
                         </td>
-                        <td><code>xsd:date</code><br><small></small></td>
+                        <td><code><a href="#shacl-ep:dateEP-Node">shacl-ep:dateEP-Node</a></code><br><small></small></td>
                         <td>
                            <div style="width:30px">1..1</div>
+                        </td>
+                     </tr>
+                  </tbody>
+                  <tbody>
+                     <tr style="" id="meps-decl:Participation_activity_id">
+                        <td>activity id</td>
+                        <td id="meps-decl:Participation_eli-dl:activity_id" style="position: relative; width: 100px; overflow: hidden;" onmouseover="this.style.overflow='';" onmouseout="this.style.overflow='hidden';">
+                           <div>
+                              <div class="anchors-doc"><a href="#meps-decl:Participation_eli-dl:activity_id">#</a></div><code><a href="http://data.europa.eu/eli/eli-draft-legislation-ontology#activity_id">eli-dl:activity_id</a></code></div>
+                        </td>
+                        <td><code>xsd:string</code><br><small>^(?&lt;participationId&gt;.+)$</small></td>
+                        <td>
+                           <div style="width:30px">0..1</div>
                         </td>
                      </tr>
                   </tbody>
@@ -1157,28 +1171,20 @@ remove @unlinked
                            <div>
                               <div class="anchors-doc"><a href="#meps-decl:Participation_eli-dl:had_participant_person">#</a></div><code><a href="http://data.europa.eu/eli/eli-draft-legislation-ontology#had_participant_person">eli-dl:had_participant_person</a></code></div>
                         </td>
-                        <td><code><a href="#shacl-ep:Person-Node">Person Node</a></code><br><small></small></td>
+                        <td><code><a href="#shacl-ep:Person-MEP-Node">Person MEP Node</a></code><br><small></small></td>
                         <td>
                            <div style="width:30px">1..1</div>
-                        </td>
-                     </tr>
-                     <tr style="" class="sp_hidden_line">
-                        <td colspan="4">
-                           <div style="padding-left: 3.5em; margin-top: -15px; font-size:smaller;">
-                              <div>
-                                 									➙ Example: https://data.europarl.europa.eu/person/197490</div>
-                           </div>
                         </td>
                      </tr>
                   </tbody>
                   <tbody>
                      <tr style="" id="meps-decl:Participation_parliamentary_term">
-                        <td></td>
+                        <td>parliamentary term</td>
                         <td id="meps-decl:Participation_eli-dl:parliamentary_term" style="position: relative; width: 100px; overflow: hidden;" onmouseover="this.style.overflow='';" onmouseout="this.style.overflow='hidden';">
                            <div>
                               <div class="anchors-doc"><a href="#meps-decl:Participation_eli-dl:parliamentary_term">#</a></div><code><a href="http://data.europa.eu/eli/eli-draft-legislation-ontology#parliamentary_term">eli-dl:parliamentary_term</a></code></div>
                         </td>
-                        <td><code>IRI</code><br><small></small></td>
+                        <td><code><a href="#shacl-ep:ParliamentaryTerm-Node">ParliamentaryTerm Node</a></code><br><small></small></td>
                         <td>
                            <div style="width:30px">1..1</div>
                         </td>
@@ -1191,17 +1197,9 @@ remove @unlinked
                            <div>
                               <div class="anchors-doc"><a href="#meps-decl:Participation_eli-dl:participation_role">#</a></div><code><a href="http://data.europa.eu/eli/eli-draft-legislation-ontology#participation_role">eli-dl:participation_role</a></code></div>
                         </td>
-                        <td><code><a href="https://data.europarl.europa.eu/def/ep-roles/AUTHOR">ep-roles:AUTHOR</a></code><br><small></small></td>
+                        <td><code><a href="#shacl-ep:Role-Node">Role Node</a></code><br><small><a href="https://data.europarl.europa.eu/def/ep-roles/AUTHOR">ep-roles:AUTHOR</a></small><br><small></small></td>
                         <td>
                            <div style="width:30px">1..1</div>
-                        </td>
-                     </tr>
-                     <tr style="" class="sp_hidden_line">
-                        <td colspan="4">
-                           <div style="padding-left: 3.5em; margin-top: -15px; font-size:smaller;">
-                              <div>
-                                 									➙ Example: https://data.europarl.europa.eu/def/ep-roles/AUTHOR</div>
-                           </div>
                         </td>
                      </tr>
                   </tbody>
@@ -1217,24 +1215,15 @@ remove @unlinked
                            <div style="width:30px">1..1</div>
                         </td>
                      </tr>
-                     <tr style="" class="sp_hidden_line">
-                        <td colspan="4">
-                           <div style="padding-left: 3.5em; margin-top: -15px; font-size:smaller;">
-                              <div>
-                                 									➙ Please note that the naming of this property might change in the future (ELI Task
-                                 Force decision is pending)</div>
-                           </div>
-                        </td>
-                     </tr>
                   </tbody>
                   <tbody>
                      <tr style="" id="meps-decl:Participation_politicalGroup">
-                        <td></td>
+                        <td>political group</td>
                         <td id="meps-decl:Participation_epvoc:politicalGroup" style="position: relative; width: 100px; overflow: hidden;" onmouseover="this.style.overflow='';" onmouseout="this.style.overflow='hidden';">
                            <div>
                               <div class="anchors-doc"><a href="#meps-decl:Participation_epvoc:politicalGroup">#</a></div><code><a href="https://data.europarl.europa.eu/def/epvoc#politicalGroup">epvoc:politicalGroup</a></code></div>
                         </td>
-                        <td><code>IRI</code><br><small></small></td>
+                        <td><code><a href="#shacl-ep:Organization-PoliticalGroup-Node">Organization PoliticalGroup Node</a></code><br><small></small></td>
                         <td>
                            <div style="width:30px">1..1</div>
                         </td>
@@ -1247,12 +1236,24 @@ remove @unlinked
                            <div>
                               <div class="anchors-doc"><a href="#meps-decl:Participation_rdf:type">#</a></div><code><a href="http://www.w3.org/1999/02/22-rdf-syntax-ns#type">rdf:type</a></code></div>
                         </td>
-                        <td><code><a href="http://data.europa.eu/eli/eli-draft-legislation-ontology#Participation">eli-dl:Participation</a></code><br><small></small></td>
+                        <td><code>IRI</code><br><small><a href="http://data.europa.eu/eli/eli-draft-legislation-ontology#Participation">eli-dl:Participation</a></small><br><small></small></td>
                         <td>
                            <div style="width:30px">1..1</div>
                         </td>
                      </tr>
                   </tbody>
+                  <tr class="sp_propertyGroup">
+                     <td colspan="4">Properties from <a href="#shacl-ep:Participation-Person-Work-DCI-Node">Participation Person Work DCI Node</a></td>
+                  </tr>
+                  <tr>
+                     <td colspan="4"><em>No specific properties</em></td>
+                  </tr>
+                  <tr class="sp_propertyGroup">
+                     <td colspan="4">Properties from <a href="#shacl-ep:Participation-Person-Work-Node">Participation Person Work Node</a></td>
+                  </tr>
+                  <tr>
+                     <td colspan="4"><em>No specific properties</em></td>
+                  </tr>
                   <tr class="sp_propertyGroup">
                      <td colspan="4">Properties from <a href="#shacl-ep:Participation-Node">Participation Node</a></td>
                   </tr>
@@ -1289,16 +1290,15 @@ remove @unlinked
                <div class="sp_syntax">
                   <div class="sp_syntax-header">Identifier or value specification (IRI)</div>
                   <ul>
-                     <li>URI or value pattern: <code>^https://data.europarl.europa.eu/eli/dl/capacity/.*$</code></li>
                      <li>Example: <code>https://data.europarl.europa.eu/eli/dl/capacity/DCI-197491-2024-07-19-123456-AUTHOR</code></li>
-                     <li>Conforms to: <a href="#shacl-ep:ForeseenCapacity-Node">ForeseenCapacity Node</a></li>
+                     <li>Conforms to: <a href="#shacl-ep:ForeseenCapacity-Work-DCI-Node">ForeseenCapacity Work DCI Node</a></li>
                   </ul>
                </div>
             </section>
             <section id="meps-decl:ForeseenCapacity-diagram" style="margin-top: -25px;">
                <h4>Diagram</h4>
                <div>
-                  <div class="sp_section_nodeshape_center"><?xml version="1.0" encoding="UTF-8"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-labelledby="schema-title schema-desc" contentStyleType="text/css" data-diagram-type="CLASS" height="343px" preserveAspectRatio="none" role="img" style="width:824px;height:343px;background:#FFFFFF;" version="1.1" viewBox="0 0 824 343" width="824px" zoomAndPan="magnify"><?plantuml 1.2026.8?><defs xmlns=""/><g font-family="sans-serif" ><!--class epvoc:ForeseenCapacity--><g class="entity" data-qualified-name="epvoc.ForeseenCapacity" data-source-line="9" id="ent0001"><a href="#meps-decl:ForeseenCapacity" target="_top" title="#meps-decl:ForeseenCapacity" xlink:actuate="onRequest" xlink:href="#meps-decl:ForeseenCapacity" xlink:show="new" xlink:title="#meps-decl:ForeseenCapacity" xlink:type="simple"><rect fill="#F5DEB3" height="115.781" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="342.217" x="10" y="110"/><text fill="#000" font-size="14"  x="94.945" y="127.995">epvoc:ForeseenCapacity</text><line style="stroke:#181818;stroke-width:0.5;" x1="11" x2="351.217" y1="136.297" y2="136.297"/><text fill="#000" font-size="14"  x="16" y="153.292">eli-dl:activity_date  : xsd:date  [1..1]</text><text fill="#000" font-size="14"  x="16" y="169.589">eli-dl:parliamentary_term  [1..1]</text><text fill="#000" font-size="14"  x="16" y="185.886">epvoc:capacityActivityLabel  : xsd:string  [0..1]</text><text fill="#000" font-size="14"  x="16" y="202.183">epvoc:politicalGroup  [1..1]</text><text fill="#000" font-size="14"  x="16" y="218.479">rdf:type  [1..1]  = epvoc:ForeseenCapacity</text></a></g><!--class shacl-ep:Process-Node--><g class="entity" data-qualified-name="shacl-ep.Process-Node" data-source-line="15" id="ent0002"><a href="#shacl-ep:Process-Node" target="_top" title="#shacl-ep:Process-Node" xlink:actuate="onRequest" xlink:href="#shacl-ep:Process-Node" xlink:show="new" xlink:title="#shacl-ep:Process-Node" xlink:type="simple"><rect fill="#8B0000" height="26.297" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="164.854" x="202.5" y="7"/><text fill="#FFF" font-size="14"  x="205.5" y="24.995">shacl-ep:Process-Node</text></a></g><!--class shacl-ep:Person-Node--><g class="entity" data-qualified-name="shacl-ep.Person-Node" data-source-line="16" id="ent0005"><a href="#shacl-ep:Person-Node" target="_top" title="#shacl-ep:Person-Node" xlink:actuate="onRequest" xlink:href="#shacl-ep:Person-Node" xlink:show="new" xlink:title="#shacl-ep:Person-Node" xlink:type="simple"><rect fill="#AFEEEE" height="26.297" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="158.735" x="101.5" y="303"/><text fill="#000" font-size="14"  x="104.5" y="320.995">shacl-ep:Person-Node</text></a></g><!--class shacl-ep:Organization-Node--><g class="entity" data-qualified-name="shacl-ep.Organization-Node" data-source-line="17" id="ent0007"><a href="#shacl-ep:Organization-Node" target="_top" title="#shacl-ep:Organization-Node" xlink:actuate="onRequest" xlink:href="#shacl-ep:Organization-Node" xlink:show="new" xlink:title="#shacl-ep:Organization-Node" xlink:type="simple"><rect fill="#AFEEEE" height="26.297" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="200.94" x="608.5" y="155"/><text fill="#000" font-size="14"  x="611.5" y="172.995">shacl-ep:Organization-Node</text></a></g><!--class shacl-ep:Role-Node--><g class="entity" data-qualified-name="shacl-ep.Role-Node" data-source-line="18" id="ent0009"><a href="#shacl-ep:Role-Node" target="_top" title="#shacl-ep:Role-Node" xlink:actuate="onRequest" xlink:href="#shacl-ep:Role-Node" xlink:show="new" xlink:title="#shacl-ep:Role-Node" xlink:type="simple"><rect fill="#F0E68C" height="26.297" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="141.987" x="7" y="7"/><text fill="#000" font-size="14"  x="10" y="24.995">shacl-ep:Role-Node</text></a></g><!--reverse link shacl-ep:Process-Node to epvoc:ForeseenCapacity--><g class="link" data-entity-1="ent0002" data-entity-2="ent0001" data-link-type="dependency" data-source-line="15" id="lnk4"><path codeLine="15" d="M274.436,37.546 C266.696,49.586 257.16,64.13 246,80 C239.17,89.72 231.76,99.92 224.48,109.78" fill="none" id="shacl-ep:Process-Node-backto-epvoc:ForeseenCapacity" style="stroke:#800000;stroke-width:1;"/><polygon fill="#800000" points="277.14,33.34,268.908,38.748,274.436,37.546,275.638,43.074,277.14,33.34" style="stroke:#800000;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/><text fill="#000" font-size="13"  x="257" y="76.067">epvoc:capacityActivity [0..1]</text></g><!--link epvoc:ForeseenCapacity to shacl-ep:Person-Node--><g class="link" data-entity-1="ent0001" data-entity-2="ent0005" data-link-type="dependency" data-source-line="16" id="lnk6"><path codeLine="16" d="M181,226.28 C181,254.56 181,281.15 181,297.95" fill="none" id="epvoc:ForeseenCapacity-to-shacl-ep:Person-Node" style="stroke:#800000;stroke-width:1;"/><polygon fill="#800000" points="181,302.95,185,293.95,181,297.95,177,293.95,181,302.95" style="stroke:#800000;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/><text fill="#000" font-size="13"  x="182" y="269.067">epvoc:capacityPerson [0..1]</text></g><!--link epvoc:ForeseenCapacity to shacl-ep:Organization-Node--><g class="link" data-entity-1="ent0001" data-entity-2="ent0007" data-link-type="dependency" data-source-line="17" id="lnk8"><path codeLine="17" d="M352.06,168 C436.7,168 530.95,168 603.28,168" fill="none" id="epvoc:ForeseenCapacity-to-shacl-ep:Organization-Node" style="stroke:#800000;stroke-width:1;"/><polygon fill="#800000" points="608.28,168,599.28,164,603.28,168,599.28,172,608.28,168" style="stroke:#800000;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/><text fill="#000" font-size="13"  x="370.25" y="161.067">epvoc:capacityOrganization [0..1]</text></g><!--reverse link shacl-ep:Role-Node to epvoc:ForeseenCapacity--><g class="link" data-entity-1="ent0009" data-entity-2="ent0001" data-link-type="dependency" data-source-line="18" id="lnk11"><path codeLine="18" d="M72.85,38.254 C69.67,50.674 67.98,65.17 75,80 C80.14,90.87 87.38,100.83 95.68,109.83" fill="none" id="shacl-ep:Role-Node-backto-epvoc:ForeseenCapacity" style="stroke:#800000;stroke-width:1;"/><polygon fill="#800000" points="74.09,33.41,67.983,41.137,72.85,38.254,75.733,43.121,74.09,33.41" style="stroke:#800000;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/><text fill="#000" font-size="13"  x="76" y="76.067">epvoc:capacityRole [1..1]</text></g><?plantuml-src bPDRRnen48NVzrSuy5Xjj5jLVTYsA9GMMZKtaKH4GYWQxCckXM-rlIJarzS4GerWMtYpvem_dsDx77gYGA8pGF463LZmsXAb5IPknjMo80aLu5nVAt_3Nv3a7v8JXezS8Jd_EVXnUpNiNWw-9oV6GYc1k7dvslRvxbtU_vXd7N9_7xEqD84UM7uXaDHIl8_K9mlc0fs34aUS-OhaMHR9NMlrKq-BOB5z0LPhbRZc12JfBOsJ5fgvfaLVMtI8gWUXbVj5Yup7ROd6fGofs94d4zAU0fqLemh1V_Bux8kl8XIIHbv1KF2KYGAev_DGUc3WaOJwisF5QZtEJq_p2I47K48MmKCqvS4k7ZnQUU3sLuMkAzsrbtEOedZpuhpbgWoux52SqO9xJa4ChAxDOKOiUopymaIflv3ztV_Yf7NQ8IrN0HKfckBQQXf-I7gf6JQd3RyloxfPv_y1KxQDH-kqQg2ln2FOTejzPKjG_0KyRpmXRZdYdEqh6cg13VobjE6-FU5wJ1gkE4p9NcKp8D_0peR8LYCoghZ77UAUv35sHzwmhq7WRMr_rvexZ8TmntFyRbkM_mh7KwERZ9cRyeRugu8PZqaLPqWejrJWQetIX7ykKKw3eSIYr7CaPxKINCsG_G40?></g><title id="schema-title">Diagram for shape meps-decl:ForeseenCapacity</title><desc id="schema-desc">This diagram shows a UML model centered around the meps-decl:ForeseenCapacity entity</desc></svg></div><small class="form-text text-muted">Click diagram to navigate to corresponding section | <a href="http://www.plantuml.com/plantuml/png/bPDRRnen48NVzrSuy5Xjj5jLVTYsA9GMMZKtaKH4GYWQxCckXM-rlIJarzS4GerWMtYpvem_dsDx77gYGA8pGF463LZmsXAb5IPknjMo80aLu5nVAt_3Nv3a7v8JXezS8Jd_EVXnUpNiNWw-9oV6GYc1k7dvslRvxbtU_vXd7N9_7xEqD84UM7uXaDHIl8_K9mlc0fs34aUS-OhaMHR9NMlrKq-BOB5z0LPhbRZc12JfBOsJ5fgvfaLVMtI8gWUXbVj5Yup7ROd6fGofs94d4zAU0fqLemh1V_Bux8kl8XIIHbv1KF2KYGAev_DGUc3WaOJwisF5QZtEJq_p2I47K48MmKCqvS4k7ZnQUU3sLuMkAzsrbtEOedZpuhpbgWoux52SqO9xJa4ChAxDOKOiUopymaIflv3ztV_Yf7NQ8IrN0HKfckBQQXf-I7gf6JQd3RyloxfPv_y1KxQDH-kqQg2ln2FOTejzPKjG_0KyRpmXRZdYdEqh6cg13VobjE6-FU5wJ1gkE4p9NcKp8D_0peR8LYCoghZ77UAUv35sHzwmhq7WRMr_rvexZ8TmntFyRbkM_mh7KwERZ9cRyeRugu8PZqaLPqWejrJWQetIX7ykKKw3eSIYr7CaPxKINCsG_G40" target="_blank" aria-label="Opens the diagram as an image in a new tab">Download as an image<svg xmlns="http://www.w3.org/2000/svg" style="width:18px; vertical-align: middle; margin-left: 4px;" viewBox="0 0 640 640">
+                  <div class="sp_section_nodeshape_center"><?xml version="1.0" encoding="UTF-8"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-labelledby="schema-title schema-desc" contentStyleType="text/css" data-diagram-type="CLASS" height="314px" preserveAspectRatio="none" role="img" style="width:1158px;height:314px;background:#FFFFFF;" version="1.1" viewBox="0 0 1158 314" width="1158px" zoomAndPan="magnify"><?plantuml 1.2026.8?><defs xmlns=""/><g font-family="sans-serif" ><!--class epvoc:ForeseenCapacity--><g class="entity" data-qualified-name="epvoc.ForeseenCapacity" data-source-line="9" id="ent0001"><a href="#meps-decl:ForeseenCapacity" target="_top" title="#meps-decl:ForeseenCapacity" xlink:actuate="onRequest" xlink:href="#meps-decl:ForeseenCapacity" xlink:show="new" xlink:title="#meps-decl:ForeseenCapacity" xlink:type="simple"><rect fill="#F5DEB3" height="85.758" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="320.048" x="136.5" y="111"/><text fill="#000" font-size="14"  x="213.792" y="129.563">epvoc:ForeseenCapacity</text><line style="stroke:#181818;stroke-width:0.5;" x1="137.5" x2="455.548" y1="137.939" y2="137.939"/><text fill="#000" font-size="14"  x="142.5" y="155.502">eli-dl:activity_id  : xsd:string  [0..1]</text><text fill="#000" font-size="14"  x="142.5" y="172.441">epvoc:capacityActivityLabel  : xsd:string  [0..1]</text><text fill="#000" font-size="14"  x="142.5" y="189.381">rdf:type  [1..1]</text></a></g><!--class shacl-ep:ParliamentaryTerm-Node--><g class="entity" data-qualified-name="shacl-ep.ParliamentaryTerm-Node" data-source-line="13" id="ent0002"><a href="#shacl-ep:ParliamentaryTerm-Node" target="_top" title="#shacl-ep:ParliamentaryTerm-Node" xlink:actuate="onRequest" xlink:href="#shacl-ep:ParliamentaryTerm-Node" xlink:show="new" xlink:title="#shacl-ep:ParliamentaryTerm-Node" xlink:type="simple"><rect fill="#AFEEEE" height="26.939" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="235.968" x="429.5" y="7"/><text fill="#000" font-size="14"  x="432.5" y="25.563">shacl-ep:ParliamentaryTerm-Node</text></a></g><!--class shacl-ep:Person-MEP-Node--><g class="entity" data-qualified-name="shacl-ep.Person-MEP-Node" data-source-line="14" id="ent0005"><a href="#shacl-ep:Person-MEP-Node" target="_top" title="#shacl-ep:Person-MEP-Node" xlink:actuate="onRequest" xlink:href="#shacl-ep:Person-MEP-Node" xlink:show="new" xlink:title="#shacl-ep:Person-MEP-Node" xlink:type="simple"><rect fill="#AFEEEE" height="26.939" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="193.113" x="95" y="274"/><text fill="#000" font-size="14"  x="98" y="292.563">shacl-ep:Person-MEP-Node</text></a></g><!--class shacl-ep:Process-Node--><g class="entity" data-qualified-name="shacl-ep.Process-Node" data-source-line="15" id="ent0007"><a href="#shacl-ep:Process-Node" target="_top" title="#shacl-ep:Process-Node" xlink:actuate="onRequest" xlink:href="#shacl-ep:Process-Node" xlink:show="new" xlink:title="#shacl-ep:Process-Node" xlink:type="simple"><rect fill="#8B0000" height="26.939" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="163.787" x="979.5" y="140.5"/><text fill="#FFF" font-size="14"  x="982.5" y="159.063">shacl-ep:Process-Node</text></a></g><!--class shacl-ep:Organization-Node--><g class="entity" data-qualified-name="shacl-ep.Organization-Node" data-source-line="16" id="ent0009"><a href="#shacl-ep:Organization-Node" target="_top" title="#shacl-ep:Organization-Node" xlink:actuate="onRequest" xlink:href="#shacl-ep:Organization-Node" xlink:show="new" xlink:title="#shacl-ep:Organization-Node" xlink:type="simple"><rect fill="#AFEEEE" height="26.939" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="194.556" x="199" y="7"/><text fill="#000" font-size="14"  x="202" y="25.563">shacl-ep:Organization-Node</text></a></g><!--class shacl-ep:Role-Node--><g class="entity" data-qualified-name="shacl-ep.Role-Node" data-source-line="17" id="ent0012"><a href="#shacl-ep:Role-Node" target="_top" title="#shacl-ep:Role-Node" xlink:actuate="onRequest" xlink:href="#shacl-ep:Role-Node" xlink:show="new" xlink:title="#shacl-ep:Role-Node" xlink:type="simple"><rect fill="#F0E68C" height="26.939" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="139.198" x="332" y="274"/><text fill="#000" font-size="14"  x="335" y="292.563">shacl-ep:Role-Node</text></a></g><!--class shacl-ep:Organization-PoliticalGroup-Node--><g class="entity" data-qualified-name="shacl-ep.Organization-PoliticalGroup-Node" data-source-line="18" id="ent0014"><a href="#shacl-ep:Organization-PoliticalGroup-Node" target="_top" title="#shacl-ep:Organization-PoliticalGroup-Node" xlink:actuate="onRequest" xlink:href="#shacl-ep:Organization-PoliticalGroup-Node" xlink:show="new" xlink:title="#shacl-ep:Organization-PoliticalGroup-Node" xlink:type="simple"><rect fill="#AFEEEE" height="26.939" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="293.294" x="651" y="140.5"/><text fill="#000" font-size="14"  x="654" y="159.063">shacl-ep:Organization-PoliticalGroup-Node</text></a></g><!--class shacl-ep:dateEP-Node--><g class="entity" data-qualified-name="shacl-ep.dateEP-Node" data-source-line="19" id="ent0016"><a href="#shacl-ep:dateEP-Node" target="_top" title="#shacl-ep:dateEP-Node" xlink:actuate="onRequest" xlink:href="#shacl-ep:dateEP-Node" xlink:show="new" xlink:title="#shacl-ep:dateEP-Node" xlink:type="simple"><rect fill="#F1F1F1" height="26.939" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="156.773" x="7" y="7"/><text fill="#000" font-size="14"  x="10" y="25.563">shacl-ep:dateEP-Node</text></a></g><!--reverse link shacl-ep:ParliamentaryTerm-Node to epvoc:ForeseenCapacity--><g class="link" data-entity-1="ent0002" data-entity-2="ent0001" data-link-type="dependency" data-source-line="13" id="lnk4"><path codeLine="13" d="M540.12,38.762 C533.93,52.212 524.51,68.6 508.5,81 C492.9,93.08 475.16,103.2 456.73,111.66" fill="none" id="shacl-ep:ParliamentaryTerm-Node-backto-epvoc:ForeseenCapacity" style="stroke:#800000;stroke-width:1;"/><polygon fill="#800000" points="542.21,34.22,534.814,40.723,540.12,38.762,542.081,44.068,542.21,34.22" style="stroke:#800000;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/><text fill="#000" font-size="13"  x="525.5" y="77.594">eli-dl:parliamentary_term [1..1]</text></g><!--link epvoc:ForeseenCapacity to shacl-ep:Person-MEP-Node--><g class="link" data-entity-1="ent0001" data-entity-2="ent0005" data-link-type="dependency" data-source-line="14" id="lnk6"><path codeLine="14" d="M213.43,197.13 C203.43,205.65 194.61,215.58 188.5,227 C180.69,241.59 182.507,256.365 185.947,269.005" fill="none" id="epvoc:ForeseenCapacity-to-shacl-ep:Person-MEP-Node" style="stroke:#800000;stroke-width:1;"/><polygon fill="#800000" points="187.26,273.83,188.756,264.095,185.947,269.005,181.037,266.196,187.26,273.83" style="stroke:#800000;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/><text fill="#000" font-size="13"  x="189.5" y="240.594">epvoc:capacityPerson [1..1]</text></g><!--link epvoc:ForeseenCapacity to shacl-ep:Process-Node--><g class="link" data-entity-1="ent0001" data-entity-2="ent0007" data-link-type="dependency" data-source-line="15" id="lnk8"><path codeLine="15" d="M456.57,120.19 C618.87,88.57 858.35,49.96 947,77 C987.79,89.44 1023.526,118.43 1043.766,137" fill="none" id="epvoc:ForeseenCapacity-to-shacl-ep:Process-Node" style="stroke:#800000;stroke-width:1;"/><polygon fill="#800000" points="1047.45,140.38,1043.523,131.348,1043.766,137,1038.114,137.243,1047.45,140.38" style="stroke:#800000;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/><text fill="#000" font-size="13"  x="773" y="77.594">epvoc:capacityActivity [0..1]</text></g><!--reverse link shacl-ep:Organization-Node to epvoc:ForeseenCapacity--><g class="link" data-entity-1="ent0009" data-entity-2="ent0001" data-link-type="dependency" data-source-line="16" id="lnk11"><path codeLine="16" d="M296.5,39.11 C296.5,56.66 296.5,84.29 296.5,110.94" fill="none" id="shacl-ep:Organization-Node-backto-epvoc:ForeseenCapacity" style="stroke:#800000;stroke-width:1;"/><polygon fill="#800000" points="296.5,34.11,292.5,43.11,296.5,39.11,300.5,43.11,296.5,34.11" style="stroke:#800000;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/><text fill="#000" font-size="13"  x="297.5" y="77.594">epvoc:capacityOrganization [0..1]</text></g><!--link epvoc:ForeseenCapacity to shacl-ep:Role-Node--><g class="link" data-entity-1="ent0001" data-entity-2="ent0012" data-link-type="dependency" data-source-line="17" id="lnk13"><path codeLine="17" d="M337.11,197.03 C345.79,206.63 354.69,216.96 362.5,227 C374.48,242.4 383.939,257.184 391.409,269.514" fill="none" id="epvoc:ForeseenCapacity-to-shacl-ep:Role-Node" style="stroke:#800000;stroke-width:1;"/><polygon fill="#800000" points="394,273.79,392.758,264.02,391.409,269.514,385.915,268.165,394,273.79" style="stroke:#800000;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/><text fill="#000" font-size="13"  x="374.5" y="240.594">epvoc:capacityRole [1..1]</text></g><!--link epvoc:ForeseenCapacity to shacl-ep:Organization-PoliticalGroup-Node--><g class="link" data-entity-1="ent0001" data-entity-2="ent0014" data-link-type="dependency" data-source-line="18" id="lnk15"><path codeLine="18" d="M456.74,154 C519.01,154 584.87,154 645.78,154" fill="none" id="epvoc:ForeseenCapacity-to-shacl-ep:Organization-PoliticalGroup-Node" style="stroke:#800000;stroke-width:1;"/><polygon fill="#800000" points="650.78,154,641.78,150,645.78,154,641.78,158,650.78,154" style="stroke:#800000;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/><text fill="#000" font-size="13"  x="474.75" y="147.594">epvoc:politicalGroup [1..1]</text></g><!--reverse link shacl-ep:dateEP-Node to epvoc:ForeseenCapacity--><g class="link" data-entity-1="ent0016" data-entity-2="ent0001" data-link-type="dependency" data-source-line="19" id="lnk18"><path codeLine="19" d="M98.707,38.042 C109.487,51.072 124.47,67.44 143.5,81 C158.92,91.99 176.28,102.01 193.63,110.85" fill="none" id="shacl-ep:dateEP-Node-backto-epvoc:ForeseenCapacity" style="stroke:#800000;stroke-width:1;"/><polygon fill="#800000" points="95.52,34.19,98.175,43.674,98.707,38.042,104.339,38.575,95.52,34.19" style="stroke:#800000;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/><text fill="#000" font-size="13"  x="144.5" y="77.594">eli-dl:activity_date [1..1]</text></g><?plantuml-src dPJHRzem4CRVyrUuy3YbIgPf3sc5nbXXqqgBA1EL4AgE-4ei7Dkp3ItzwsSAOmuaC7X3zttwtVdB7GOj4P2ZKP3Y0ohGOAKcGWeCp8o9LI4dAGTZsbBO1_Q69FuKN51yPWB9xO_Ezy5zltdNkGakb8Pf3iGifk-swryVulRdE6gGnqUV9NFbw8vbbnp9FESVFVL5W-gYCJ358QCs8t4KUN9JQ_dIajoDME-2bb84fle596Yj1YSrL0kP9csfqI2A5ZWhiyiQ6OtgEIeJKapvdZmUa_e4qbaop13ibSLNctpbhX1KyXA2d8MK9v1Qjd2b9qQ9gxuQcXYhcPWICeekB-Cn8GSfxqgwgJGti5kO83y7f-bpOfSAdJi-vWxdOOFKJ0Of3r4bFT2SkNI51RqSeCx3EqdHUwdo3K_METntZw9crFYFNhJO2xMH8kpUzFurAGInDfp0rqM-bgbRhGhutvIt-EZ4gExr50Hx0ylS8yfx-9OJ-XHZwakE5VoLT7OyXVbxaZFBKk0TBUTgfvqgY2SqB0P6mQB_hNTEPoNliJS7NSvmvrmch0xPkzvTHDMA-xHop_OVeWSS1tFzUowPmQj3lGehMEZWALlkDz2pFj8rSPWnYtl4agtpiNlo6JFldcLXxA9uEjtRPf-xBM-9FpEOiKEau_jR6Ko9-_XBCaQHf4od7DU_CLTsINBC9owKG6Ck5qY-p0LdOeRq3m00?></g><title id="schema-title">Diagram for shape meps-decl:ForeseenCapacity</title><desc id="schema-desc">This diagram shows a UML model centered around the meps-decl:ForeseenCapacity entity</desc></svg></div><small class="form-text text-muted">Click diagram to navigate to corresponding section | <a href="http://www.plantuml.com/plantuml/png/dPJHRzem4CRVyrUuy3YbIgPf3sc5nbXXqqgBA1EL4AgE-4ei7Dkp3ItzwsSAOmuaC7X3zttwtVdB7GOj4P2ZKP3Y0ohGOAKcGWeCp8o9LI4dAGTZsbBO1_Q69FuKN51yPWB9xO_Ezy5zltdNkGakb8Pf3iGifk-swryVulRdE6gGnqUV9NFbw8vbbnp9FESVFVL5W-gYCJ358QCs8t4KUN9JQ_dIajoDME-2bb84fle596Yj1YSrL0kP9csfqI2A5ZWhiyiQ6OtgEIeJKapvdZmUa_e4qbaop13ibSLNctpbhX1KyXA2d8MK9v1Qjd2b9qQ9gxuQcXYhcPWICeekB-Cn8GSfxqgwgJGti5kO83y7f-bpOfSAdJi-vWxdOOFKJ0Of3r4bFT2SkNI51RqSeCx3EqdHUwdo3K_METntZw9crFYFNhJO2xMH8kpUzFurAGInDfp0rqM-bgbRhGhutvIt-EZ4gExr50Hx0ylS8yfx-9OJ-XHZwakE5VoLT7OyXVbxaZFBKk0TBUTgfvqgY2SqB0P6mQB_hNTEPoNliJS7NSvmvrmch0xPkzvTHDMA-xHop_OVeWSS1tFzUowPmQj3lGehMEZWALlkDz2pFj8rSPWnYtl4agtpiNlo6JFldcLXxA9uEjtRPf-xBM-9FpEOiKEau_jR6Ko9-_XBCaQHf4od7DU_CLTsINBC9owKG6Ck5qY-p0LdOeRq3m00" target="_blank" aria-label="Opens the diagram as an image in a new tab">Download as an image<svg xmlns="http://www.w3.org/2000/svg" style="width:18px; vertical-align: middle; margin-left: 4px;" viewBox="0 0 640 640">
                            <path opacity=".4" d="M96 192L425.4 192L260.7 356.7L249.4 368L272 390.6L283.3 379.3L448 214.6L448 544L96 544L96 192z"></path>
                            <path d="M368 64L352 64L352 96L521.4 96L260.7 356.7L249.4 368L272 390.6L283.3 379.3L544 118.6L544 288L576 288L576 64L368 64zM80 160L64 160L64 576L480 576L480 384L448 384L448 544L96 544L96 192L256 192L256 160L80 160z"></path></svg></a></small>
                   <!--@startuml
@@ -1311,19 +1311,23 @@ skinparam wrapMessageWidth 100
 skinparam ArrowColor #Maroon
 set namespaceSeparator none 
 Class "epvoc:ForeseenCapacity" [[#meps-decl:ForeseenCapacity]] #back:Wheat;text:Black
-"epvoc:ForeseenCapacity" : eli-dl:activity_date  : xsd:date  [1..1]  
-"epvoc:ForeseenCapacity" : eli-dl:parliamentary_term  [1..1]  
+"epvoc:ForeseenCapacity" : eli-dl:activity_id  : xsd:string  [0..1]  
 "epvoc:ForeseenCapacity" : epvoc:capacityActivityLabel  : xsd:string  [0..1]  
-"epvoc:ForeseenCapacity" : epvoc:politicalGroup  [1..1]  
-"epvoc:ForeseenCapacity" : rdf:type  [1..1]  = epvoc:ForeseenCapacity  
-"epvoc:ForeseenCapacity" -u-> "shacl-ep:Process-Node" : epvoc:capacityActivity<U+00A0>[0..1]  
-"epvoc:ForeseenCapacity" -d-> "shacl-ep:Person-Node" : epvoc:capacityPerson<U+00A0>[0..1]  
-"epvoc:ForeseenCapacity" -r-> "shacl-ep:Organization-Node" : epvoc:capacityOrganization<U+00A0>[0..1]  
-"epvoc:ForeseenCapacity" -u-> "shacl-ep:Role-Node" : epvoc:capacityRole<U+00A0>[1..1]  
+"epvoc:ForeseenCapacity" : rdf:type  [1..1]  
+"epvoc:ForeseenCapacity" -u-> "shacl-ep:ParliamentaryTerm-Node" : eli-dl:parliamentary_term<U+00A0>[1..1]  
+"epvoc:ForeseenCapacity" -d-> "shacl-ep:Person-MEP-Node" : epvoc:capacityPerson<U+00A0>[1..1]  
+"epvoc:ForeseenCapacity" -r-> "shacl-ep:Process-Node" : epvoc:capacityActivity<U+00A0>[0..1]  
+"epvoc:ForeseenCapacity" -u-> "shacl-ep:Organization-Node" : epvoc:capacityOrganization<U+00A0>[0..1]  
+"epvoc:ForeseenCapacity" -d-> "shacl-ep:Role-Node" : epvoc:capacityRole<U+00A0>[1..1]  
+"epvoc:ForeseenCapacity" -r-> "shacl-ep:Organization-PoliticalGroup-Node" : epvoc:politicalGroup<U+00A0>[1..1]  
+"epvoc:ForeseenCapacity" -u-> "shacl-ep:dateEP-Node" : eli-dl:activity_date<U+00A0>[1..1]  
+Class "shacl-ep:dateEP-Node" [[#shacl-ep:dateEP-Node]] #text:Black
+Class "shacl-ep:ParliamentaryTerm-Node" [[#shacl-ep:ParliamentaryTerm-Node]] #back:PaleTurquoise;text:Black
 Class "shacl-ep:Process-Node" [[#shacl-ep:Process-Node]] #back:DarkRed;text:White
 Class "shacl-ep:Organization-Node" [[#shacl-ep:Organization-Node]] #back:PaleTurquoise;text:Black
-Class "shacl-ep:Person-Node" [[#shacl-ep:Person-Node]] #back:PaleTurquoise;text:Black
+Class "shacl-ep:Person-MEP-Node" [[#shacl-ep:Person-MEP-Node]] #back:PaleTurquoise;text:Black
 Class "shacl-ep:Role-Node" [[#shacl-ep:Role-Node]] #back:Khaki;text:Black
+Class "shacl-ep:Organization-PoliticalGroup-Node" [[#shacl-ep:Organization-PoliticalGroup-Node]] #back:PaleTurquoise;text:Black
 hide circle
 hide empty members
 remove @unlinked
@@ -1353,20 +1357,33 @@ remove @unlinked
                            <div>
                               <div class="anchors-doc"><a href="#meps-decl:ForeseenCapacity_eli-dl:activity_date">#</a></div><code><a href="http://data.europa.eu/eli/eli-draft-legislation-ontology#activity_date">eli-dl:activity_date</a></code></div>
                         </td>
-                        <td><code>xsd:date</code><br><small></small></td>
+                        <td><code><a href="#shacl-ep:dateEP-Node">shacl-ep:dateEP-Node</a></code><br><small></small></td>
                         <td>
                            <div style="width:30px">1..1</div>
                         </td>
                      </tr>
                   </tbody>
                   <tbody>
+                     <tr style="" id="meps-decl:ForeseenCapacity_activity_id">
+                        <td>activity id</td>
+                        <td id="meps-decl:ForeseenCapacity_eli-dl:activity_id" style="position: relative; width: 100px; overflow: hidden;" onmouseover="this.style.overflow='';" onmouseout="this.style.overflow='hidden';">
+                           <div>
+                              <div class="anchors-doc"><a href="#meps-decl:ForeseenCapacity_eli-dl:activity_id">#</a></div><code><a href="http://data.europa.eu/eli/eli-draft-legislation-ontology#activity_id">eli-dl:activity_id</a></code></div>
+                        </td>
+                        <td><code>xsd:string</code><br><small>^(?&lt;capacityId&gt;.+)$</small></td>
+                        <td>
+                           <div style="width:30px">0..1</div>
+                        </td>
+                     </tr>
+                  </tbody>
+                  <tbody>
                      <tr style="" id="meps-decl:ForeseenCapacity_parliamentary_term">
-                        <td></td>
+                        <td>parliamentary term</td>
                         <td id="meps-decl:ForeseenCapacity_eli-dl:parliamentary_term" style="position: relative; width: 100px; overflow: hidden;" onmouseover="this.style.overflow='';" onmouseout="this.style.overflow='hidden';">
                            <div>
                               <div class="anchors-doc"><a href="#meps-decl:ForeseenCapacity_eli-dl:parliamentary_term">#</a></div><code><a href="http://data.europa.eu/eli/eli-draft-legislation-ontology#parliamentary_term">eli-dl:parliamentary_term</a></code></div>
                         </td>
-                        <td><code>IRI</code><br><small></small></td>
+                        <td><code><a href="#shacl-ep:ParliamentaryTerm-Node">ParliamentaryTerm Node</a></code><br><small></small></td>
                         <td>
                            <div style="width:30px">1..1</div>
                         </td>
@@ -1382,14 +1399,6 @@ remove @unlinked
                         <td><code><a href="#shacl-ep:Process-Node">Process Node</a></code><br><small></small></td>
                         <td>
                            <div style="width:30px">0..1</div>
-                        </td>
-                     </tr>
-                     <tr style="" class="sp_hidden_line">
-                        <td colspan="4">
-                           <div style="padding-left: 3.5em; margin-top: -15px; font-size:smaller;">
-                              <div>
-                                 									➙ Example: https://data.europarl.europa.eu/eli/dl/proc/2008-0140</div>
-                           </div>
                         </td>
                      </tr>
                   </tbody>
@@ -1426,6 +1435,14 @@ remove @unlinked
                            <div style="width:30px">0..1</div>
                         </td>
                      </tr>
+                     <tr style="" class="sp_hidden_line">
+                        <td colspan="4">
+                           <div style="padding-left: 3.5em; margin-top: -15px; font-size:smaller;">
+                              <div>
+                                 									➙ Example: https://data.europarl.europa.eu/org/IMCO</div>
+                           </div>
+                        </td>
+                     </tr>
                   </tbody>
                   <tbody>
                      <tr style="" id="meps-decl:ForeseenCapacity_capacityPerson">
@@ -1434,17 +1451,9 @@ remove @unlinked
                            <div>
                               <div class="anchors-doc"><a href="#meps-decl:ForeseenCapacity_epvoc:capacityPerson">#</a></div><code><a href="https://data.europarl.europa.eu/def/epvoc#capacityPerson">epvoc:capacityPerson</a></code></div>
                         </td>
-                        <td><code><a href="#shacl-ep:Person-Node">Person Node</a></code><br><small></small></td>
+                        <td><code><a href="#shacl-ep:Person-MEP-Node">Person MEP Node</a></code><br><small></small></td>
                         <td>
-                           <div style="width:30px">0..1</div>
-                        </td>
-                     </tr>
-                     <tr style="" class="sp_hidden_line">
-                        <td colspan="4">
-                           <div style="padding-left: 3.5em; margin-top: -15px; font-size:smaller;">
-                              <div>
-                                 									➙ Example: https://data.europarl.europa.eu/person/197490</div>
-                           </div>
+                           <div style="width:30px">1..1</div>
                         </td>
                      </tr>
                   </tbody>
@@ -1460,23 +1469,15 @@ remove @unlinked
                            <div style="width:30px">1..1</div>
                         </td>
                      </tr>
-                     <tr style="" class="sp_hidden_line">
-                        <td colspan="4">
-                           <div style="padding-left: 3.5em; margin-top: -15px; font-size:smaller;">
-                              <div>
-                                 									➙ Example: https://data.europarl.europa.eu/def/ep-roles/RAPPORTEUR</div>
-                           </div>
-                        </td>
-                     </tr>
                   </tbody>
                   <tbody>
                      <tr style="" id="meps-decl:ForeseenCapacity_politicalGroup">
-                        <td></td>
+                        <td>political group</td>
                         <td id="meps-decl:ForeseenCapacity_epvoc:politicalGroup" style="position: relative; width: 100px; overflow: hidden;" onmouseover="this.style.overflow='';" onmouseout="this.style.overflow='hidden';">
                            <div>
                               <div class="anchors-doc"><a href="#meps-decl:ForeseenCapacity_epvoc:politicalGroup">#</a></div><code><a href="https://data.europarl.europa.eu/def/epvoc#politicalGroup">epvoc:politicalGroup</a></code></div>
                         </td>
-                        <td><code>IRI</code><br><small></small></td>
+                        <td><code><a href="#shacl-ep:Organization-PoliticalGroup-Node">Organization PoliticalGroup Node</a></code><br><small></small></td>
                         <td>
                            <div style="width:30px">1..1</div>
                         </td>
@@ -1489,12 +1490,18 @@ remove @unlinked
                            <div>
                               <div class="anchors-doc"><a href="#meps-decl:ForeseenCapacity_rdf:type">#</a></div><code><a href="http://www.w3.org/1999/02/22-rdf-syntax-ns#type">rdf:type</a></code></div>
                         </td>
-                        <td><code><a href="https://data.europarl.europa.eu/def/epvoc#ForeseenCapacity">epvoc:ForeseenCapacity</a></code><br><small></small></td>
+                        <td><code>IRI</code><br><small><a href="https://data.europarl.europa.eu/def/epvoc#ForeseenCapacity">epvoc:ForeseenCapacity</a></small><br><small></small></td>
                         <td>
                            <div style="width:30px">1..1</div>
                         </td>
                      </tr>
                   </tbody>
+                  <tr class="sp_propertyGroup">
+                     <td colspan="4">Properties from <a href="#shacl-ep:ForeseenCapacity-Work-DCI-Node">ForeseenCapacity Work DCI Node</a></td>
+                  </tr>
+                  <tr>
+                     <td colspan="4"><em>No specific properties</em></td>
+                  </tr>
                   <tr class="sp_propertyGroup">
                      <td colspan="4">Properties from <a href="#shacl-ep:ForeseenCapacity-Node">ForeseenCapacity Node</a></td>
                   </tr>
@@ -1547,16 +1554,15 @@ WHERE {
                <div class="sp_syntax">
                   <div class="sp_syntax-header">Identifier or value specification (IRI)</div>
                   <ul>
-                     <li>URI or value pattern: <code>^https://data.europarl.europa.eu/eli/dl/doc/[^/]*/[a-z]{2,3}$</code></li>
                      <li>Example: <code>https://data.europarl.europa.eu/eli/dl/doc/DCI-197491-2024-07-19-123456/en</code></li>
-                     <li>Conforms to: <a href="#shacl-ep:Expression-Node">Expression Node</a></li>
+                     <li>Conforms to: <a href="#shacl-ep:Expression-ISO2-Node">Expression ISO2 Node</a></li>
                   </ul>
                </div>
             </section>
             <section id="meps-decl:Expression-diagram" style="margin-top: -25px;">
                <h4>Diagram</h4>
                <div>
-                  <div class="sp_section_nodeshape_center"><?xml version="1.0" encoding="UTF-8"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-labelledby="schema-title schema-desc" contentStyleType="text/css" data-diagram-type="CLASS" height="294px" preserveAspectRatio="none" role="img" style="width:303px;height:294px;background:#FFFFFF;" version="1.1" viewBox="0 0 303 294" width="303px" zoomAndPan="magnify"><?plantuml 1.2026.8?><defs xmlns=""/><g font-family="sans-serif" ><!--class eli:Expression--><g class="entity" data-qualified-name="eli.Expression" data-source-line="9" id="ent0001"><a href="#meps-decl:Expression" target="_top" title="#meps-decl:Expression" xlink:actuate="onRequest" xlink:href="#meps-decl:Expression" xlink:show="new" xlink:title="#meps-decl:Expression" xlink:type="simple"><rect fill="#4169E1" height="66.891" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="236.595" x="7" y="110"/><text fill="#FFF" font-size="14"  x="76.591" y="127.995">eli:Expression</text><line style="stroke:#181818;stroke-width:0.5;" x1="8" x2="242.595" y1="136.297" y2="136.297"/><text fill="#FFF" font-size="14"  x="13" y="153.292">eli:title  : rdf:langString  [1..1]</text><text fill="#FFF" font-size="14"  x="13" y="169.589">rdf:type  [1..1]  = eli:Expression</text></a></g><!--class eli:Manifestation--><g class="entity" data-qualified-name="eli.Manifestation" data-source-line="12" id="ent0002"><a href="#meps-decl:Manifestation" target="_top" title="#meps-decl:Manifestation" xlink:actuate="onRequest" xlink:href="#meps-decl:Manifestation" xlink:show="new" xlink:title="#meps-decl:Manifestation" xlink:type="simple"><rect fill="#008000" height="26.297" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="122.252" x="64.5" y="7"/><text fill="#FFF" font-size="14"  x="67.5" y="24.995">eli:Manifestation</text></a></g><!--class shacl-ep:LinguisticSystem-Node--><g class="entity" data-qualified-name="shacl-ep.LinguisticSystem-Node" data-source-line="13" id="ent0005"><a href="#shacl-ep:LinguisticSystem-Node" target="_top" title="#shacl-ep:LinguisticSystem-Node" xlink:actuate="onRequest" xlink:href="#shacl-ep:LinguisticSystem-Node" xlink:show="new" xlink:title="#shacl-ep:LinguisticSystem-Node" xlink:type="simple"><rect fill="#F0E68C" height="26.297" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="229.979" x="10.5" y="254"/><text fill="#000" font-size="14"  x="13.5" y="271.995">shacl-ep:LinguisticSystem-Node</text></a></g><!--reverse link eli:Manifestation to eli:Expression--><g class="link" data-entity-1="ent0002" data-entity-2="ent0001" data-link-type="dependency" data-source-line="12" id="lnk4"><path codeLine="12" d="M125.5,38.09 C125.5,55.8 125.5,84.42 125.5,109.74" fill="none" id="eli:Manifestation-backto-eli:Expression" style="stroke:#800000;stroke-width:1;"/><polygon fill="#800000" points="125.5,33.09,121.5,42.09,125.5,38.09,129.5,42.09,125.5,33.09" style="stroke:#800000;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/><text fill="#000" font-size="13"  x="126.5" y="76.067">eli:is_embodied_by [1..*]</text></g><!--link eli:Expression to shacl-ep:LinguisticSystem-Node--><g class="link" data-entity-1="ent0001" data-entity-2="ent0005" data-link-type="dependency" data-source-line="13" id="lnk6"><path codeLine="13" d="M125.5,177.06 C125.5,202.37 125.5,231.06 125.5,248.83" fill="none" id="eli:Expression-to-shacl-ep:LinguisticSystem-Node" style="stroke:#800000;stroke-width:1;"/><polygon fill="#800000" points="125.5,253.83,129.5,244.83,125.5,248.83,121.5,244.83,125.5,253.83" style="stroke:#800000;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/><text fill="#000" font-size="13"  x="126.5" y="220.067">eli:language [1..1]</text></g><?plantuml-src XP7TJjj048Nl_HG3kQCoiYlK2qEZ1WGfWb29j08fYj34Ex57sJ_jhW7pz5qJe0waxTtkpDblpfpr542Z8c-nf2bPT1YC0sqq9Nx5kYieA2LwVsPqcF8JGNwGx0XQiYQuF1z___dZUdGrFarshCDA8VZxwbbszEjJVlObpuPmUzjd6MKZFR92AmaQ9J_tkWyExOIynufkM8GQyYphjKVEcOSJ8wF5mGITCJhnVzy0afFEEEoIvEBqqRe8PgDtOJORAB8-5LJANcC-Xy42orLnRLgKnxAXmq2FeRYfEL3oWL90LmaSuXhnuiIoaAYhQN2iAu1Plh-Vpm6sFUoqeRNqH_KLDbNRtgLDEbmlCq7DI_81Gyy9-pjI2oEOnDsYZV5dsIWRTWFsjjf8HOVpDPOo9LjSHjSD-y3bjFM1L7fb1BsokyMQ-2bzwlDolOJVcTe8UQFtblFO4Ub-nY-q_tcAw7zBtYPSrBZYzOHZ6Gj9pOAWP5TAMfz9sT22YicHyuaZPUu9lZLQibwH-0q0?></g><title id="schema-title">Diagram for shape meps-decl:Expression</title><desc id="schema-desc">This diagram shows a UML model centered around the meps-decl:Expression entity</desc></svg></div><small class="form-text text-muted">Click diagram to navigate to corresponding section | <a href="http://www.plantuml.com/plantuml/png/XP7TJjj048Nl_HG3kQCoiYlK2qEZ1WGfWb29j08fYj34Ex57sJ_jhW7pz5qJe0waxTtkpDblpfpr542Z8c-nf2bPT1YC0sqq9Nx5kYieA2LwVsPqcF8JGNwGx0XQiYQuF1z___dZUdGrFarshCDA8VZxwbbszEjJVlObpuPmUzjd6MKZFR92AmaQ9J_tkWyExOIynufkM8GQyYphjKVEcOSJ8wF5mGITCJhnVzy0afFEEEoIvEBqqRe8PgDtOJORAB8-5LJANcC-Xy42orLnRLgKnxAXmq2FeRYfEL3oWL90LmaSuXhnuiIoaAYhQN2iAu1Plh-Vpm6sFUoqeRNqH_KLDbNRtgLDEbmlCq7DI_81Gyy9-pjI2oEOnDsYZV5dsIWRTWFsjjf8HOVpDPOo9LjSHjSD-y3bjFM1L7fb1BsokyMQ-2bzwlDolOJVcTe8UQFtblFO4Ub-nY-q_tcAw7zBtYPSrBZYzOHZ6Gj9pOAWP5TAMfz9sT22YicHyuaZPUu9lZLQibwH-0q0" target="_blank" aria-label="Opens the diagram as an image in a new tab">Download as an image<svg xmlns="http://www.w3.org/2000/svg" style="width:18px; vertical-align: middle; margin-left: 4px;" viewBox="0 0 640 640">
+                  <div class="sp_section_nodeshape_center"><?xml version="1.0" encoding="UTF-8"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-labelledby="schema-title schema-desc" contentStyleType="text/css" data-diagram-type="CLASS" height="297px" preserveAspectRatio="none" role="img" style="width:284px;height:297px;background:#FFFFFF;" version="1.1" viewBox="0 0 284 297" width="284px" zoomAndPan="magnify"><?plantuml 1.2026.8?><defs xmlns=""/><g font-family="sans-serif" ><!--class eli:Expression--><g class="entity" data-qualified-name="eli.Expression" data-source-line="9" id="ent0001"><a href="#meps-decl:Expression" target="_top" title="#meps-decl:Expression" xlink:actuate="onRequest" xlink:href="#meps-decl:Expression" xlink:show="new" xlink:title="#meps-decl:Expression" xlink:type="simple"><rect fill="#4169E1" height="68.818" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="198.717" x="19" y="111"/><text fill="#FFF" font-size="14"  x="72.421" y="129.563">eli:Expression</text><line style="stroke:#181818;stroke-width:0.5;" x1="20" x2="216.717" y1="137.939" y2="137.939"/><text fill="#FFF" font-size="14"  x="25" y="155.502">eli:title  : rdf:langString  [1..1]</text><text fill="#FFF" font-size="14"  x="25" y="172.441">rdf:type  [1..1]</text></a></g><!--class eli:Manifestation--><g class="entity" data-qualified-name="eli.Manifestation" data-source-line="12" id="ent0002"><a href="#meps-decl:Manifestation" target="_top" title="#meps-decl:Manifestation" xlink:actuate="onRequest" xlink:href="#meps-decl:Manifestation" xlink:show="new" xlink:title="#meps-decl:Manifestation" xlink:type="simple"><rect fill="#008000" height="26.939" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="114.958" x="61" y="7"/><text fill="#FFF" font-size="14"  x="64" y="25.563">eli:Manifestation</text></a></g><!--class shacl-ep:LinguisticSystem-Node--><g class="entity" data-qualified-name="shacl-ep.LinguisticSystem-Node" data-source-line="13" id="ent0005"><a href="#shacl-ep:LinguisticSystem-Node" target="_top" title="#shacl-ep:LinguisticSystem-Node" xlink:actuate="onRequest" xlink:href="#shacl-ep:LinguisticSystem-Node" xlink:show="new" xlink:title="#shacl-ep:LinguisticSystem-Node" xlink:type="simple"><rect fill="#F0E68C" height="26.939" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="222.679" x="7" y="257"/><text fill="#000" font-size="14"  x="10" y="275.563">shacl-ep:LinguisticSystem-Node</text></a></g><!--reverse link eli:Manifestation to eli:Expression--><g class="link" data-entity-1="ent0002" data-entity-2="ent0001" data-link-type="dependency" data-source-line="12" id="lnk4"><path codeLine="12" d="M118.5,39.2 C118.5,57.12 118.5,85.48 118.5,110.83" fill="none" id="eli:Manifestation-backto-eli:Expression" style="stroke:#800000;stroke-width:1;"/><polygon fill="#800000" points="118.5,34.2,114.5,43.2,118.5,39.2,122.5,43.2,118.5,34.2" style="stroke:#800000;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/><text fill="#000" font-size="13"  x="119.5" y="77.594">eli:is_embodied_by [1..*]</text></g><!--link eli:Expression to shacl-ep:LinguisticSystem-Node--><g class="link" data-entity-1="ent0001" data-entity-2="ent0005" data-link-type="dependency" data-source-line="13" id="lnk6"><path codeLine="13" d="M118.5,180.11 C118.5,205.43 118.5,233.76 118.5,251.71" fill="none" id="eli:Expression-to-shacl-ep:LinguisticSystem-Node" style="stroke:#800000;stroke-width:1;"/><polygon fill="#800000" points="118.5,256.71,122.5,247.71,118.5,251.71,114.5,247.71,118.5,256.71" style="stroke:#800000;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/><text fill="#000" font-size="13"  x="119.5" y="223.594">eli:language [1..1]</text></g><?plantuml-src XP7TRjD048Nl_HJJvWxaoaQ82uCYqgeDYAP83QYLegYQU2VsAFkdtN5Ry_Ii6wXSAELkTyxiDsVEHXAmQ2Xwh6b97WEA2s2TfIpks0u50xN66C-SbIN_82ZVPWUAjcm9pZ_FFttxUZcxc9zc1pvWOn3YRVFGzk7xw_BiNLbCuVfwp7B69tfYIQy9EgFVZDIxW7v1CM93LwoaXR8eHl8i17TtudIoE5bWSCvcyTyRG7Oo68T3qboTtlkGmEpi8QnM4qC-vefgFHBMQvXiiDvLbwv7VQmxUYzqBzLLoqBPNvGAXegmf3NI9QXjfT4sImbi6u1LUNHKhW6UUpZqIk_ffQwyowTxwmkqlAKeAAEv76_8R9nYKZURFeLT5BDYEk1UFOzJ0owsMEkSV7MUF7OSXUjb7uLCVk4K_MOFQtJf2yRK1vEZFFymzIJI9zfZglD0PCU9_gBzprD2lzpoEE5BYplUJpZMgP2rh0Xg3hMc_PcCbnvCIev2p08PTqlmiREQxOxKJm00?></g><title id="schema-title">Diagram for shape meps-decl:Expression</title><desc id="schema-desc">This diagram shows a UML model centered around the meps-decl:Expression entity</desc></svg></div><small class="form-text text-muted">Click diagram to navigate to corresponding section | <a href="http://www.plantuml.com/plantuml/png/XP7TRjD048Nl_HJJvWxaoaQ82uCYqgeDYAP83QYLegYQU2VsAFkdtN5Ry_Ii6wXSAELkTyxiDsVEHXAmQ2Xwh6b97WEA2s2TfIpks0u50xN66C-SbIN_82ZVPWUAjcm9pZ_FFttxUZcxc9zc1pvWOn3YRVFGzk7xw_BiNLbCuVfwp7B69tfYIQy9EgFVZDIxW7v1CM93LwoaXR8eHl8i17TtudIoE5bWSCvcyTyRG7Oo68T3qboTtlkGmEpi8QnM4qC-vefgFHBMQvXiiDvLbwv7VQmxUYzqBzLLoqBPNvGAXegmf3NI9QXjfT4sImbi6u1LUNHKhW6UUpZqIk_ffQwyowTxwmkqlAKeAAEv76_8R9nYKZURFeLT5BDYEk1UFOzJ0owsMEkSV7MUF7OSXUjb7uLCVk4K_MOFQtJf2yRK1vEZFFymzIJI9zfZglD0PCU9_gBzprD2lzpoEE5BYplUJpZMgP2rh0Xg3hMc_PcCbnvCIev2p08PTqlmiREQxOxKJm00" target="_blank" aria-label="Opens the diagram as an image in a new tab">Download as an image<svg xmlns="http://www.w3.org/2000/svg" style="width:18px; vertical-align: middle; margin-left: 4px;" viewBox="0 0 640 640">
                            <path opacity=".4" d="M96 192L425.4 192L260.7 356.7L249.4 368L272 390.6L283.3 379.3L448 214.6L448 544L96 544L96 192z"></path>
                            <path d="M368 64L352 64L352 96L521.4 96L260.7 356.7L249.4 368L272 390.6L283.3 379.3L544 118.6L544 288L576 288L576 64L368 64zM80 160L64 160L64 576L480 576L480 384L448 384L448 544L96 544L96 192L256 192L256 160L80 160z"></path></svg></a></small>
                   <!--@startuml
@@ -1570,7 +1576,7 @@ skinparam ArrowColor #Maroon
 set namespaceSeparator none 
 Class "eli:Expression" [[#meps-decl:Expression]] #back:RoyalBlue;text:White
 "eli:Expression" : eli:title  : rdf:langString  [1..1]  
-"eli:Expression" : rdf:type  [1..1]  = eli:Expression  
+"eli:Expression" : rdf:type  [1..1]  
 "eli:Expression" -u-> "eli:Manifestation" : eli:is_embodied_by<U+00A0>[1..*]  
 "eli:Expression" -d-> "shacl-ep:LinguisticSystem-Node" : eli:language<U+00A0>[1..1]  
 Class "eli:Manifestation" [[#meps-decl:Manifestation]] #back:Green;text:White
@@ -1607,6 +1613,14 @@ remove @unlinked
                         <td><code><a href="#meps-decl:Manifestation">meps-decl:Manifestation</a></code><br><small></small></td>
                         <td>
                            <div style="width:30px">1..*</div>
+                        </td>
+                     </tr>
+                     <tr style="" class="sp_hidden_line">
+                        <td colspan="4">
+                           <div style="padding-left: 3.5em; margin-top: -15px; font-size:smaller;">
+                              <div>
+                                 									➙ Example: https://data.europarl.europa.eu/eli/dl/doc/DCI-197491-2024-07-19-123456/en/pdf</div>
+                           </div>
                         </td>
                      </tr>
                   </tbody>
@@ -1660,12 +1674,18 @@ remove @unlinked
                            <div>
                               <div class="anchors-doc"><a href="#meps-decl:Expression_rdf:type">#</a></div><code><a href="http://www.w3.org/1999/02/22-rdf-syntax-ns#type">rdf:type</a></code></div>
                         </td>
-                        <td><code><a href="http://data.europa.eu/eli/ontology#Expression">eli:Expression</a></code><br><small></small></td>
+                        <td><code>IRI</code><br><small><a href="http://data.europa.eu/eli/ontology#Expression">eli:Expression</a></small><br><small></small></td>
                         <td>
                            <div style="width:30px">1..1</div>
                         </td>
                      </tr>
                   </tbody>
+                  <tr class="sp_propertyGroup">
+                     <td colspan="4">Properties from <a href="#shacl-ep:Expression-ISO2-Node">Expression ISO2 Node</a></td>
+                  </tr>
+                  <tr>
+                     <td colspan="4"><em>No specific properties</em></td>
+                  </tr>
                   <tr class="sp_propertyGroup">
                      <td colspan="4">Properties from <a href="#shacl-ep:Expression-Node">Expression Node</a></td>
                   </tr>
@@ -1702,16 +1722,15 @@ remove @unlinked
                <div class="sp_syntax">
                   <div class="sp_syntax-header">Identifier or value specification (IRI)</div>
                   <ul>
-                     <li>URI or value pattern: <code>^https://data.europarl.europa.eu/eli/dl/doc/.*/[a-z]{2,3}/[a-z]+$</code></li>
                      <li>Example: <code>https://data.europarl.europa.eu/eli/dl/doc/DCI-197491-2024-07-19-123456/en/pdf</code></li>
-                     <li>Conforms to: <a href="#shacl-ep:Manifestation-Node">Manifestation Node</a></li>
+                     <li>Conforms to: <a href="#shacl-ep:Manifestation-ISO2-Node">Manifestation ISO2 Node</a></li>
                   </ul>
                </div>
             </section>
             <section id="meps-decl:Manifestation-diagram" style="margin-top: -25px;">
                <h4>Diagram</h4>
                <div>
-                  <div class="sp_section_nodeshape_center"><?xml version="1.0" encoding="UTF-8"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-labelledby="schema-title schema-desc" contentStyleType="text/css" data-diagram-type="CLASS" height="310px" preserveAspectRatio="none" role="img" style="width:659px;height:310px;background:#FFFFFF;" version="1.1" viewBox="0 0 659 310" width="659px" zoomAndPan="magnify"><?plantuml 1.2026.8?><defs xmlns=""/><g font-family="sans-serif" ><!--class eli:Manifestation--><g class="entity" data-qualified-name="eli.Manifestation" data-source-line="9" id="ent0001"><a href="#meps-decl:Manifestation" target="_top" title="#meps-decl:Manifestation" xlink:actuate="onRequest" xlink:href="#meps-decl:Manifestation" xlink:show="new" xlink:title="#meps-decl:Manifestation" xlink:type="simple"><rect fill="#008000" height="83.188" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="278.991" x="7" y="110"/><text fill="#FFF" font-size="14"  x="88.37" y="127.995">eli:Manifestation</text><line style="stroke:#181818;stroke-width:0.5;" x1="8" x2="284.991" y1="136.297" y2="136.297"/><text fill="#FFF" font-size="14"  x="13" y="153.292">dcterms:issued  : xsd:dateTime  [1..1]</text><text fill="#FFF" font-size="14"  x="13" y="169.589">epvoc:byteSize  : xsd:long  [1..1]</text><text fill="#FFF" font-size="14"  x="13" y="185.886">rdf:type  [1..1]  = eli:Manifestation</text></a></g><!--class shacl-ep:IsExemplifiedBy-Node--><g class="entity" data-qualified-name="shacl-ep.IsExemplifiedBy-Node" data-source-line="13" id="ent0002"><a href="#shacl-ep:IsExemplifiedBy-Node" target="_top" title="#shacl-ep:IsExemplifiedBy-Node" xlink:actuate="onRequest" xlink:href="#shacl-ep:IsExemplifiedBy-Node" xlink:show="new" xlink:title="#shacl-ep:IsExemplifiedBy-Node" xlink:type="simple"><rect fill="#696969" height="26.297" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="222.87" x="35" y="7"/><text fill="#FFF" font-size="14"  x="38" y="24.995">shacl-ep:IsExemplifiedBy-Node</text></a></g><!--class shacl-ep:MediaTypeOrExtent-Node--><g class="entity" data-qualified-name="shacl-ep.MediaTypeOrExtent-Node" data-source-line="14" id="ent0005"><a href="#shacl-ep:MediaTypeOrExtent-Node" target="_top" title="#shacl-ep:MediaTypeOrExtent-Node" xlink:actuate="onRequest" xlink:href="#shacl-ep:MediaTypeOrExtent-Node" xlink:show="new" xlink:title="#shacl-ep:MediaTypeOrExtent-Node" xlink:type="simple"><rect fill="#F0E68C" height="26.297" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="249.947" x="21.5" y="270"/><text fill="#000" font-size="14"  x="24.5" y="287.995">shacl-ep:MediaTypeOrExtent-Node</text></a></g><!--class shacl-ep:MediaType-Node--><g class="entity" data-qualified-name="shacl-ep.MediaType-Node" data-source-line="15" id="ent0007"><a href="#shacl-ep:MediaType-Node" target="_top" title="#shacl-ep:MediaType-Node" xlink:actuate="onRequest" xlink:href="#shacl-ep:MediaType-Node" xlink:show="new" xlink:title="#shacl-ep:MediaType-Node" xlink:type="simple"><rect fill="#F0E68C" height="26.297" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="187.576" x="456.5" y="138.5"/><text fill="#000" font-size="14"  x="459.5" y="156.495">shacl-ep:MediaType-Node</text></a></g><!--reverse link shacl-ep:IsExemplifiedBy-Node to eli:Manifestation--><g class="link" data-entity-1="ent0002" data-entity-2="ent0001" data-link-type="dependency" data-source-line="13" id="lnk4"><path codeLine="13" d="M146.5,38.42 C146.5,55.89 146.5,83.55 146.5,109.94" fill="none" id="shacl-ep:IsExemplifiedBy-Node-backto-eli:Manifestation" style="stroke:#800000;stroke-width:1;"/><polygon fill="#800000" points="146.5,33.42,142.5,42.42,146.5,38.42,150.5,42.42,146.5,33.42" style="stroke:#800000;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/><text fill="#000" font-size="13"  x="147.5" y="76.067">eli:is_exemplified_by [1..1]</text></g><!--link eli:Manifestation to shacl-ep:MediaTypeOrExtent-Node--><g class="link" data-entity-1="ent0001" data-entity-2="ent0005" data-link-type="dependency" data-source-line="14" id="lnk6"><path codeLine="14" d="M146.5,193.12 C146.5,219.67 146.5,247.55 146.5,264.92" fill="none" id="eli:Manifestation-to-shacl-ep:MediaTypeOrExtent-Node" style="stroke:#800000;stroke-width:1;"/><polygon fill="#800000" points="146.5,269.92,150.5,260.92,146.5,264.92,142.5,260.92,146.5,269.92" style="stroke:#800000;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/><text fill="#000" font-size="13"  x="147.5" y="236.067">dcterms:format [1..1]</text></g><!--link eli:Manifestation to shacl-ep:MediaType-Node--><g class="link" data-entity-1="ent0001" data-entity-2="ent0007" data-link-type="dependency" data-source-line="15" id="lnk8"><path codeLine="15" d="M286.1,151.5 C342.32,151.5 400.69,151.5 451.3,151.5" fill="none" id="eli:Manifestation-to-shacl-ep:MediaType-Node" style="stroke:#800000;stroke-width:1;"/><polygon fill="#800000" points="456.3,151.5,447.3,147.5,451.3,151.5,447.3,155.5,456.3,151.5" style="stroke:#800000;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/><text fill="#000" font-size="13"  x="304.25" y="144.567">eli:media_type [1..1]</text></g><?plantuml-src ZLBRRXen47tVhvZ0OxNHRbNrOTkYafJGg2MH6gf4GWWPUvQry4qUGzXyVGr9o28WzCsQcNEPyI4CO9X6SepZ7JhcMR0UZ3MOq5oQTK43Lupeoffm9vyGya_9cS1I6eJVr_sVmzi_tPj-Bpbpdiqq0rhEDcDV_tx8hpxdMGSU7ffSLhl87hb2hH0MMdriT1yzSmCaOZEybo9Ka6TPeztrtZvUMXKjjWVCMsiIEhu199Thuz129Oi1Cx942Yn8Qrem6hKrEae5ShNR6u-XFMLyNlGzelaIS1MA-qe6J0xn521uGA-fa4GB510hAnA5O067KYF0A3y_pyS0H-3ebfONqphWvcelS6NDx2JKYx88jMjeV8EzmIFeT95se4KLuof5LrnJRuNQALbA51TrUcC5Rjn5fAG9lZKdqph-R9PriywxzbAn8p108TamchtrlLM8tx-LUBrVQRrcuV-u_M7k7TjwNPsixxF7-HABa-PYI4xCRCFogs9p-HoM2nKBUng7BznKE3InvVyXTSnZtOpZqItUSt_2TIK50fUUAtn-HqEX1erwYfuIZzek4RulZ99cZk8V?></g><title id="schema-title">Diagram for shape meps-decl:Manifestation</title><desc id="schema-desc">This diagram shows a UML model centered around the meps-decl:Manifestation entity</desc></svg></div><small class="form-text text-muted">Click diagram to navigate to corresponding section | <a href="http://www.plantuml.com/plantuml/png/ZLBRRXen47tVhvZ0OxNHRbNrOTkYafJGg2MH6gf4GWWPUvQry4qUGzXyVGr9o28WzCsQcNEPyI4CO9X6SepZ7JhcMR0UZ3MOq5oQTK43Lupeoffm9vyGya_9cS1I6eJVr_sVmzi_tPj-Bpbpdiqq0rhEDcDV_tx8hpxdMGSU7ffSLhl87hb2hH0MMdriT1yzSmCaOZEybo9Ka6TPeztrtZvUMXKjjWVCMsiIEhu199Thuz129Oi1Cx942Yn8Qrem6hKrEae5ShNR6u-XFMLyNlGzelaIS1MA-qe6J0xn521uGA-fa4GB510hAnA5O067KYF0A3y_pyS0H-3ebfONqphWvcelS6NDx2JKYx88jMjeV8EzmIFeT95se4KLuof5LrnJRuNQALbA51TrUcC5Rjn5fAG9lZKdqph-R9PriywxzbAn8p108TamchtrlLM8tx-LUBrVQRrcuV-u_M7k7TjwNPsixxF7-HABa-PYI4xCRCFogs9p-HoM2nKBUng7BznKE3InvVyXTSnZtOpZqItUSt_2TIK50fUUAtn-HqEX1erwYfuIZzek4RulZ99cZk8V" target="_blank" aria-label="Opens the diagram as an image in a new tab">Download as an image<svg xmlns="http://www.w3.org/2000/svg" style="width:18px; vertical-align: middle; margin-left: 4px;" viewBox="0 0 640 640">
+                  <div class="sp_section_nodeshape_center"><?xml version="1.0" encoding="UTF-8"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-labelledby="schema-title schema-desc" contentStyleType="text/css" data-diagram-type="CLASS" height="297px" preserveAspectRatio="none" role="img" style="width:748px;height:297px;background:#FFFFFF;" version="1.1" viewBox="0 0 748 297" width="748px" zoomAndPan="magnify"><?plantuml 1.2026.8?><defs xmlns=""/><g font-family="sans-serif" ><!--class eli:Manifestation--><g class="entity" data-qualified-name="eli.Manifestation" data-source-line="9" id="ent0001"><a href="#meps-decl:Manifestation" target="_top" title="#meps-decl:Manifestation" xlink:actuate="onRequest" xlink:href="#meps-decl:Manifestation" xlink:show="new" xlink:title="#meps-decl:Manifestation" xlink:type="simple"><rect fill="#008000" height="68.818" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="224.146" x="105.5" y="111"/><text fill="#FFF" font-size="14"  x="163.094" y="129.563">eli:Manifestation</text><line style="stroke:#181818;stroke-width:0.5;" x1="106.5" x2="328.646" y1="137.939" y2="137.939"/><text fill="#FFF" font-size="14"  x="111.5" y="155.502">epvoc:byteSize  : xsd:long  [1..1]</text><text fill="#FFF" font-size="14"  x="111.5" y="172.441">rdf:type  [1..1]</text></a></g><!--class shacl-ep:IsExemplifiedBy-Node--><g class="entity" data-qualified-name="shacl-ep.IsExemplifiedBy-Node" data-source-line="12" id="ent0002"><a href="#shacl-ep:IsExemplifiedBy-Node" target="_top" title="#shacl-ep:IsExemplifiedBy-Node" xlink:actuate="onRequest" xlink:href="#shacl-ep:IsExemplifiedBy-Node" xlink:show="new" xlink:title="#shacl-ep:IsExemplifiedBy-Node" xlink:type="simple"><rect fill="#696969" height="26.939" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="215.563" x="227.5" y="7"/><text fill="#FFF" font-size="14"  x="230.5" y="25.563">shacl-ep:IsExemplifiedBy-Node</text></a></g><!--class shacl-ep:dateTimeEP-TimeZone-Node--><g class="entity" data-qualified-name="shacl-ep.dateTimeEP-TimeZone-Node" data-source-line="13" id="ent0005"><a href="#shacl-ep:dateTimeEP-TimeZone-Node" target="_top" title="#shacl-ep:dateTimeEP-TimeZone-Node" xlink:actuate="onRequest" xlink:href="#shacl-ep:dateTimeEP-TimeZone-Node" xlink:show="new" xlink:title="#shacl-ep:dateTimeEP-TimeZone-Node" xlink:type="simple"><rect fill="#F1F1F1" height="26.939" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="262.553" x="86" y="257"/><text fill="#000" font-size="14"  x="89" y="275.563">shacl-ep:dateTimeEP-TimeZone-Node</text></a></g><!--class shacl-ep:MediaTypeOrExtent-Node--><g class="entity" data-qualified-name="shacl-ep.MediaTypeOrExtent-Node" data-source-line="14" id="ent0007"><a href="#shacl-ep:MediaTypeOrExtent-Node" target="_top" title="#shacl-ep:MediaTypeOrExtent-Node" xlink:actuate="onRequest" xlink:href="#shacl-ep:MediaTypeOrExtent-Node" xlink:show="new" xlink:title="#shacl-ep:MediaTypeOrExtent-Node" xlink:type="simple"><rect fill="#F0E68C" height="26.939" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="242.141" x="491.5" y="132"/><text fill="#000" font-size="14"  x="494.5" y="150.563">shacl-ep:MediaTypeOrExtent-Node</text></a></g><!--class shacl-ep:MediaType-Node--><g class="entity" data-qualified-name="shacl-ep.MediaType-Node" data-source-line="15" id="ent0009"><a href="#shacl-ep:MediaType-Node" target="_top" title="#shacl-ep:MediaType-Node" xlink:actuate="onRequest" xlink:href="#shacl-ep:MediaType-Node" xlink:show="new" xlink:title="#shacl-ep:MediaType-Node" xlink:type="simple"><rect fill="#F0E68C" height="26.939" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="184.514" x="7" y="7"/><text fill="#000" font-size="14"  x="10" y="25.563">shacl-ep:MediaType-Node</text></a></g><!--reverse link shacl-ep:IsExemplifiedBy-Node to eli:Manifestation--><g class="link" data-entity-1="ent0002" data-entity-2="ent0001" data-link-type="dependency" data-source-line="12" id="lnk4"><path codeLine="12" d="M319.858,37.807 C302.658,55.727 274.12,85.48 249.8,110.83" fill="none" id="shacl-ep:IsExemplifiedBy-Node-backto-eli:Manifestation" style="stroke:#800000;stroke-width:1;"/><polygon fill="#800000" points="323.32,34.2,314.202,37.923,319.858,37.807,319.974,43.463,323.32,34.2" style="stroke:#800000;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/><text fill="#000" font-size="13"  x="294.5" y="77.594">eli:is_exemplified_by [1..1]</text></g><!--link eli:Manifestation to shacl-ep:dateTimeEP-TimeZone-Node--><g class="link" data-entity-1="ent0001" data-entity-2="ent0005" data-link-type="dependency" data-source-line="13" id="lnk6"><path codeLine="13" d="M217.5,180.11 C217.5,205.43 217.5,233.76 217.5,251.71" fill="none" id="eli:Manifestation-to-shacl-ep:dateTimeEP-TimeZone-Node" style="stroke:#800000;stroke-width:1;"/><polygon fill="#800000" points="217.5,256.71,221.5,247.71,217.5,251.71,213.5,247.71,217.5,256.71" style="stroke:#800000;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/><text fill="#000" font-size="13"  x="218.5" y="223.594">dcterms:issued [1..1]</text></g><!--link eli:Manifestation to shacl-ep:MediaTypeOrExtent-Node--><g class="link" data-entity-1="ent0001" data-entity-2="ent0007" data-link-type="dependency" data-source-line="14" id="lnk8"><path codeLine="14" d="M329.63,145.5 C380.16,145.5 434.9,145.5 486.44,145.5" fill="none" id="eli:Manifestation-to-shacl-ep:MediaTypeOrExtent-Node" style="stroke:#800000;stroke-width:1;"/><polygon fill="#800000" points="491.44,145.5,482.44,141.5,486.44,145.5,482.44,149.5,491.44,145.5" style="stroke:#800000;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/><text fill="#000" font-size="13"  x="348" y="139.094">dcterms:format [1..1]</text></g><!--reverse link shacl-ep:MediaType-Node to eli:Manifestation--><g class="link" data-entity-1="ent0009" data-entity-2="ent0001" data-link-type="dependency" data-source-line="15" id="lnk11"><path codeLine="15" d="M112.856,38.01 C122.896,50.28 135.68,65.42 150.5,81 C160,90.99 170.68,101.43 180.67,110.89" fill="none" id="shacl-ep:MediaType-Node-backto-eli:Manifestation" style="stroke:#800000;stroke-width:1;"/><polygon fill="#800000" points="109.69,34.14,112.294,43.638,112.856,38.01,118.485,38.572,109.69,34.14" style="stroke:#800000;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/><text fill="#000" font-size="13"  x="151.5" y="77.594">eli:media_type [1..1]</text></g><?plantuml-src ZP9VRzem5CNVyobkuN5AbKpJ7h89ZNQKLHljj3Ar6aB8n0Umy9_8DfJqqy-X4mk2G9zYtNlzEzSdny6JPWgkO3aUK33BlB6aZKRaba9N1KMvPCxT6EqVn0ie_H1TSCo41lsuxNyRtl_gtlLxqKLXsLmnSklvTkppxtVfpSSqwT3JKvrbL17eWULB2Lef-RxMVRQi6C0vDiUZu7v1QPBKsbrhpVEraM75ze1POtJacbz0qNMrEBKWHJPWMipWFFF2w1QDHcs5miKSkTplZSVKdh9ycVKje3zvR7psk10UqJ5EHYZM9i-cfSVssQ6oSJoJHi-9HkdbPJecQhXg-IppPO4pW_4gxb3BBLWkOnJPhUjje0efPWBygepl3CTsaN1Jk0d-DoVJClo59EacdTC2V4-0Cu-XKEZzZAlFds3bJeJd7bQv8EHMu6-Zsptw05omONZrlUrjV0Z20Njch6B-RUpLSVQUAQggJYgZ3vZ_0d9skH2NCpExs7nViALuZSsL38K3ZMPxwofDKvNE2VZnSDJ1noPsotyLAiI-hAU-qQ9JrfonP24uA1SsbtWzXuLyIGfg2kiY2sNMe2yhBOLUWly5?></g><title id="schema-title">Diagram for shape meps-decl:Manifestation</title><desc id="schema-desc">This diagram shows a UML model centered around the meps-decl:Manifestation entity</desc></svg></div><small class="form-text text-muted">Click diagram to navigate to corresponding section | <a href="http://www.plantuml.com/plantuml/png/ZP9VRzem5CNVyobkuN5AbKpJ7h89ZNQKLHljj3Ar6aB8n0Umy9_8DfJqqy-X4mk2G9zYtNlzEzSdny6JPWgkO3aUK33BlB6aZKRaba9N1KMvPCxT6EqVn0ie_H1TSCo41lsuxNyRtl_gtlLxqKLXsLmnSklvTkppxtVfpSSqwT3JKvrbL17eWULB2Lef-RxMVRQi6C0vDiUZu7v1QPBKsbrhpVEraM75ze1POtJacbz0qNMrEBKWHJPWMipWFFF2w1QDHcs5miKSkTplZSVKdh9ycVKje3zvR7psk10UqJ5EHYZM9i-cfSVssQ6oSJoJHi-9HkdbPJecQhXg-IppPO4pW_4gxb3BBLWkOnJPhUjje0efPWBygepl3CTsaN1Jk0d-DoVJClo59EacdTC2V4-0Cu-XKEZzZAlFds3bJeJd7bQv8EHMu6-Zsptw05omONZrlUrjV0Z20Njch6B-RUpLSVQUAQggJYgZ3vZ_0d9skH2NCpExs7nViALuZSsL38K3ZMPxwofDKvNE2VZnSDJ1noPsotyLAiI-hAU-qQ9JrfonP24uA1SsbtWzXuLyIGfg2kiY2sNMe2yhBOLUWly5" target="_blank" aria-label="Opens the diagram as an image in a new tab">Download as an image<svg xmlns="http://www.w3.org/2000/svg" style="width:18px; vertical-align: middle; margin-left: 4px;" viewBox="0 0 640 640">
                            <path opacity=".4" d="M96 192L425.4 192L260.7 356.7L249.4 368L272 390.6L283.3 379.3L448 214.6L448 544L96 544L96 192z"></path>
                            <path d="M368 64L352 64L352 96L521.4 96L260.7 356.7L249.4 368L272 390.6L283.3 379.3L544 118.6L544 288L576 288L576 64L368 64zM80 160L64 160L64 576L480 576L480 384L448 384L448 544L96 544L96 192L256 192L256 160L80 160z"></path></svg></a></small>
                   <!--@startuml
@@ -1724,13 +1743,14 @@ skinparam wrapMessageWidth 100
 skinparam ArrowColor #Maroon
 set namespaceSeparator none 
 Class "eli:Manifestation" [[#meps-decl:Manifestation]] #back:Green;text:White
-"eli:Manifestation" : dcterms:issued  : xsd:dateTime  [1..1]  
 "eli:Manifestation" : epvoc:byteSize  : xsd:long  [1..1]  
-"eli:Manifestation" : rdf:type  [1..1]  = eli:Manifestation  
+"eli:Manifestation" : rdf:type  [1..1]  
 "eli:Manifestation" -u-> "shacl-ep:IsExemplifiedBy-Node" : eli:is_exemplified_by<U+00A0>[1..1]  
-"eli:Manifestation" -d-> "shacl-ep:MediaTypeOrExtent-Node" : dcterms:format<U+00A0>[1..1]  
-"eli:Manifestation" -r-> "shacl-ep:MediaType-Node" : eli:media_type<U+00A0>[1..1]  
+"eli:Manifestation" -d-> "shacl-ep:dateTimeEP-TimeZone-Node" : dcterms:issued<U+00A0>[1..1]  
+"eli:Manifestation" -r-> "shacl-ep:MediaTypeOrExtent-Node" : dcterms:format<U+00A0>[1..1]  
+"eli:Manifestation" -u-> "shacl-ep:MediaType-Node" : eli:media_type<U+00A0>[1..1]  
 Class "shacl-ep:MediaTypeOrExtent-Node" [[#shacl-ep:MediaTypeOrExtent-Node]] #back:Khaki;text:Black
+Class "shacl-ep:dateTimeEP-TimeZone-Node" [[#shacl-ep:dateTimeEP-TimeZone-Node]] #text:Black
 Class "shacl-ep:IsExemplifiedBy-Node" [[#shacl-ep:IsExemplifiedBy-Node]] #back:DimGrey;text:White
 Class "shacl-ep:MediaType-Node" [[#shacl-ep:MediaType-Node]] #back:Khaki;text:Black
 hide circle
@@ -1767,14 +1787,6 @@ remove @unlinked
                            <div style="width:30px">1..1</div>
                         </td>
                      </tr>
-                     <tr style="" class="sp_hidden_line">
-                        <td colspan="4">
-                           <div style="padding-left: 3.5em; margin-top: -15px; font-size:smaller;">
-                              <div>
-                                 									➙ Example: http://publications.europa.eu/resource/authority/file-type/PDF</div>
-                           </div>
-                        </td>
-                     </tr>
                   </tbody>
                   <tbody>
                      <tr style="" id="meps-decl:Manifestation_issued">
@@ -1783,7 +1795,7 @@ remove @unlinked
                            <div>
                               <div class="anchors-doc"><a href="#meps-decl:Manifestation_dcterms:issued">#</a></div><code><a href="http://purl.org/dc/terms/issued">dcterms:issued</a></code></div>
                         </td>
-                        <td><code>xsd:dateTime</code><br><small>^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}((\.\d{3})?\+\d{2}:\d{2}|Z)$</small></td>
+                        <td><code><a href="#shacl-ep:dateTimeEP-TimeZone-Node">shacl-ep:dateTimeEP-TimeZone-Node</a></code><br><small></small></td>
                         <td>
                            <div style="width:30px">1..1</div>
                         </td>
@@ -1804,9 +1816,17 @@ remove @unlinked
                            <div>
                               <div class="anchors-doc"><a href="#meps-decl:Manifestation_eli:is_exemplified_by">#</a></div><code><a href="http://data.europa.eu/eli/ontology#is_exemplified_by">eli:is_exemplified_by</a></code></div>
                         </td>
-                        <td><code><a href="#shacl-ep:IsExemplifiedBy-Node">IsExemplifiedBy Node</a></code><br><small>^https://data.europarl.europa.eu/distribution/doc/DCI-[0-9]+-[0-9]{4}-[0-9]{2}-[0-9]{2}-[0-9]+_[a-z]{2}.(pdf)$</small></td>
+                        <td><code><a href="#shacl-ep:IsExemplifiedBy-Node">IsExemplifiedBy Node</a></code><br><small></small></td>
                         <td>
                            <div style="width:30px">1..1</div>
+                        </td>
+                     </tr>
+                     <tr style="" class="sp_hidden_line">
+                        <td colspan="4">
+                           <div style="padding-left: 3.5em; margin-top: -15px; font-size:smaller;">
+                              <div>
+                                 									➙ Example: https://data.europarl.europa.eu/distribution/doc/DCI-197400-2025-01-13-429690_it.pdf</div>
+                           </div>
                         </td>
                      </tr>
                   </tbody>
@@ -1820,14 +1840,6 @@ remove @unlinked
                         <td><code><a href="#shacl-ep:MediaType-Node">MediaType Node</a></code><br><small><a href="https://www.iana.org/assignments/media-types/application/pdf">iana:pdf</a></small><br><small></small></td>
                         <td>
                            <div style="width:30px">1..1</div>
-                        </td>
-                     </tr>
-                     <tr style="" class="sp_hidden_line">
-                        <td colspan="4">
-                           <div style="padding-left: 3.5em; margin-top: -15px; font-size:smaller;">
-                              <div>
-                                 									➙ Example: https://www.iana.org/assignments/media-types/application/pdf</div>
-                           </div>
                         </td>
                      </tr>
                   </tbody>
@@ -1859,12 +1871,18 @@ remove @unlinked
                            <div>
                               <div class="anchors-doc"><a href="#meps-decl:Manifestation_rdf:type">#</a></div><code><a href="http://www.w3.org/1999/02/22-rdf-syntax-ns#type">rdf:type</a></code></div>
                         </td>
-                        <td><code><a href="http://data.europa.eu/eli/ontology#Manifestation">eli:Manifestation</a></code><br><small></small></td>
+                        <td><code>IRI</code><br><small><a href="http://data.europa.eu/eli/ontology#Manifestation">eli:Manifestation</a></small><br><small></small></td>
                         <td>
                            <div style="width:30px">1..1</div>
                         </td>
                      </tr>
                   </tbody>
+                  <tr class="sp_propertyGroup">
+                     <td colspan="4">Properties from <a href="#shacl-ep:Manifestation-ISO2-Node">Manifestation ISO2 Node</a></td>
+                  </tr>
+                  <tr>
+                     <td colspan="4"><em>No specific properties</em></td>
+                  </tr>
                   <tr class="sp_propertyGroup">
                      <td colspan="4">Properties from <a href="#shacl-ep:Manifestation-Node">Manifestation Node</a></td>
                   </tr>
@@ -1887,9 +1905,6 @@ remove @unlinked
                </div>
             </section>
          </section>
-      </section>
-      <section class="sp_space_sectoin">
-         <h2 id="supportive" class="sp_section_subtitle">Supportive Entities</h2>
          <section id="shacl-ep:Person-Node" style="margin-top: -5px;">
             <h3>Person Node</h3>
             <div class="sp_section_title_table_wrapper"><code class="sp_section_uri">https://data.europarl.europa.eu/def/shacl-ep#Person-Node</code></div>
@@ -1898,12 +1913,40 @@ remove @unlinked
                <div class="sp_syntax">
                   <div class="sp_syntax-header">Identifier or value specification (IRI)</div>
                   <ul>
-                     <li>URI or value pattern: <code>^https://data.europarl.europa.eu/person/(?&lt;mepId&gt;[0-9]+)$</code></li>
+                     <li>URI or value pattern: <code>^https://data.europarl.europa.eu/person/.+$</code></li>
                      <li>Example: <code>https://data.europarl.europa.eu/person/197490</code></li>
                   </ul>
                </div>
             </section>
             <section id="shacl-ep:Person-Node-usage">
+               <h4>Usage</h4>
+               <div>
+                  <table style="border-collapse: collapse;">
+                     <tbody>
+                        <tr style="border-bottom: 0.2em">
+                           <th><a href="#shacl-ep:Person-MEP-Node">Person MEP Node</a></th>
+                           <td style="padding-left: 1em;"></td>
+                        </tr>
+                     </tbody>
+                  </table>
+               </div>
+            </section>
+         </section>
+         <section id="shacl-ep:Person-MEP-Node" style="margin-top: -5px;">
+            <h3>Person MEP Node</h3>
+            <div class="sp_section_title_table_wrapper"><code class="sp_section_uri">https://data.europarl.europa.eu/def/shacl-ep#Person-MEP-Node</code></div>
+            <section id="shacl-ep:Person-MEP-Node-description" style="margin-top: -25px;">
+               <h4>General description</h4>
+               <div class="sp_syntax">
+                  <div class="sp_syntax-header">Identifier or value specification (IRI)</div>
+                  <ul>
+                     <li>URI or value pattern: <code>^https://data.europarl.europa.eu/person/(?&lt;mepId&gt;[0-9]+)$</code></li>
+                     <li>Example: <code>https://data.europarl.europa.eu/person/197490</code></li>
+                     <li>Conforms to: <a href="#shacl-ep:Person-Node">Person Node</a></li>
+                  </ul>
+               </div>
+            </section>
+            <section id="shacl-ep:Person-MEP-Node-usage">
                <h4>Usage</h4>
                <div>
                   <table style="border-collapse: collapse;">
@@ -1940,8 +1983,109 @@ remove @unlinked
                   <table style="border-collapse: collapse;">
                      <tbody>
                         <tr style="border-bottom: 0.2em">
+                           <th>meps-decl:Work-DCI</th>
+                           <td style="padding-left: 1em;"><a class="usage_nodeshape" href="#meps-decl:Work-DCI_dcterms:publisher">publisher</a></td>
+                        </tr>
+                        <tr style="border-bottom: 0.2em">
                            <th>meps-decl:ForeseenCapacity</th>
                            <td style="padding-left: 1em;"><a class="usage_nodeshape" href="#meps-decl:ForeseenCapacity_epvoc:capacityOrganization">capacity organization</a></td>
+                        </tr>
+                        <tr style="border-bottom: 0.2em">
+                           <th><a href="#shacl-ep:Organization-PoliticalGroup-Node">Organization PoliticalGroup Node</a></th>
+                           <td style="padding-left: 1em;"></td>
+                        </tr>
+                     </tbody>
+                  </table>
+               </div>
+            </section>
+         </section>
+         <section id="shacl-ep:Organization-PoliticalGroup-Node" style="margin-top: -5px;">
+            <h3>Organization PoliticalGroup Node</h3>
+            <div class="sp_section_title_table_wrapper"><code class="sp_section_uri">https://data.europarl.europa.eu/def/shacl-ep#Organization-PoliticalGroup-Node</code></div>
+            <section id="shacl-ep:Organization-PoliticalGroup-Node-description" style="margin-top: -25px;">
+               <h4>General description</h4>
+               <div class="sp_syntax">
+                  <div class="sp_syntax-header">Identifier or value specification (IRI)</div>
+                  <ul>
+                     <li>URI or value pattern: <code>^https://data.europarl.europa.eu/org/(?&lt;politicalGroup&gt;[A-Z-]+)$</code></li>
+                     <li>Example: <code>https://data.europarl.europa.eu/org/S-D</code></li>
+                     <li>Conforms to: <a href="#shacl-ep:Organization-Node">Organization Node</a></li>
+                  </ul>
+               </div>
+            </section>
+            <section id="shacl-ep:Organization-PoliticalGroup-Node-usage">
+               <h4>Usage</h4>
+               <div>
+                  <table style="border-collapse: collapse;">
+                     <tbody>
+                        <tr style="border-bottom: 0.2em">
+                           <th>meps-decl:Participation</th>
+                           <td style="padding-left: 1em;"><a class="usage_nodeshape" href="#meps-decl:Participation_epvoc:politicalGroup">political group</a></td>
+                        </tr>
+                        <tr style="border-bottom: 0.2em">
+                           <th>meps-decl:ForeseenCapacity</th>
+                           <td style="padding-left: 1em;"><a class="usage_nodeshape" href="#meps-decl:ForeseenCapacity_epvoc:politicalGroup">political group</a></td>
+                        </tr>
+                     </tbody>
+                  </table>
+               </div>
+            </section>
+         </section>
+         <section id="shacl-ep:ParliamentaryTerm-Node" style="margin-top: -5px;">
+            <h3>ParliamentaryTerm Node</h3>
+            <div class="sp_section_title_table_wrapper"><code class="sp_section_uri">https://data.europarl.europa.eu/def/shacl-ep#ParliamentaryTerm-Node</code></div>
+            <section id="shacl-ep:ParliamentaryTerm-Node-description" style="margin-top: -25px;">
+               <h4>General description</h4>
+               <div class="sp_syntax">
+                  <div class="sp_syntax-header">Identifier or value specification (IRI)</div>
+                  <ul>
+                     <li>URI or value pattern: <code>^https://data.europarl.europa.eu/org/ep-(?&lt;parliamentaryTerm&gt;[0-9]{1,2})$</code></li>
+                     <li>Example: <code>https://data.europarl.europa.eu/org/ep-9</code></li>
+                  </ul>
+               </div>
+            </section>
+            <section id="shacl-ep:ParliamentaryTerm-Node-usage">
+               <h4>Usage</h4>
+               <div>
+                  <table style="border-collapse: collapse;">
+                     <tbody>
+                        <tr style="border-bottom: 0.2em">
+                           <th>meps-decl:Work-DCI</th>
+                           <td style="padding-left: 1em;"><a class="usage_nodeshape" href="#meps-decl:Work-DCI_eli-dl:parliamentary_term">parliamentary term</a></td>
+                        </tr>
+                        <tr style="border-bottom: 0.2em">
+                           <th>meps-decl:Participation</th>
+                           <td style="padding-left: 1em;"><a class="usage_nodeshape" href="#meps-decl:Participation_eli-dl:parliamentary_term">parliamentary term</a></td>
+                        </tr>
+                        <tr style="border-bottom: 0.2em">
+                           <th>meps-decl:ForeseenCapacity</th>
+                           <td style="padding-left: 1em;"><a class="usage_nodeshape" href="#meps-decl:ForeseenCapacity_eli-dl:parliamentary_term">parliamentary term</a></td>
+                        </tr>
+                     </tbody>
+                  </table>
+               </div>
+            </section>
+         </section>
+         <section id="shacl-ep:Proc-Node" style="margin-top: -5px;">
+            <h3>Proc Node</h3>
+            <div class="sp_section_title_table_wrapper"><code class="sp_section_uri">https://data.europarl.europa.eu/def/shacl-ep#Proc-Node</code></div>
+            <section id="shacl-ep:Proc-Node-description" style="margin-top: -25px;">
+               <h4>General description</h4>
+               <div class="sp_syntax">
+                  <div class="sp_syntax-header">Identifier or value specification (IRI)</div>
+                  <ul>
+                     <li>URI or value pattern: <code>^https://data.europarl.europa.eu/eli/dl/proc/(?&lt;procId&gt;.+)$</code></li>
+                  </ul>
+               </div>
+            </section>
+            <section id="shacl-ep:Proc-Node-usage">
+               <h4>Usage</h4>
+               <div>
+                  <table style="border-collapse: collapse;">
+                     <tbody>
+                        <tr style="border-bottom: 0.2em">
+                           <th><a href="#shacl-ep:Process-Node">Process Node</a></th>
+                           <td style="padding-left: 1em;"></td>
                         </tr>
                      </tbody>
                   </table>
@@ -1958,6 +2102,7 @@ remove @unlinked
                   <ul>
                      <li>URI or value pattern: <code>^https://data.europarl.europa.eu/eli/dl/proc/(?&lt;year&gt;[0-9]{4})-(?&lt;numberProc&gt;[0-9]{4}[A-Z]?)$</code></li>
                      <li>Example: <code>https://data.europarl.europa.eu/eli/dl/proc/2021-0031</code></li>
+                     <li>Conforms to: <a href="#shacl-ep:Proc-Node">Proc Node</a></li>
                   </ul>
                </div>
             </section>
@@ -1968,11 +2113,37 @@ remove @unlinked
                      <tbody>
                         <tr style="border-bottom: 0.2em">
                            <th>meps-decl:Work-DCI</th>
-                           <td style="padding-left: 1em;"><a class="usage_nodeshape" href="#meps-decl:Work-DCI_eli:refers_to">refers to</a></td>
+                           <td style="padding-left: 1em;"><a class="usage_nodeshape" href="#meps-decl:Work-DCI_epvoc:relatedToProcess">related to process</a></td>
                         </tr>
                         <tr style="border-bottom: 0.2em">
                            <th>meps-decl:ForeseenCapacity</th>
                            <td style="padding-left: 1em;"><a class="usage_nodeshape" href="#meps-decl:ForeseenCapacity_epvoc:capacityActivity">capacity activity</a></td>
+                        </tr>
+                     </tbody>
+                  </table>
+               </div>
+            </section>
+         </section>
+         <section id="shacl-ep:Doc-Node" style="margin-top: -5px;">
+            <h3>Doc Node</h3>
+            <div class="sp_section_title_table_wrapper"><code class="sp_section_uri">https://data.europarl.europa.eu/def/shacl-ep#Doc-Node</code></div>
+            <section id="shacl-ep:Doc-Node-description" style="margin-top: -25px;">
+               <h4>General description</h4>
+               <div class="sp_syntax">
+                  <div class="sp_syntax-header">Identifier or value specification (IRI)</div>
+                  <ul>
+                     <li>URI or value pattern: <code>^https://data.europarl.europa.eu/eli/dl/doc/(?&lt;docId&gt;.+)$</code></li>
+                  </ul>
+               </div>
+            </section>
+            <section id="shacl-ep:Doc-Node-usage">
+               <h4>Usage</h4>
+               <div>
+                  <table style="border-collapse: collapse;">
+                     <tbody>
+                        <tr style="border-bottom: 0.2em">
+                           <th><a href="#shacl-ep:Work-Node">Work Node</a></th>
+                           <td style="padding-left: 1em;"></td>
                         </tr>
                      </tbody>
                   </table>
@@ -1987,8 +2158,8 @@ remove @unlinked
                <div class="sp_syntax">
                   <div class="sp_syntax-header">Identifier or value specification (IRI)</div>
                   <ul>
-                     <li>URI or value pattern: <code>^https://data.europarl.europa.eu/eli/dl/doc/.+$</code></li>
-                     <li>Example: <code>https://data.europarl.europa.eu/eli/dl/doc/TA-9-2023-0454</code></li>
+                     <li>URI or value pattern: <code>^https://data.europarl.europa.eu/eli/dl/doc/(?&lt;workId&gt;.+)$</code></li>
+                     <li>Conforms to: <a href="#shacl-ep:Doc-Node">Doc Node</a></li>
                   </ul>
                </div>
             </section>
@@ -2042,12 +2213,40 @@ remove @unlinked
                <div class="sp_syntax">
                   <div class="sp_syntax-header">Identifier or value specification (IRI)</div>
                   <ul>
-                     <li>URI or value pattern: <code>^https://data.europarl.europa.eu/eli/dl/doc/(?&lt;reference&gt;[A-Za-z0-9\-]+)/(?&lt;lang&gt;[a-z]{2})$</code></li>
+                     <li>URI or value pattern: <code>^https://data.europarl.europa.eu/eli/dl/doc/(?&lt;docId&gt;.+)/(?&lt;lang&gt;[a-z]{2,3})$</code></li>
                      <li>Example: <code>https://data.europarl.europa.eu/eli/dl/doc/DCI-197491-2024-07-19-123456/en</code></li>
                   </ul>
                </div>
             </section>
             <section id="shacl-ep:Expression-Node-usage">
+               <h4>Usage</h4>
+               <div>
+                  <table style="border-collapse: collapse;">
+                     <tbody>
+                        <tr style="border-bottom: 0.2em">
+                           <th><a href="#shacl-ep:Expression-ISO2-Node">Expression ISO2 Node</a></th>
+                           <td style="padding-left: 1em;"></td>
+                        </tr>
+                     </tbody>
+                  </table>
+               </div>
+            </section>
+         </section>
+         <section id="shacl-ep:Expression-ISO2-Node" style="margin-top: -5px;">
+            <h3>Expression ISO2 Node</h3>
+            <div class="sp_section_title_table_wrapper"><code class="sp_section_uri">https://data.europarl.europa.eu/def/shacl-ep#Expression-ISO2-Node</code></div>
+            <section id="shacl-ep:Expression-ISO2-Node-description" style="margin-top: -25px;">
+               <h4>General description</h4>
+               <div class="sp_syntax">
+                  <div class="sp_syntax-header">Identifier or value specification (IRI)</div>
+                  <ul>
+                     <li>URI or value pattern: <code>^https://data.europarl.europa.eu/eli/dl/doc/(?&lt;docId&gt;[A-Za-z0-9\-]+)/(?&lt;lang&gt;[a-z]{2})$</code></li>
+                     <li>Example: <code>https://data.europarl.europa.eu/eli/dl/doc/DCI-197491-2024-07-19-123456/en</code></li>
+                     <li>Conforms to: <a href="#shacl-ep:Expression-Node">Expression Node</a></li>
+                  </ul>
+               </div>
+            </section>
+            <section id="shacl-ep:Expression-ISO2-Node-usage">
                <h4>Usage</h4>
                <div>
                   <table style="border-collapse: collapse;">
@@ -2069,12 +2268,40 @@ remove @unlinked
                <div class="sp_syntax">
                   <div class="sp_syntax-header">Identifier or value specification (IRI)</div>
                   <ul>
-                     <li>URI or value pattern: <code>^https://data.europarl.europa.eu/eli/dl/doc/(?&lt;reference&gt;[A-Za-z0-9\-]+)/(?&lt;lang&gt;[a-z]{2})/(?&lt;format&gt;(doc|docx|pdf|epub|xml|rtf))$</code></li>
+                     <li>URI or value pattern: <code>^https://data.europarl.europa.eu/eli/dl/doc/(?&lt;docId&gt;.+)/(?&lt;lang&gt;[a-z]{2,3})/(?&lt;format&gt;.+)$</code></li>
                      <li>Example: <code>https://data.europarl.europa.eu/eli/dl/doc/DCI-197491-2024-07-19-123456/en/pdf</code></li>
                   </ul>
                </div>
             </section>
             <section id="shacl-ep:Manifestation-Node-usage">
+               <h4>Usage</h4>
+               <div>
+                  <table style="border-collapse: collapse;">
+                     <tbody>
+                        <tr style="border-bottom: 0.2em">
+                           <th><a href="#shacl-ep:Manifestation-ISO2-Node">Manifestation ISO2 Node</a></th>
+                           <td style="padding-left: 1em;"></td>
+                        </tr>
+                     </tbody>
+                  </table>
+               </div>
+            </section>
+         </section>
+         <section id="shacl-ep:Manifestation-ISO2-Node" style="margin-top: -5px;">
+            <h3>Manifestation ISO2 Node</h3>
+            <div class="sp_section_title_table_wrapper"><code class="sp_section_uri">https://data.europarl.europa.eu/def/shacl-ep#Manifestation-ISO2-Node</code></div>
+            <section id="shacl-ep:Manifestation-ISO2-Node-description" style="margin-top: -25px;">
+               <h4>General description</h4>
+               <div class="sp_syntax">
+                  <div class="sp_syntax-header">Identifier or value specification (IRI)</div>
+                  <ul>
+                     <li>URI or value pattern: <code>^https://data.europarl.europa.eu/eli/dl/doc/(?&lt;docId&gt;[A-Za-z0-9\-]+)/(?&lt;lang&gt;[a-z]{2})/(?&lt;format&gt;(doc|docx|pdf|epub|xml|rtf))$</code></li>
+                     <li>Example: <code>https://data.europarl.europa.eu/eli/dl/doc/DCI-197491-2024-07-19-123456/en/pdf</code></li>
+                     <li>Conforms to: <a href="#shacl-ep:Manifestation-Node">Manifestation Node</a></li>
+                  </ul>
+               </div>
+            </section>
+            <section id="shacl-ep:Manifestation-ISO2-Node-usage">
                <h4>Usage</h4>
                <div>
                   <table style="border-collapse: collapse;">
@@ -2123,12 +2350,67 @@ remove @unlinked
                <div class="sp_syntax">
                   <div class="sp_syntax-header">Identifier or value specification (IRI)</div>
                   <ul>
-                     <li>URI or value pattern: <code>^https://data.europarl.europa.eu/eli/dl/participation/(?&lt;reference&gt;[A-Za-z0-9\-]+)$</code></li>
+                     <li>URI or value pattern: <code>^https://data.europarl.europa.eu/eli/dl/participation/(?&lt;participationId&gt;.+)$</code></li>
                      <li>Example: <code>https://data.europarl.europa.eu/eli/dl/participation/DCI-260035-2024-10-14-406371-AUTHOR</code></li>
                   </ul>
                </div>
             </section>
             <section id="shacl-ep:Participation-Node-usage">
+               <h4>Usage</h4>
+               <div>
+                  <table style="border-collapse: collapse;">
+                     <tbody>
+                        <tr style="border-bottom: 0.2em">
+                           <th><a href="#shacl-ep:Participation-Person-Work-Node">Participation Person Work Node</a></th>
+                           <td style="padding-left: 1em;"></td>
+                        </tr>
+                     </tbody>
+                  </table>
+               </div>
+            </section>
+         </section>
+         <section id="shacl-ep:Participation-Person-Work-Node" style="margin-top: -5px;">
+            <h3>Participation Person Work Node</h3>
+            <div class="sp_section_title_table_wrapper"><code class="sp_section_uri">https://data.europarl.europa.eu/def/shacl-ep#Participation-Person-Work-Node</code></div>
+            <section id="shacl-ep:Participation-Person-Work-Node-description" style="margin-top: -25px;">
+               <h4>General description</h4>
+               <div class="sp_syntax">
+                  <div class="sp_syntax-header">Identifier or value specification (IRI)</div>
+                  <ul>
+                     <li>URI or value pattern: <code>^https://data.europarl.europa.eu/eli/dl/participation/(?&lt;docId&gt;[A-Za-z0-9\-]+)-(?&lt;mepId&gt;[A-Z0-9]+)$</code></li>
+                     <li>Conforms to: <a href="#shacl-ep:Participation-Node">Participation Node</a></li>
+                  </ul>
+               </div>
+            </section>
+            <section id="shacl-ep:Participation-Person-Work-Node-usage">
+               <h4>Usage</h4>
+               <div>
+                  <table style="border-collapse: collapse;">
+                     <tbody>
+                        <tr style="border-bottom: 0.2em">
+                           <th><a href="#shacl-ep:Participation-Person-Work-DCI-Node">Participation Person Work DCI Node</a></th>
+                           <td style="padding-left: 1em;"></td>
+                        </tr>
+                     </tbody>
+                  </table>
+               </div>
+            </section>
+         </section>
+         <section id="shacl-ep:Participation-Person-Work-DCI-Node" style="margin-top: -5px;">
+            <h3>Participation Person Work DCI Node</h3>
+            <div class="sp_section_title_table_wrapper"><code class="sp_section_uri">https://data.europarl.europa.eu/def/shacl-ep#Participation-Person-Work-DCI-Node</code></div>
+            <section id="shacl-ep:Participation-Person-Work-DCI-Node-description" style="margin-top: -25px;">
+               <h4>General description</h4>
+               <div class="sp_syntax">
+                  <div class="sp_syntax-header">Identifier or value specification (IRI)</div>
+                  <ul>
+                     <li>URI or value pattern: <code>^https://data.europarl.europa.eu/eli/dl/participation/DCI-(?&lt;mepId&gt;[0-9]+)-(?&lt;date&gt;(19[5-9][0-9]|20[0-9][0-9])-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01]))-(?&lt;docNumber&gt;[0-9]+)-AUTHOR$</code></li>
+                     <li>Example: <code>https://data.europarl.europa.eu/eli/dl/participation/DCI-197491-2024-07-19-123456-AUTHOR</code></li>
+                     <li>Conforms to: <a href="#shacl-ep:Participation-Person-Work-Node">Participation Person Work Node</a></li>
+                  </ul>
+               </div>
+            </section>
+            <section id="shacl-ep:Participation-Person-Work-DCI-Node-usage">
                <h4>Usage</h4>
                <div>
                   <table style="border-collapse: collapse;">
@@ -2150,12 +2432,40 @@ remove @unlinked
                <div class="sp_syntax">
                   <div class="sp_syntax-header">Identifier or value specification (IRI)</div>
                   <ul>
-                     <li>URI or value pattern: <code>^https://data.europarl.europa.eu/eli/dl/capacity/.+$</code></li>
+                     <li>URI or value pattern: <code>^https://data.europarl.europa.eu/eli/dl/capacity/(?&lt;capacityId&gt;.+)$</code></li>
                      <li>Example: <code>https://data.europarl.europa.eu/eli/dl/capacity/DCI-260035-2024-10-14-406371-AUTHOR</code></li>
                   </ul>
                </div>
             </section>
             <section id="shacl-ep:ForeseenCapacity-Node-usage">
+               <h4>Usage</h4>
+               <div>
+                  <table style="border-collapse: collapse;">
+                     <tbody>
+                        <tr style="border-bottom: 0.2em">
+                           <th><a href="#shacl-ep:ForeseenCapacity-Work-DCI-Node">ForeseenCapacity Work DCI Node</a></th>
+                           <td style="padding-left: 1em;"></td>
+                        </tr>
+                     </tbody>
+                  </table>
+               </div>
+            </section>
+         </section>
+         <section id="shacl-ep:ForeseenCapacity-Work-DCI-Node" style="margin-top: -5px;">
+            <h3>ForeseenCapacity Work DCI Node</h3>
+            <div class="sp_section_title_table_wrapper"><code class="sp_section_uri">https://data.europarl.europa.eu/def/shacl-ep#ForeseenCapacity-Work-DCI-Node</code></div>
+            <section id="shacl-ep:ForeseenCapacity-Work-DCI-Node-description" style="margin-top: -25px;">
+               <h4>General description</h4>
+               <div class="sp_syntax">
+                  <div class="sp_syntax-header">Identifier or value specification (IRI)</div>
+                  <ul>
+                     <li>URI or value pattern: <code>^https://data.europarl.europa.eu/eli/dl/capacity/DCI-(?&lt;mepId&gt;[0-9]+)-(?&lt;date&gt;(19[5-9][0-9]|20[0-9][0-9])-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01]))-(?&lt;docNumber&gt;[0-9]+)-AUTHOR$</code></li>
+                     <li>Example: <code>https://data.europarl.europa.eu/eli/dl/capacity/DCI-260035-2024-10-14-406371-AUTHOR</code></li>
+                     <li>Conforms to: <a href="#shacl-ep:ForeseenCapacity-Node">ForeseenCapacity Node</a></li>
+                  </ul>
+               </div>
+            </section>
+            <section id="shacl-ep:ForeseenCapacity-Work-DCI-Node-usage">
                <h4>Usage</h4>
                <div>
                   <table style="border-collapse: collapse;">
@@ -2187,6 +2497,10 @@ remove @unlinked
                <div>
                   <table style="border-collapse: collapse;">
                      <tbody>
+                        <tr style="border-bottom: 0.2em">
+                           <th>meps-decl:Participation</th>
+                           <td style="padding-left: 1em;"><a class="usage_nodeshape" href="#meps-decl:Participation_eli-dl:participation_role">participation role</a></td>
+                        </tr>
                         <tr style="border-bottom: 0.2em">
                            <th>meps-decl:ForeseenCapacity</th>
                            <td style="padding-left: 1em;"><a class="usage_nodeshape" href="#meps-decl:ForeseenCapacity_epvoc:capacityRole">capacity role</a></td>
@@ -2304,6 +2618,95 @@ remove @unlinked
                </div>
             </section>
          </section>
+         <section id="shacl-ep:identifier-Work-DCI-Node" style="margin-top: -5px;">
+            <h3>identifier pattern Node</h3>
+            <div class="sp_section_title_table_wrapper"><code class="sp_section_uri">https://data.europarl.europa.eu/def/shacl-ep#identifier-Work-DCI-Node</code></div>
+            <section id="shacl-ep:identifier-Work-DCI-Node-description" style="margin-top: -25px;">
+               <h4>General description</h4>
+               <div class="sp_syntax">
+                  <div class="sp_syntax-header">Identifier or value specification (Literal)</div>
+                  <ul>
+                     <li>URI or value pattern: <code>^DCI-(?&lt;mepId&gt;[0-9]+)-(?&lt;date&gt;(19[5-9][0-9]|20[0-9][0-9])-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01]))-(?&lt;docNumber&gt;[0-9]+)$</code></li>
+                     <li>Example: <code>DCI-197491-2024-07-19-123456</code></li>
+                  </ul>
+               </div>
+            </section>
+            <section id="shacl-ep:identifier-Work-DCI-Node-usage">
+               <h4>Usage</h4>
+               <div>
+                  <table style="border-collapse: collapse;">
+                     <tbody>
+                        <tr style="border-bottom: 0.2em">
+                           <th>meps-decl:Work-DCI</th>
+                           <td style="padding-left: 1em;"><a class="usage_nodeshape" href="#meps-decl:Work-DCI_dcterms:identifier">identifier</a></td>
+                        </tr>
+                     </tbody>
+                  </table>
+               </div>
+            </section>
+         </section>
+         <section id="shacl-ep:dateEP-Node" style="margin-top: -5px;">
+            <h3>shacl-ep:dateEP-Node</h3>
+            <div class="sp_section_title_table_wrapper"><code class="sp_section_uri">https://data.europarl.europa.eu/def/shacl-ep#dateEP-Node</code></div>
+            <section id="shacl-ep:dateEP-Node-description" style="margin-top: -25px;">
+               <h4>General description</h4>
+               <div class="sp_syntax">
+                  <div class="sp_syntax-header">Identifier or value specification (Literal)</div>
+                  <ul>
+                     <li>URI or value pattern: <code>^(?&lt;year&gt;(19[5-9][0-9]|20[0-9][0-9]))-(?&lt;month&gt;(0[1-9]|1[0-2]))-(?&lt;day&gt;(0[1-9]|[12][0-9]|3[01]))$</code></li>
+                     <li>Example: <code>1996-01-22</code></li>
+                  </ul>
+               </div>
+            </section>
+            <section id="shacl-ep:dateEP-Node-usage">
+               <h4>Usage</h4>
+               <div>
+                  <table style="border-collapse: collapse;">
+                     <tbody>
+                        <tr style="border-bottom: 0.2em">
+                           <th>meps-decl:Work-DCI</th>
+                           <td style="padding-left: 1em;"><a class="usage_nodeshape" href="#meps-decl:Work-DCI_eli:date_document">date document</a></td>
+                        </tr>
+                        <tr style="border-bottom: 0.2em">
+                           <th>meps-decl:Participation</th>
+                           <td style="padding-left: 1em;"><a class="usage_nodeshape" href="#meps-decl:Participation_eli-dl:activity_date">activity date</a></td>
+                        </tr>
+                        <tr style="border-bottom: 0.2em">
+                           <th>meps-decl:ForeseenCapacity</th>
+                           <td style="padding-left: 1em;"><a class="usage_nodeshape" href="#meps-decl:ForeseenCapacity_eli-dl:activity_date">activity date</a></td>
+                        </tr>
+                     </tbody>
+                  </table>
+               </div>
+            </section>
+         </section>
+         <section id="shacl-ep:dateTimeEP-TimeZone-Node" style="margin-top: -5px;">
+            <h3>shacl-ep:dateTimeEP-TimeZone-Node</h3>
+            <div class="sp_section_title_table_wrapper"><code class="sp_section_uri">https://data.europarl.europa.eu/def/shacl-ep#dateTimeEP-TimeZone-Node</code></div>
+            <section id="shacl-ep:dateTimeEP-TimeZone-Node-description" style="margin-top: -25px;">
+               <h4>General description</h4>
+               <div class="sp_syntax">
+                  <div class="sp_syntax-header">Identifier or value specification (Literal)</div>
+                  <ul>
+                     <li>URI or value pattern: <code>^(?&lt;year&gt;(19[5-9][0-9]|20[0-9][0-9]))-(?&lt;month&gt;[0-9]{2})-(?&lt;day&gt;[0-9]{2})T(?&lt;hour&gt;[0-9]{2}):(?&lt;minute&gt;[0-9]{2}):(?&lt;second&gt;[0-9]{2})((\.(?&lt;millisecond&gt;[0-9]{1,3}))?(?&lt;timezone&gt;\+[0-9]{2}:[0-9]{2}))$</code></li>
+                     <li>Example: <code>2023-11-29T11:51:01.816+01:00</code></li>
+                  </ul>
+               </div>
+            </section>
+            <section id="shacl-ep:dateTimeEP-TimeZone-Node-usage">
+               <h4>Usage</h4>
+               <div>
+                  <table style="border-collapse: collapse;">
+                     <tbody>
+                        <tr style="border-bottom: 0.2em">
+                           <th>meps-decl:Manifestation</th>
+                           <td style="padding-left: 1em;"><a class="usage_nodeshape" href="#meps-decl:Manifestation_dcterms:issued">issued</a></td>
+                        </tr>
+                     </tbody>
+                  </table>
+               </div>
+            </section>
+         </section>
          <section id="shacl-ep:dossierId-Node" style="margin-top: -5px;">
             <h3>shacl-ep:dossierId-Node</h3>
             <div class="sp_section_title_table_wrapper"><code class="sp_section_uri">https://data.europarl.europa.eu/def/shacl-ep#dossierId-Node</code></div>
@@ -2326,6 +2729,33 @@ remove @unlinked
                         <tr style="border-bottom: 0.2em">
                            <th>meps-decl:Work-DCI</th>
                            <td style="padding-left: 1em;"><a class="usage_nodeshape" href="#meps-decl:Work-DCI_skos:notation">dossier identifier</a></td>
+                        </tr>
+                     </tbody>
+                  </table>
+               </div>
+            </section>
+         </section>
+         <section id="shacl-ep:label-Work-DCI-Node" style="margin-top: -5px;">
+            <h3>shacl-ep:label-Work-DCI-Node</h3>
+            <div class="sp_section_title_table_wrapper"><code class="sp_section_uri">https://data.europarl.europa.eu/def/shacl-ep#label-Work-DCI-Node</code></div>
+            <section id="shacl-ep:label-Work-DCI-Node-description" style="margin-top: -25px;">
+               <h4>General description</h4>
+               <div class="sp_syntax">
+                  <div class="sp_syntax-header">Identifier or value specification (Literal)</div>
+                  <ul>
+                     <li>URI or value pattern: <code>^DCI-[0-9]+-[0-9]{4}-[0-9]{2}-[0-9]{2}-[0-9]+$</code></li>
+                     <li>Example: <code>DCI-197491-2024-07-19-123456</code></li>
+                  </ul>
+               </div>
+            </section>
+            <section id="shacl-ep:label-Work-DCI-Node-usage">
+               <h4>Usage</h4>
+               <div>
+                  <table style="border-collapse: collapse;">
+                     <tbody>
+                        <tr style="border-bottom: 0.2em">
+                           <th>meps-decl:Work-DCI</th>
+                           <td style="padding-left: 1em;"><a class="usage_nodeshape" href="#meps-decl:Work-DCI_rdfs:label">label</a></td>
                         </tr>
                      </tbody>
                   </table>
@@ -2360,41 +2790,59 @@ remove @unlinked
                </div>
             </section>
          </section>
+         <section id="shacl-ep:yearEP-Node" style="margin-top: -5px;">
+            <h3>yearEP Node</h3>
+            <div class="sp_section_title_table_wrapper"><code class="sp_section_uri">https://data.europarl.europa.eu/def/shacl-ep#yearEP-Node</code></div>
+            <section id="shacl-ep:yearEP-Node-description" style="margin-top: -25px;">
+               <h4>General description</h4>
+               <div class="sp_syntax">
+                  <div class="sp_syntax-header">Identifier or value specification (Literal)</div>
+                  <ul>
+                     <li>Datatype: <code>xsd:integer</code></li>
+                     <li>URI or value pattern: <code>^(?&lt;year&gt;(19[5-9][0-9]|20[0-9][0-9]))$</code></li>
+                     <li>Example: <code>2010</code></li>
+                  </ul>
+               </div>
+            </section>
+            <section id="shacl-ep:yearEP-Node-usage">
+               <h4>Usage</h4>
+               <div>
+                  <table style="border-collapse: collapse;">
+                     <tbody>
+                        <tr style="border-bottom: 0.2em">
+                           <th>meps-decl:Work-DCI</th>
+                           <td style="padding-left: 1em;"><a class="usage_nodeshape" href="#meps-decl:Work-DCI_epvoc:identifierYear">identifier year</a></td>
+                        </tr>
+                     </tbody>
+                  </table>
+               </div>
+            </section>
+         </section>
       </section>
       <section id="releaseNotes">
-         <h2>Release notes</h2><p>2.5.0 - 2026-09-22</p>
+         <h2>Release notes</h2><p>3.0.0 - 2026-09-16 - 2025-09</p>
 <ul>
-<li>(rfc) change Shapes URI (old .../meps-decl#)</li>
-<li>(rfc) change sh:qualifiedValueShape for both skos:notation. Impact on shacl-ep-2-0-0</li>
-<li>(info) change sh:in syntax</li>
-</ul>
-<p>2.5.0 - 2026-09-02</p>
-<ul>
-<li>(bug) fix spelling error in constraints</li>
-<li>(info) previous version 3.1.0 was replaced by 2.5.0 to be aligned with api v2, while 3.x.x will be dedicated for api v3</li>
-<li>(info) add new metadata to better describe a purpose of SHACL file</li>
+<li>(info) improve template: add shacl-play:isRootOf</li>
+<li>(info) add BASE prefix</li>
+<li>(new) epvoc:relatedToProcess replace eli:refers_to</li>
+<li>(info) add min/maxCount to classes</li>
+<li>(info) move values from sh:hasValue to sh:in</li>
 <li>(info) improve constraints</li>
+<li>(bug) pattern &quot;.*&quot; -&gt; &quot;.+&quot; =&gt; &quot;is_exemplified_by&quot; &quot;sh:node = shacl-ep:IsExemplifiedBy-Node&quot;</li>
+<li>(rfc) add sh:node (remove pattern) for &quot;eli:is_exemplified_by&quot;</li>
+<li>(rfc) remove patterns from &quot;other shapes&quot; (as linked to shacl-ep)</li>
+<li>(rfc) change xsd:string to xsd:integer for epvoc:identifierYear</li>
+<li>(new) add eli-dl:activity_date, eli-dl:parliamentary_term and epvoc:politicalGroup for meps-decl:Participation and meps-decl:ForeseenCapacity</li>
+<li>(new) add dcterms:alternative for meps-decl:Work-DCI</li>
 </ul>
-<p>2.5.0 - 2025-09-04 - 2025-10-27</p>
-<ul>
-<li>(bug) add missing properties in documentation: dcterms:alternative, eli-dl:activity_date</li>
-<li>(bug) correct sh:datatype of epvoc:byteSize</li>
-<li>(info) template improvement for maxCount in properties</li>
-</ul>
-<p>2.5.0 - 2025-06-06</p>
+<p>2.5.0 - 2025-06-06 - 2025-04-22</p>
 <ul>
 <li>(rfc) epvoc:absenceOfConflict changed to epvoc:awarenessOfConflict</li>
 <li>(rfc) change cardinality for eli:refers_to to manage multiple procedures (test case: DCI-197469-2023-11-28-326883)</li>
 <li>(rfc) correct sh:pattern for meps-decl:Expression, meps-decl:Manifestation</li>
-</ul>
-<p>2.5.0 - 2025-05-27</p>
-<ul>
 <li>minor correction. notation dossier cardinality, notation provider uri.</li>
 <li>pattern correction of distribution and expression id</li>
 <li>change cardinality of capacityOrganization 0,1 instead of 1,1</li>
-</ul>
-<p>2.5.0 - 2025-05-19 - 2025-04-22</p>
-<ul>
 <li>(rfc) epvoc:conflictDescription changed to xsd:string</li>
 <li>(info) minor improvements</li>
 <li>(info) rename prefix as this file will not be used only for DACI documents</li>
