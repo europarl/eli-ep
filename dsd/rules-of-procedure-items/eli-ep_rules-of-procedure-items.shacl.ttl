@@ -1,0 +1,866 @@
+@prefix adms:                <http://www.w3.org/ns/adms#> .
+@prefix api:                 <https://data.europarl.europa.eu/def/api#> .
+@prefix dc:                  <http://purl.org/dc/elements/1.1/> .
+@prefix dcat:                <http://www.w3.org/ns/dcat#> .
+@prefix dcterms:             <http://purl.org/dc/terms/> .
+@prefix doap:                <http://usefulinc.com/ns/doap#> .
+@prefix eli:                 <http://data.europa.eu/eli/ontology#> .
+@prefix eli-dl:              <http://data.europa.eu/eli/eli-draft-legislation-ontology#> .
+@prefix eli-ep:              <https://data.europarl.europa.eu/def/eli-ep#> .
+@prefix ep-activities:       <https://data.europarl.europa.eu/def/ep-activities/> .
+@prefix ep-decision-methods: <https://data.europarl.europa.eu/def/ep-decision-methods/> .
+@prefix ep-doc:              <https://data.europarl.europa.eu/eli/dl/doc/> .
+@prefix ep-document-types:   <https://data.europarl.europa.eu/def/ep-document-types/> .
+@prefix ep-entities:         <https://data.europarl.europa.eu/def/ep-entities/> .
+@prefix ep-event:            <https://data.europarl.europa.eu/eli/dl/event/> .
+@prefix ep-org:              <https://data.europarl.europa.eu/org/> .
+@prefix ep-person:           <https://data.europarl.europa.eu/person/> .
+@prefix ep-proc:             <https://data.europarl.europa.eu/eli/dl/proc/> .
+@prefix ep-procedure-types:  <https://data.europarl.europa.eu/def/ep-procedure-types/> .
+@prefix ep-roles:            <https://data.europarl.europa.eu/def/ep-roles/> .
+@prefix ep-statuses:         <https://data.europarl.europa.eu/def/ep-statuses/> .
+@prefix epvoc:               <https://data.europarl.europa.eu/def/epvoc#> .
+@prefix euvoc:               <http://publications.europa.eu/ontology/euvoc#> .
+@prefix file-status:         <http://publications.europa.eu/resource/authority/file-status/> .
+@prefix file-type:           <http://publications.europa.eu/resource/authority/file-type/> .
+@prefix foaf:                <http://xmlns.com/foaf/0.1/> .
+@prefix iana:                <https://www.iana.org/assignments/media-types/application/> .
+@prefix language:            <http://publications.europa.eu/resource/authority/language/> .
+@prefix locn:                <http://www.w3.org/ns/locn#> .
+@prefix org:                 <http://www.w3.org/ns/org#> .
+@prefix owl:                 <http://www.w3.org/2002/07/owl#> .
+@prefix person:              <http://www.w3.org/ns/person#> .
+@prefix place:               <http://publications.europa.eu/resource/authority/place/> .
+@prefix procedure-phase:     <http://publications.europa.eu/resource/authority/procedure-phase/> .
+@prefix prov:                <http://www.w3.org/ns/prov#> .
+@prefix qb:                  <http://purl.org/linked-data/cube#> .
+@prefix rdf:                 <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:                <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rop-core:            <https://data.europarl.europa.eu/def/rop-core#> .
+@prefix rop-format:          <https://data.europarl.europa.eu/def/rop-format#> .
+@prefix rop-items:           <https://data.europarl.europa.eu/def/rules-of-procedure-items#> .
+@prefix rop-lg:              <https://data.europarl.europa.eu/def/rop-lg#> .
+@prefix schema:              <http://schema.org/> .
+@prefix sh:                  <http://www.w3.org/ns/shacl#> .
+@prefix shacl-ep:            <https://data.europarl.europa.eu/def/shacl-ep#> .
+@prefix shacl-play:          <https://shacl-play.sparna.fr/ontology#> .
+@prefix shui:                <http://www.w3.org/ns/shacl-ui#> .
+@prefix site:                <http://publications.europa.eu/resource/authority/site/> .
+@prefix skos:                <http://www.w3.org/2004/02/skos/core#> .
+@prefix skosthes:            <http://purl.org/iso25964/skos-thes#> .
+@prefix skosxl:              <http://www.w3.org/2008/05/skos-xl#> .
+@prefix subdivision:         <http://publications.europa.eu/resource/authority/subdivision/> .
+@prefix vann:                <http://purl.org/vocab/vann/> .
+@prefix vcard:               <http://www.w3.org/2006/vcard/ns#> .
+@prefix xls2rdf:             <https://xls2rdf.sparna.fr/vocabulary#> .
+@prefix xsd:                 <http://www.w3.org/2001/XMLSchema#> .
+
+rop-items:Generation_identifier
+        owl:versionInfo    "3.0.0" ;
+        sh:datatype        xsd:string ;
+        sh:maxCount        1 ;
+        sh:minCount        0 ;
+        sh:name            "identifier"@en ;
+        sh:nodeKind        sh:Literal ;
+        sh:path            dcterms:identifier ;
+        sh:pattern         "^(?<reference>[A-Za-z0-9\\-]+)/(?<lang>[a-z]{2})$" ;
+        shui:propertyRole  shui:IDRole .
+
+rop-items:Generation_atTime
+        owl:versionInfo  "3.0.0" ;
+        sh:datatype      xsd:dateTime ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "at time"@en ;
+        sh:nodeKind      sh:Literal ;
+        sh:path          prov:atTime ;
+        epvoc:variant    rop-lg:Generation_atTime .
+
+rop-items:LegalResourceSubdivision-SCT_label
+        owl:versionInfo  "3.0.0" ;
+        skos:example     "SECTION 2" ;
+        sh:datatype      xsd:string ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "label"@en ;
+        sh:nodeKind      sh:Literal ;
+        sh:path          rdfs:label ;
+        epvoc:variant    rop-core:LegalResourceSubdivision-SCT_label .
+
+rop-items:LegalResourceSubdivision-ANX_xmlFragment
+        owl:versionInfo  "3.0.0" ;
+        sh:datatype      rdf:langString ;
+        sh:description   "xml content of annex generated via API"@en ;
+        sh:minCount      0 ;
+        sh:name          "xml fragment"@en ;
+        sh:nodeKind      sh:Literal ;
+        sh:path          api:xmlFragment .
+
+rop-items:LegalResourceSubdivision-ART_label
+        owl:versionInfo  "3.0.0" ;
+        skos:example     "Article 237 bis" ;
+        sh:datatype      xsd:string ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "label"@en ;
+        sh:nodeKind      sh:Literal ;
+        sh:path          rdfs:label ;
+        epvoc:variant    rop-core:LegalResourceSubdivision-ART_label .
+
+rop-items:LegalResourceSubdivision-TIS-target
+        sh:select  "PREFIX eli: <http://data.europa.eu/eli/ontology#>\nSELECT $this\nWHERE {\n $this eli:type_subdivision <http://publications.europa.eu/resource/authority/subdivision/TIS> .\n}" .
+
+rop-items:LegalResourceSubdivision-ART_is_part_of
+        owl:versionInfo  "3.0.0" ;
+        skos:example     "https://data.europarl.europa.eu/eli/dl/doc/RULES-9-2023-07-10/tis_II/cpt_2" ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "is part of"@en ;
+        sh:nodeKind      sh:IRI ;
+        sh:or            [ rdf:type   rdf:List ;
+                           rdf:first  [ sh:node  rop-items:LegalResourceSubdivision-SCT ] ;
+                           rdf:rest   ( [ sh:node  rop-items:LegalResourceSubdivision-CPT ]
+                                        [ sh:node  rop-items:LegalResourceSubdivision-TIS ]
+                                      )
+                         ] ;
+        sh:path          eli:is_part_of ;
+        epvoc:variant    rop-core:LegalResourceSubdivision-ART_is_part_of .
+
+rop-items:LegalResourceSubdivision-ANX_type_subdivision
+        owl:versionInfo  "3.0.0" ;
+        skos:example     "http://publications.europa.eu/resource/authority/subdivision/ANX" ;
+        sh:in            [ rdf:type   rdf:List ;
+                           rdf:first  subdivision:ANX ;
+                           rdf:rest   ()
+                         ] ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "subdivision type"@en ;
+        sh:node          shacl-ep:SubdivisionType-Node ;
+        sh:nodeKind      sh:IRI ;
+        sh:path          eli:type_subdivision ;
+        epvoc:variant    rop-core:LegalResourceSubdivision-ANX_type_subdivision .
+
+rop-items:LegalResourceSubdivision-CPT-target
+        sh:select  "PREFIX eli: <http://data.europa.eu/eli/ontology#>\nSELECT $this\nWHERE {\n $this eli:type_subdivision <http://publications.europa.eu/resource/authority/subdivision/CPT> .\n}" .
+
+rop-items:Generation_type
+        owl:versionInfo  "3.0.0" ;
+        sh:in            [ rdf:type   rdf:List ;
+                           rdf:first  prov:Generation ;
+                           rdf:rest   ()
+                         ] ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "type"@en ;
+        sh:nodeKind      sh:IRI ;
+        sh:path          rdf:type ;
+        epvoc:variant    rop-lg:Generation_type .
+
+rop-items:LegalResourceSubdivision-ART_identifier
+        owl:versionInfo    "3.0.0" ;
+        skos:example       "art_144a" ;
+        sh:datatype        xsd:string ;
+        sh:maxCount        1 ;
+        sh:minCount        1 ;
+        sh:name            "identifier"@en ;
+        sh:node            shacl-ep:identifier-LegalResourceSubdivision-ART-Node ;
+        sh:nodeKind        sh:Literal ;
+        sh:path            dcterms:identifier ;
+        shui:propertyRole  shui:IDRole ;
+        epvoc:variant      rop-core:LegalResourceSubdivision-ART_identifier .
+
+rop-items:LegalResourceSubdivision-ANX_number
+        owl:versionInfo  "3.0.0" ;
+        skos:example     "VI" ;
+        sh:datatype      xsd:string ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "number"@en ;
+        sh:node          shacl-ep:number-LegalResourceSubdivision-ANX-Node ;
+        sh:nodeKind      sh:Literal ;
+        sh:path          eli:number ;
+        epvoc:variant    rop-core:LegalResourceSubdivision-ANX_number .
+
+rop-items:LegalResourceSubdivision-ART
+        rdf:type              sh:NodeShape ;
+        rdfs:comment          "This node shape represents a subset of eli:LegalResourceSubdivision"@en ;
+        rdfs:label            "Article"@en ;
+        owl:versionInfo       "3.0.0" ;
+        skos:example          "https://data.europarl.europa.eu/eli/dl/doc/RULES-9-2023-07-10/art_144a" ;
+        sh:closed             true ;
+        sh:ignoredProperties  ( rdf:type ) ;
+        sh:minCount           0 ;
+        sh:node               shacl-ep:LegalResourceSubdivision-ART-Node ;
+        sh:nodeKind           sh:IRI ;
+        sh:order              1 ;
+        sh:property           rop-items:LegalResourceSubdivision-ART_title , rop-items:LegalResourceSubdivision-ART_numbering , rop-items:LegalResourceSubdivision-ART_number , rop-items:LegalResourceSubdivision-ART_is_part_of , rop-items:LegalResourceSubdivision-ART_label , rop-items:LegalResourceSubdivision-ART_type , rop-items:LegalResourceSubdivision-ART_alternative , rop-items:LegalResourceSubdivision-ART_xmlFragment , rop-items:LegalResourceSubdivision-ART_is_realized_by , rop-items:LegalResourceSubdivision-ART_isPartOf , rop-items:LegalResourceSubdivision-ART_type_subdivision , rop-items:LegalResourceSubdivision-ART_identifier ;
+        sh:sparql             shacl-ep:Constraint-doc-URI-identifier ;
+        sh:target             rop-items:LegalResourceSubdivision-ART-target ;
+        shacl-play:isRootOf   rop-items: .
+
+rop-items:LegalResourceSubdivision-ART_xmlFragment
+        owl:versionInfo  "3.0.0" ;
+        sh:datatype      rdf:langString ;
+        sh:description   "xml content of article generated via API"@en ;
+        sh:minCount      0 ;
+        sh:name          "xml fragment"@en ;
+        sh:nodeKind      sh:Literal ;
+        sh:path          api:xmlFragment .
+
+rop-items:LegalResourceSubdivision-TIS_type
+        owl:versionInfo  "3.0.0" ;
+        sh:in            [ rdf:type   rdf:List ;
+                           rdf:first  eli:LegalResourceSubdivision ;
+                           rdf:rest   ()
+                         ] ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "type"@en ;
+        sh:nodeKind      sh:IRI ;
+        sh:path          rdf:type ;
+        epvoc:variant    rop-core:LegalResourceSubdivision-TIS_type .
+
+rop-items:LegalResourceSubdivision-ANX_title
+        owl:versionInfo  "3.0.0" ;
+        skos:example     "COMPÉTENCES DES COMMISSIONS PARLEMENTAIRES PERMANENTES"@fr ;
+        sh:datatype      rdf:langString ;
+        sh:minCount      1 ;
+        sh:name          "title"@en ;
+        sh:nodeKind      sh:Literal ;
+        sh:path          dcterms:title ;
+        epvoc:variant    rop-lg:LegalResourceSubdivision-ANX_title .
+
+rop-items:LegalResourceSubdivision-ANX
+        rdf:type              sh:NodeShape ;
+        rdfs:comment          "This node shape represents a subset of eli:LegalResourceSubdivision"@en ;
+        rdfs:label            "Annex"@en ;
+        owl:versionInfo       "3.0.0" ;
+        skos:example          "https://data.europarl.europa.eu/eli/dl/doc/RULES-9-2023-07-10/anx_IV" ;
+        sh:closed             true ;
+        sh:ignoredProperties  ( rdf:type ) ;
+        sh:minCount           0 ;
+        sh:node               shacl-ep:LegalResourceSubdivision-ANX-Node ;
+        sh:nodeKind           sh:IRI ;
+        sh:order              2 ;
+        sh:property           rop-items:LegalResourceSubdivision-ANX_is_part_of , rop-items:LegalResourceSubdivision-ANX_alternative , rop-items:LegalResourceSubdivision-ANX_label , rop-items:LegalResourceSubdivision-ANX_title , rop-items:LegalResourceSubdivision-ANX_is_realized_by , rop-items:LegalResourceSubdivision-ANX_type_subdivision , rop-items:LegalResourceSubdivision-ANX_type , rop-items:LegalResourceSubdivision-ANX_number , rop-items:LegalResourceSubdivision-ANX_identifier , rop-items:LegalResourceSubdivision-ANX_xmlFragment , rop-items:LegalResourceSubdivision-ANX_numbering ;
+        sh:sparql             shacl-ep:Constraint-doc-URI-identifier ;
+        sh:target             rop-items:LegalResourceSubdivision-ANX-target ;
+        shacl-play:isRootOf   rop-items: .
+
+rop-items:LegalResourceSubdivision-ANX_numbering
+        owl:versionInfo  "3.0.0" ;
+        skos:example     "4" ;
+        sh:datatype      xsd:integer ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "numbering"@en ;
+        sh:node          shacl-ep:numbering-Node ;
+        sh:nodeKind      sh:Literal ;
+        sh:path          epvoc:numbering ;
+        epvoc:variant    rop-core:LegalResourceSubdivision-ANX_numbering .
+
+rop-items:LegalResourceSubdivision-SCT
+        rdf:type              sh:NodeShape ;
+        rdfs:comment          "This node shape represents a subset of eli:LegalResourceSubdivision"@en ;
+        rdfs:label            "Section"@en ;
+        owl:versionInfo       "3.0.0" ;
+        skos:example          "https://data.europarl.europa.eu/eli/dl/doc/RULES-9-2023-07-10/tis_II/cpt_2/sct_4" ;
+        sh:closed             true ;
+        sh:ignoredProperties  ( rdf:type ) ;
+        sh:minCount           0 ;
+        sh:node               shacl-ep:LegalResourceSubdivision-SCT-Node ;
+        sh:nodeKind           sh:IRI ;
+        sh:order              5 ;
+        sh:property           rop-items:LegalResourceSubdivision-SCT_alternative , rop-items:LegalResourceSubdivision-SCT_title , rop-items:LegalResourceSubdivision-SCT_type_subdivision , rop-items:LegalResourceSubdivision-SCT_is_part_of , rop-items:LegalResourceSubdivision-SCT_identifier , rop-items:LegalResourceSubdivision-SCT_number , rop-items:LegalResourceSubdivision-SCT_label , rop-items:LegalResourceSubdivision-SCT_type , rop-items:LegalResourceSubdivision-SCT_numbering ;
+        sh:sparql             shacl-ep:Constraint-doc-URI-identifier ;
+        sh:target             rop-items:LegalResourceSubdivision-SCT-target .
+
+rop-items:LegalResourceSubdivision-CPT_type_subdivision
+        owl:versionInfo  "3.0.0" ;
+        skos:example     "http://publications.europa.eu/resource/authority/subdivision/CPT" ;
+        sh:in            [ rdf:type   rdf:List ;
+                           rdf:first  subdivision:CPT ;
+                           rdf:rest   ()
+                         ] ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "subdivision type"@en ;
+        sh:node          shacl-ep:SubdivisionType-Node ;
+        sh:nodeKind      sh:IRI ;
+        sh:path          eli:type_subdivision ;
+        epvoc:variant    rop-core:LegalResourceSubdivision-CPT_type_subdivision .
+
+rop-items:LegalResourceSubdivision-SCT_numbering
+        owl:versionInfo  "3.0.0" ;
+        skos:example     "4" ;
+        sh:datatype      xsd:integer ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "numbering"@en ;
+        sh:node          shacl-ep:numbering-Node ;
+        sh:nodeKind      sh:Literal ;
+        sh:path          epvoc:numbering ;
+        epvoc:variant    rop-core:LegalResourceSubdivision-SCT_numbering .
+
+rop-items:  rdf:type             adms:Asset , owl:Ontology , sh:ShapesGraph ;
+        rdfs:label               "rules-of-procedure-items"@en ;
+        dc:type                  "API" ;
+        dcterms:conformsTo       <https://www.w3.org/TR/shacl> ;
+        dcterms:created          "2026-09-16"^^xsd:date ;
+        dcterms:creator          <https://publications.europa.eu/resource/authority/corporate-body/EP> ;
+        dcterms:dateCopyrighted  "2026"^^xsd:gYear ;
+        dcterms:description      "This Dataset Description is a subset of the general ELI-EP application profile and it includes classes and properties used in Rules of Procedure Items datasets. Descriptions of classes and properties can be found in ELI-EP application profile."@en ;
+        dcterms:license          <https://creativecommons.org/licenses/by/4.0/> ;
+        dcterms:modified         "2026-09-16T00:00:00.000Z"^^xsd:dateTime ;
+        dcterms:publisher        <https://publications.europa.eu/resource/authority/corporate-body/EP> ;
+        dcterms:rigthsHolder     <https://publications.europa.eu/resource/authority/corporate-body/EURUN> ;
+        dcterms:title            "Rules of Procedure Items description"@en ;
+        dcterms:type             <https://publications.europa.eu/resource/authority/dataset-type/DSCRP_SERV> ;
+        owl:imports              <https://data.europarl.europa.eu/def/shacl-ep> ;
+        owl:versionIRI           rop-items: ;
+        owl:versionInfo          "3.0.0" ;
+        adms:status              <http://publications.europa.eu/resource/dataset/dataset-status/DEVELOP> ;
+        adms:versionNotes        "3.0.0 - 2026-09-16\n- (info) documentation for new API"@en ;
+        dcat:distribution        [ dcterms:format    <https://www.iana.org/assignments/media-types/text/turtle> ;
+                                   dcat:downloadURL  <https://europarl.github.io/eli-ep/3.0.0/dsd/rules-of-procedure-items/eli-ep_rules-of-procedure-items.shacl.ttl>
+                                 ] .
+
+rop-items:LegalResourceSubdivision-ANX_is_realized_by
+        owl:versionInfo  "3.0.0" ;
+        sh:minCount      1 ;
+        sh:name          "is realized by"@en ;
+        sh:node          rop-items:Expression-RULES ;
+        sh:nodeKind      sh:IRI ;
+        sh:path          eli:is_realized_by ;
+        epvoc:variant    rop-lg:LegalResourceSubdivision-ANX_is_realized_by .
+
+rop-items:LegalResourceSubdivision-ANX-target
+        sh:select  "PREFIX eli: <http://data.europa.eu/eli/ontology#>\nSELECT ?this\nWHERE {\n ?this a eli:LegalResourceSubdivision.\n ?this eli:type_subdivision <http://publications.europa.eu/resource/authority/subdivision/ANX>.\n}" .
+
+shacl-ep:Constraint-doc-URI-identifier
+        rdf:type             sh:SPARQLConstraint ;
+        dcterms:description  "The local part of the URI must be identical to the content of dcterms:identifier"@en .
+
+rop-items:LegalResourceSubdivision-TIS_title
+        owl:versionInfo  "3.0.0" ;
+        skos:example     "SECRÉTARIAT DU PARLEMENT"@fr ;
+        sh:datatype      rdf:langString ;
+        sh:minCount      1 ;
+        sh:name          "title"@en ;
+        sh:nodeKind      sh:Literal ;
+        sh:path          dcterms:title ;
+        epvoc:variant    rop-lg:LegalResourceSubdivision-TIS_title .
+
+rop-items:Expression-RULES_type
+        owl:versionInfo  "3.0.0" ;
+        sh:in            [ rdf:type   rdf:List ;
+                           rdf:first  eli:Expression ;
+                           rdf:rest   ()
+                         ] ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "type"@en ;
+        sh:nodeKind      sh:IRI ;
+        sh:path          rdf:type ;
+        epvoc:variant    rop-lg:Expression-ANX_type , rop-lg:Expression-ART_type .
+
+rop-items:LegalResourceSubdivision-SCT_type_subdivision
+        owl:versionInfo  "3.0.0" ;
+        skos:example     "http://publications.europa.eu/resource/authority/subdivision/SCT" ;
+        sh:in            [ rdf:type   rdf:List ;
+                           rdf:first  subdivision:SCT ;
+                           rdf:rest   ()
+                         ] ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "subdivision type"@en ;
+        sh:node          shacl-ep:SubdivisionType-Node ;
+        sh:nodeKind      sh:IRI ;
+        sh:path          eli:type_subdivision ;
+        epvoc:variant    rop-core:LegalResourceSubdivision-SCT_type_subdivision .
+
+rop-items:LegalResourceSubdivision-SCT_number
+        owl:versionInfo  "3.0.0" ;
+        skos:example     "2" ;
+        sh:datatype      xsd:string ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "number"@en ;
+        sh:node          shacl-ep:number-LegalResourceSubdivision-Node ;
+        sh:nodeKind      sh:Literal ;
+        sh:path          eli:number ;
+        epvoc:variant    rop-core:LegalResourceSubdivision-SCT_number .
+
+rop-items:LegalResourceSubdivision-CPT_is_part_of
+        owl:versionInfo  "3.0.0" ;
+        skos:example     "https://data.europarl.europa.eu/eli/dl/doc/RULES-9-2023-07-10/tis_IV" ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "is part of"@en ;
+        sh:node          rop-items:LegalResourceSubdivision-TIS ;
+        sh:nodeKind      sh:IRI ;
+        sh:path          eli:is_part_of ;
+        epvoc:variant    rop-core:LegalResourceSubdivision-CPT_is_part_of .
+
+rop-items:LegalResourceSubdivision-ART_alternative
+        owl:versionInfo  "3.0.0" ;
+        skos:example     "Article 237 bis"@fr ;
+        sh:datatype      rdf:langString ;
+        sh:minCount      1 ;
+        sh:name          "title"@en ;
+        sh:nodeKind      sh:Literal ;
+        sh:path          dcterms:alternative ;
+        epvoc:variant    rop-lg:LegalResourceSubdivision-ART_alternative .
+
+rop-items:LegalResourceSubdivision-ANX_label
+        owl:versionInfo  "3.0.0" ;
+        skos:example     "ANNEX VI" ;
+        sh:datatype      xsd:string ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "label"@en ;
+        sh:nodeKind      sh:Literal ;
+        sh:path          rdfs:label ;
+        epvoc:variant    rop-core:LegalResourceSubdivision-ANX_label .
+
+rop-items:LegalResourceSubdivision-CPT_identifier
+        owl:versionInfo    "3.0.0" ;
+        skos:example       "tis_IV/cpt_2" ;
+        sh:datatype        xsd:string ;
+        sh:maxCount        1 ;
+        sh:minCount        1 ;
+        sh:name            "identifier"@en ;
+        sh:node            shacl-ep:identifier-LegalResourceSubdivision-CPT-Node ;
+        sh:nodeKind        sh:Literal ;
+        sh:path            dcterms:identifier ;
+        shui:propertyRole  shui:IDRole ;
+        epvoc:variant      rop-core:LegalResourceSubdivision-CPT_identifier .
+
+rop-items:LegalResourceSubdivision-ANX_is_part_of
+        owl:versionInfo  "3.0.0" ;
+        skos:example     "https://data.europarl.europa.eu/eli/dl/doc/RULES-9-2023-11-01" ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "is part of"@en ;
+        sh:node          shacl-ep:LegalResource-RULES-Node ;
+        sh:nodeKind      sh:IRI ;
+        sh:path          eli:is_part_of ;
+        epvoc:variant    rop-core:LegalResourceSubdivision-ANX_is_part_of .
+
+rop-items:LegalResourceSubdivision-CPT_type
+        owl:versionInfo  "3.0.0" ;
+        skos:example     "eli:LegalResourceSubdivision" ;
+        sh:in            [ rdf:type   rdf:List ;
+                           rdf:first  eli:LegalResourceSubdivision ;
+                           rdf:rest   ()
+                         ] ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "type"@en ;
+        sh:nodeKind      sh:IRI ;
+        sh:path          rdf:type ;
+        epvoc:variant    rop-core:LegalResourceSubdivision-CPT_type .
+
+rop-items:LegalResourceSubdivision-SCT_is_part_of
+        owl:versionInfo  "3.0.0" ;
+        skos:example     "https://data.europarl.europa.eu/eli/dl/doc/RULES-9-2023-07-10/tis_II/cpt_2" ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "is part of"@en ;
+        sh:node          rop-items:LegalResourceSubdivision-CPT ;
+        sh:nodeKind      sh:IRI ;
+        sh:path          eli:is_part_of ;
+        epvoc:variant    rop-core:LegalResourceSubdivision-SCT_is_part_of .
+
+rop-items:LegalResourceSubdivision-CPT_alternative
+        owl:versionInfo  "3.0.0" ;
+        skos:example     "CHAPITRE 2"@fr ;
+        sh:datatype      rdf:langString ;
+        sh:minCount      1 ;
+        sh:name          "title"@en ;
+        sh:nodeKind      sh:Literal ;
+        sh:path          dcterms:alternative ;
+        epvoc:variant    rop-lg:LegalResourceSubdivision-CPT_alternative .
+
+rop-items:LegalResourceSubdivision-CPT_title
+        owl:versionInfo  "3.0.0" ;
+        skos:example     "ORDRE DES TRAVAUX DU PARLEMENT"@fr ;
+        sh:datatype      rdf:langString ;
+        sh:minCount      1 ;
+        sh:name          "title"@en ;
+        sh:nodeKind      sh:Literal ;
+        sh:path          dcterms:title ;
+        epvoc:variant    rop-lg:LegalResourceSubdivision-CPT_title .
+
+rop-items:LegalResourceSubdivision-ANX_identifier
+        owl:versionInfo    "3.0.0" ;
+        skos:example       "anx_IV" ;
+        sh:datatype        xsd:string ;
+        sh:maxCount        1 ;
+        sh:minCount        1 ;
+        sh:name            "identifier"@en ;
+        sh:node            shacl-ep:identifier-LegalResourceSubdivision-ANX-Node ;
+        sh:nodeKind        sh:Literal ;
+        sh:path            dcterms:identifier ;
+        shui:propertyRole  shui:IDRole ;
+        epvoc:variant      rop-core:LegalResourceSubdivision-ANX_identifier .
+
+rop-items:LegalResourceSubdivision-TIS_numbering
+        owl:versionInfo  "3.0.0" ;
+        skos:example     "4" ;
+        sh:datatype      xsd:integer ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "numbering"@en ;
+        sh:node          shacl-ep:numbering-Node ;
+        sh:nodeKind      sh:Literal ;
+        sh:path          epvoc:numbering ;
+        epvoc:variant    rop-core:LegalResourceSubdivision-TIS_numbering .
+
+rop-items:LegalResourceSubdivision-CPT_numbering
+        owl:versionInfo  "3.0.0" ;
+        skos:example     "2" ;
+        sh:datatype      xsd:integer ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "numbering"@en ;
+        sh:node          shacl-ep:numbering-Node ;
+        sh:nodeKind      sh:Literal ;
+        sh:path          epvoc:numbering ;
+        epvoc:variant    rop-core:LegalResourceSubdivision-CPT_numbering .
+
+rop-items:Expression-RULES
+        rdf:type              sh:NodeShape ;
+        rdfs:comment          "This node shape represents a subset of eli:Expression"@en ;
+        rdfs:label            "Expression"@en ;
+        owl:versionInfo       "3.0.0" ;
+        sh:closed             true ;
+        sh:ignoredProperties  ( rdf:type ) ;
+        sh:minCount           1 ;
+        sh:node               shacl-ep:Expression-Generation-RULES-Node ;
+        sh:nodeKind           sh:IRI ;
+        sh:order              7 ;
+        sh:property           rop-items:Expression-RULES_qualifiedGeneration , rop-items:Expression-RULES_language , rop-items:Expression-RULES_type ;
+        sh:targetClass        eli:Expression .
+
+rop-items:LegalResourceSubdivision-SCT_identifier
+        owl:versionInfo    "3.0.0" ;
+        skos:example       "tis_II/cpt_2/sct_4" ;
+        sh:datatype        xsd:string ;
+        sh:maxCount        1 ;
+        sh:minCount        1 ;
+        sh:name            "identifier"@en ;
+        sh:node            shacl-ep:identifier-LegalResourceSubdivision-SCT-Node ;
+        sh:nodeKind        sh:Literal ;
+        sh:path            dcterms:identifier ;
+        shui:propertyRole  shui:IDRole ;
+        epvoc:variant      rop-core:LegalResourceSubdivision-SCT_identifier .
+
+rop-items:LegalResourceSubdivision-ANX_alternative
+        owl:versionInfo  "3.0.0" ;
+        skos:example     "ANNEXE VI"@fr ;
+        sh:datatype      rdf:langString ;
+        sh:minCount      1 ;
+        sh:name          "title"@en ;
+        sh:nodeKind      sh:Literal ;
+        sh:path          dcterms:alternative ;
+        epvoc:variant    rop-lg:LegalResourceSubdivision-ANX_alternative .
+
+rop-items:LegalResourceSubdivision-ART_number
+        owl:versionInfo  "3.0.0" ;
+        skos:example     "237 bis" ;
+        sh:datatype      xsd:string ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "number"@en ;
+        sh:node          shacl-ep:number-LegalResourceSubdivision-ART-Node ;
+        sh:nodeKind      sh:Literal ;
+        sh:path          eli:number ;
+        epvoc:variant    rop-core:LegalResourceSubdivision-ART_number .
+
+rop-items:LegalResourceSubdivision-SCT_title
+        owl:versionInfo  "3.0.0" ;
+        skos:example     "DEUXIÈME LECTURE"@fr ;
+        sh:datatype      rdf:langString ;
+        sh:minCount      1 ;
+        sh:name          "title"@en ;
+        sh:nodeKind      sh:Literal ;
+        sh:path          dcterms:title ;
+        epvoc:variant    rop-lg:LegalResourceSubdivision-SCT_title .
+
+rop-items:LegalResourceSubdivision-ART_type_subdivision
+        owl:versionInfo  "3.0.0" ;
+        skos:example     "http://publications.europa.eu/resource/authority/subdivision/ART" ;
+        sh:in            [ rdf:type   rdf:List ;
+                           rdf:first  subdivision:ART ;
+                           rdf:rest   ()
+                         ] ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "subdivision type"@en ;
+        sh:node          shacl-ep:SubdivisionType-Node ;
+        sh:nodeKind      sh:IRI ;
+        sh:path          eli:type_subdivision ;
+        epvoc:variant    rop-core:LegalResourceSubdivision-ART_type_subdivision .
+
+rop-items:LegalResourceSubdivision-TIS
+        rdf:type              sh:NodeShape ;
+        rdfs:comment          "This node shape represents a subset of eli:LegalResourceSubdivision"@en ;
+        rdfs:label            "Title"@en ;
+        owl:versionInfo       "3.0.0" ;
+        skos:example          "https://data.europarl.europa.eu/eli/dl/doc/RULES-9-2023-07-10/tis_III" ;
+        sh:closed             true ;
+        sh:ignoredProperties  ( rdf:type ) ;
+        sh:minCount           0 ;
+        sh:node               shacl-ep:LegalResourceSubdivision-TIS-Node ;
+        sh:nodeKind           sh:IRI ;
+        sh:order              3 ;
+        sh:property           rop-items:LegalResourceSubdivision-TIS_alternative , rop-items:LegalResourceSubdivision-TIS_is_part_of , rop-items:LegalResourceSubdivision-TIS_numbering , rop-items:LegalResourceSubdivision-TIS_type , rop-items:LegalResourceSubdivision-TIS_identifier , rop-items:LegalResourceSubdivision-TIS_label , rop-items:LegalResourceSubdivision-TIS_number , rop-items:LegalResourceSubdivision-TIS_type_subdivision , rop-items:LegalResourceSubdivision-TIS_title ;
+        sh:sparql             shacl-ep:Constraint-doc-URI-identifier ;
+        sh:target             rop-items:LegalResourceSubdivision-TIS-target .
+
+rop-items:LegalResourceSubdivision-TIS_is_part_of
+        owl:versionInfo  "3.0.0" ;
+        skos:example     "https://data.europarl.europa.eu/eli/dl/doc/RULES-9-2023-11-01" ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "is part of"@en ;
+        sh:node          shacl-ep:LegalResource-RULES-Node ;
+        sh:nodeKind      sh:IRI ;
+        sh:path          eli:is_part_of ;
+        epvoc:variant    rop-core:LegalResourceSubdivision-TIS_is_part_of .
+
+rop-items:LegalResourceSubdivision-ART_title
+        owl:versionInfo  "3.0.0" ;
+        skos:example     "Mesures extraordinaires"@fr ;
+        sh:datatype      rdf:langString ;
+        sh:minCount      1 ;
+        sh:name          "title"@en ;
+        sh:nodeKind      sh:Literal ;
+        sh:path          dcterms:title ;
+        epvoc:variant    rop-lg:LegalResourceSubdivision-ART_title .
+
+rop-items:LegalResourceSubdivision-TIS_alternative
+        owl:versionInfo  "3.0.0" ;
+        skos:example     "\"TITRE XI\"fr" ;
+        sh:datatype      rdf:langString ;
+        sh:minCount      1 ;
+        sh:name          "title"@en ;
+        sh:nodeKind      sh:Literal ;
+        sh:path          dcterms:alternative ;
+        epvoc:variant    rop-lg:LegalResourceSubdivision-TIS_alternative .
+
+rop-items:LegalResourceSubdivision-TIS_label
+        owl:versionInfo  "3.0.0" ;
+        skos:example     "TITLE XI" ;
+        sh:datatype      xsd:string ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "label"@en ;
+        sh:nodeKind      sh:Literal ;
+        sh:path          rdfs:label ;
+        epvoc:variant    rop-core:LegalResourceSubdivision-TIS_label .
+
+rop-items:LegalResourceSubdivision-TIS_identifier
+        owl:versionInfo    "3.0.0" ;
+        skos:example       "tis_IV" ;
+        sh:datatype        xsd:string ;
+        sh:maxCount        1 ;
+        sh:minCount        1 ;
+        sh:name            "identifier"@en ;
+        sh:node            shacl-ep:identifier-LegalResourceSubdivision-TIS-Node ;
+        sh:nodeKind        sh:Literal ;
+        sh:path            dcterms:identifier ;
+        shui:propertyRole  shui:IDRole ;
+        epvoc:variant      rop-core:LegalResourceSubdivision-TIS_identifier .
+
+rop-items:LegalResourceSubdivision-ANX_type
+        owl:versionInfo  "3.0.0" ;
+        skos:example     "eli:LegalResourceSubdivision" ;
+        sh:in            [ rdf:type   rdf:List ;
+                           rdf:first  eli:LegalResourceSubdivision ;
+                           rdf:rest   ()
+                         ] ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "type"@en ;
+        sh:nodeKind      sh:IRI ;
+        sh:path          rdf:type ;
+        epvoc:variant    rop-core:LegalResourceSubdivision-ANX_type .
+
+rop-items:LegalResourceSubdivision-TIS_number
+        owl:versionInfo  "3.0.0" ;
+        skos:example     "XI" ;
+        sh:datatype      xsd:string ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "number"@en ;
+        sh:node          shacl-ep:number-LegalResourceSubdivision-TIS-Node ;
+        sh:nodeKind      sh:Literal ;
+        sh:path          eli:number ;
+        epvoc:variant    rop-core:LegalResourceSubdivision-TIS_number .
+
+rop-items:LegalResourceSubdivision-TIS_type_subdivision
+        owl:versionInfo  "3.0.0" ;
+        skos:example     "http://publications.europa.eu/resource/authority/subdivision/TIS" ;
+        sh:in            [ rdf:type   rdf:List ;
+                           rdf:first  subdivision:TIS ;
+                           rdf:rest   ()
+                         ] ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "subdivision type"@en ;
+        sh:node          shacl-ep:SubdivisionType-Node ;
+        sh:nodeKind      sh:IRI ;
+        sh:path          eli:type_subdivision ;
+        epvoc:variant    rop-core:LegalResourceSubdivision-TIS_type_subdivision .
+
+rop-items:LegalResourceSubdivision-SCT-target
+        sh:select  "PREFIX eli: <http://data.europa.eu/eli/ontology#>\nSELECT $this\nWHERE {\n $this eli:type_subdivision <http://publications.europa.eu/resource/authority/subdivision/SCT> .\n}" .
+
+rop-items:LegalResourceSubdivision-ART_is_realized_by
+        owl:versionInfo  "3.0.0" ;
+        sh:minCount      1 ;
+        sh:name          "is realized by"@en ;
+        sh:node          rop-items:Expression-RULES ;
+        sh:nodeKind      sh:IRI ;
+        sh:path          eli:is_realized_by ;
+        epvoc:variant    rop-lg:LegalResourceSubdivision-ART_is_realized_by .
+
+rop-items:Expression-RULES_qualifiedGeneration
+        owl:versionInfo  "3.0.0" ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "qualified generation"@en ;
+        sh:node          rop-items:Generation ;
+        sh:nodeKind      sh:IRI ;
+        sh:path          prov:qualifiedGeneration ;
+        epvoc:variant    rop-lg:Expression-ANX_qualifiedGeneration , rop-lg:Expression-ART_qualifiedGeneration .
+
+rop-items:Generation  rdf:type  sh:NodeShape ;
+        rdfs:comment          "This node shape represents a subset of prov:Generation"@en ;
+        rdfs:label            "Generation"@en ;
+        owl:versionInfo       "3.0.0" ;
+        sh:closed             true ;
+        sh:ignoredProperties  ( rdf:type ) ;
+        sh:minCount           1 ;
+        sh:node               shacl-ep:Generation-Node ;
+        sh:nodeKind           sh:IRI ;
+        sh:order              8 ;
+        sh:property           rop-items:Generation_type , rop-items:Generation_identifier , rop-items:Generation_atTime ;
+        sh:targetClass        prov:Generation .
+
+rop-items:LegalResourceSubdivision-CPT_number
+        owl:versionInfo  "3.0.0" ;
+        skos:example     "2" ;
+        sh:datatype      xsd:string ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "number"@en ;
+        sh:node          shacl-ep:number-LegalResourceSubdivision-Node ;
+        sh:nodeKind      sh:Literal ;
+        sh:path          eli:number ;
+        epvoc:variant    rop-core:LegalResourceSubdivision-CPT_number .
+
+rop-items:LegalResourceSubdivision-ART_type
+        owl:versionInfo  "3.0.0" ;
+        skos:example     "eli:LegalResourceSubdivision" ;
+        sh:in            [ rdf:type   rdf:List ;
+                           rdf:first  eli:LegalResourceSubdivision ;
+                           rdf:rest   ()
+                         ] ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "type"@en ;
+        sh:nodeKind      sh:IRI ;
+        sh:path          rdf:type ;
+        epvoc:variant    rop-core:LegalResourceSubdivision-ART_type .
+
+rop-items:LegalResourceSubdivision-SCT_type
+        owl:versionInfo  "3.0.0" ;
+        skos:example     "eli:LegalResourceSubdivision" ;
+        sh:in            [ rdf:type   rdf:List ;
+                           rdf:first  eli:LegalResourceSubdivision ;
+                           rdf:rest   ()
+                         ] ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "type"@en ;
+        sh:nodeKind      sh:IRI ;
+        sh:path          rdf:type ;
+        epvoc:variant    rop-core:LegalResourceSubdivision-SCT_type .
+
+rop-items:LegalResourceSubdivision-ART_numbering
+        owl:versionInfo  "3.0.0" ;
+        skos:example     "40" ;
+        sh:datatype      xsd:integer ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "numbering"@en ;
+        sh:node          shacl-ep:numbering-Node ;
+        sh:nodeKind      sh:Literal ;
+        sh:path          epvoc:numbering ;
+        epvoc:variant    rop-core:LegalResourceSubdivision-ART_numbering .
+
+rop-items:LegalResourceSubdivision-ART_isPartOf
+        owl:versionInfo  "3.0.0" ;
+        skos:example     "https://data.europarl.europa.eu/eli/dl/doc/RULES-9-2023-07-10" ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "isPartOf"@en ;
+        sh:node          shacl-ep:LegalResource-RULES-Node ;
+        sh:nodeKind      sh:IRI ;
+        sh:path          epvoc:isPartOf ;
+        epvoc:variant    rop-core:LegalResourceSubdivision-ART_isPartOf .
+
+rop-items:LegalResourceSubdivision-ART-target
+        sh:select  "PREFIX eli: <http://data.europa.eu/eli/ontology#>\nSELECT ?this\nWHERE {\n ?this a eli:LegalResourceSubdivision.\n ?this eli:type_subdivision <http://publications.europa.eu/resource/authority/subdivision/ART>.\n}" .
+
+rop-items:Expression-RULES_language
+        owl:versionInfo  "3.0.0" ;
+        skos:example     "http://publications.europa.eu/resource/authority/language/ENG" ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "language"@en ;
+        sh:node          shacl-ep:LinguisticSystem-Node ;
+        sh:nodeKind      sh:IRI ;
+        sh:path          eli:language ;
+        epvoc:variant    rop-lg:Expression-ANX_language , rop-lg:Expression-ART_language .
+
+rop-items:LegalResourceSubdivision-CPT_label
+        owl:versionInfo  "3.0.0" ;
+        skos:example     "CHAPTER 2" ;
+        sh:datatype      xsd:string ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "label"@en ;
+        sh:nodeKind      sh:Literal ;
+        sh:path          rdfs:label ;
+        epvoc:variant    rop-core:LegalResourceSubdivision-CPT_label .
+
+rop-items:LegalResourceSubdivision-SCT_alternative
+        owl:versionInfo  "3.0.0" ;
+        skos:example     "SECTION 2"@fr ;
+        sh:datatype      rdf:langString ;
+        sh:minCount      1 ;
+        sh:name          "title"@en ;
+        sh:nodeKind      sh:Literal ;
+        sh:path          dcterms:alternative ;
+        epvoc:variant    rop-lg:LegalResourceSubdivision-SCT_alternative .
+
+rop-items:LegalResourceSubdivision-CPT
+        rdf:type              sh:NodeShape ;
+        rdfs:comment          "This node shape represents a subset of eli:LegalResourceSubdivision"@en ;
+        rdfs:label            "Chapter"@en ;
+        owl:versionInfo       "3.0.0" ;
+        skos:example          "https://data.europarl.europa.eu/eli/dl/doc/RULES-9-2023-07-10/tis_IV/cpt_2" ;
+        sh:closed             true ;
+        sh:ignoredProperties  ( rdf:type ) ;
+        sh:minCount           0 ;
+        sh:node               shacl-ep:LegalResourceSubdivision-CPT-Node ;
+        sh:nodeKind           sh:IRI ;
+        sh:order              4 ;
+        sh:property           rop-items:LegalResourceSubdivision-CPT_is_part_of , rop-items:LegalResourceSubdivision-CPT_numbering , rop-items:LegalResourceSubdivision-CPT_label , rop-items:LegalResourceSubdivision-CPT_number , rop-items:LegalResourceSubdivision-CPT_type_subdivision , rop-items:LegalResourceSubdivision-CPT_alternative , rop-items:LegalResourceSubdivision-CPT_identifier , rop-items:LegalResourceSubdivision-CPT_title , rop-items:LegalResourceSubdivision-CPT_type ;
+        sh:sparql             shacl-ep:Constraint-doc-URI-identifier ;
+        sh:target             rop-items:LegalResourceSubdivision-CPT-target .

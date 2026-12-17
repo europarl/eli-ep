@@ -1,1092 +1,1235 @@
-@prefix owl: <http://www.w3.org/2002/07/owl#> .
-@prefix skosthes: <http://purl.org/iso25964/skos-thes#> .
-@prefix language: <http://publications.europa.eu/resource/authority/language/> .
-@prefix ep-doc: <https://data.europarl.europa.eu/eli/dl/doc/> .
-@prefix qb: <http://purl.org/linked-data/cube#> .
-@prefix dcterms: <http://purl.org/dc/terms/> .
-@prefix ep-proc: <https://data.europarl.europa.eu/eli/dl/proc/> .
-@prefix locn: <http://www.w3.org/ns/locn#> .
-@prefix vann: <http://purl.org/vocab/vann/> .
-@prefix shui: <http://www.w3.org/ns/shacl-ui#> .
-@prefix foaf: <http://xmlns.com/foaf/0.1/> .
-@prefix file-type: <http://publications.europa.eu/resource/authority/file-type/> .
-@prefix eli: <http://data.europa.eu/eli/ontology#> .
-@prefix adms: <http://www.w3.org/ns/adms#> .
-@prefix xls2rdf: <https://xls2rdf.sparna.fr/vocabulary#> .
-@prefix ep-procedure-types: <https://data.europarl.europa.eu/def/ep-procedure-types/> .
-@prefix vcard: <http://www.w3.org/2006/vcard/ns#> .
-@prefix ep-entities: <https://data.europarl.europa.eu/def/ep-entities/> .
-@prefix PREFIX: <eli-ep> .
-@prefix person: <http://www.w3.org/ns/person#> .
-@prefix procedure-phase: <http://publications.europa.eu/resource/authority/procedure-phase/> .
-@prefix shacl-ep: <https://data.europarl.europa.eu/def/shacl-ep#> .
-@prefix schema: <http://schema.org/> .
-@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
-@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
-@prefix eli-ep: <https://data.europarl.europa.eu/def/eli-ep#> .
-@prefix ep-roles: <https://data.europarl.europa.eu/def/ep-roles/> .
-@prefix subdivision: <http://publications.europa.eu/resource/authority/subdivision/> .
-@prefix doap: <http://usefulinc.com/ns/doap#> .
-@prefix sh: <http://www.w3.org/ns/shacl#> .
-@prefix ep-event: <https://data.europarl.europa.eu/eli/dl/event/> .
-@prefix ep-org: <https://data.europarl.europa.eu/org/> .
-@prefix place: <http://publications.europa.eu/resource/authority/place/> .
-@prefix dcat: <http://www.w3.org/ns/dcat#> .
-@prefix euvoc: <http://publications.europa.eu/ontology/euvoc#> .
-@prefix prov: <http://www.w3.org/ns/prov#> .
-@prefix org: <http://www.w3.org/ns/org#> .
-@prefix eli-dl: <http://data.europa.eu/eli/eli-draft-legislation-ontology#> .
-@prefix ep-person: <https://data.europarl.europa.eu/person/> .
-@prefix ta: <https://data.europarl.europa.eu/def/adopted-texts#> .
-@prefix shacl-play: <https://shacl-play.sparna.fr/ontology#> .
-@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
-@prefix ep-activities: <https://data.europarl.europa.eu/def/ep-activities/> .
-@prefix ep-document-types: <https://data.europarl.europa.eu/def/ep-document-types/> .
-@prefix ep-decision-methods: <https://data.europarl.europa.eu/def/ep-decision-methods/> .
-@prefix iana: <https://www.iana.org/assignments/media-types/application/> .
-@prefix epvoc: <https://data.europarl.europa.eu/def/epvoc#> .
-@prefix dc: <http://purl.org/dc/elements/1.1/> .
-@prefix ep-statuses: <https://data.europarl.europa.eu/def/ep-statuses/> .
-@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
-@prefix skosxl: <http://www.w3.org/2008/05/skos-xl#> .
-
-<https://data.europarl.europa.eu/def/adopted-texts#> a owl:Ontology, adms:Asset, sh:ShapesGraph;
-  owl:imports <https://data.europarl.europa.eu/def/shacl-ep>;
-  dcterms:type <https://publications.europa.eu/resource/authority/dataset-type/DSCRP_SERV>;
-  dc:type "API", "DUMP";
-  rdfs:label "Adopted texts dataset description"@en;
-  dcterms:title "Adopted texts dataset description"@en;
-  dcterms:description "This Dataset Description is a subset of the general ELI-EP application profile and it includes classes and properties used in Adopted texts datasets. Descriptions of classes and properties can be found in ELI-EP application profile."@en;
-  owl:versionInfo "2.5.0";
-  adms:versionNotes """2.5.0 - 2026-09-23
-- (rfc) change minCount=0 for eli-dl:adopts (use case: TA-10-2024-0046)
-
-2.5.0 - 2026-09-02
-- (info) previous version 3.1.0 was replaced by 2.5.0 to be aligned with api v2, while 3.x.x will be dedicated for api v3
-- (info) add new metadata to better describe a purpose of SHACL file
-
-2.5.0 - 2026-03-03
-- (bug) change minCount=0 for dcterms:creator
-
-2.5.0 - 2025-07-22 - 2025-06-05
-- (rfc) added sh:in for Manifestation iana values
-- (info) Integrated shacl-ep
-- (bug) correct sh:hasValue for eli:work_type of ta:Work-TA-ANN-AmendmentBudgetEuDraft
-- (new) add inverse eli-dl:answers_to for ta:Work-TA
-- (info) add missing prefixes, owl:imports (shacl-ep), new column sh:node in classes tab
-
-2.5.0 - 2025-02-27
-- (rfc) remove eli:is_consolidated_by
-- (new) add eli:refers_to
-- (info) rename shapes
-
-2.3.0 - 2025-01-23 (minor/patch)
-- (new) add inverse eli:is_annex_of for ta:AdoptedTextWork
-
-2.3.0 - 2024-10-26 (minor/patch)
-- (rfc) change wrong sh:datatype for epvoc:numbering (previously xsd:string) 
-- (new) add eli:number
-- (info) added regex pattern to local-ids of URIs, also to some properties
-- (info) added missing cardinalities
-- (info) added sh:hasValue, sh:in
-- (info) add shacl-play:background-color
-- (info) rename some shapes for background-colour formula
-
-2.1.0 - 2024-03-21
-- (new) new shapes (document types) BUDGET_EP_DRAFT and AMENDMENT_BUDGET_EU_DRAFT 
-- (new) extended scope for [sh:inversePath eli-dl:created_a_realization_of] to retrieve not only ta:ProcessReference, but also ta:PlenarySittingActivityReference
-- (rfc) eli:work_type[eli:WorkType] values based on EP taxonomy ep-document-types (TEXT_ADOPTED, CORRIGENDUM) and not EU AT (op-aut:resource-type)
-- (rfc) dcterms:creator and dcterms:publisher (value EU_PARLIAMENT) based on org-ep data and not EU AT (op-aut:corporate-body)
-- (rfc) change of JSON key using \"inverse_\" (impact on api/v2 only)
-- (rfc) add ta:ProcessReference, ta:DecisionReference, ta:PlenarySittingActivityReference (no impact on data, only for documentation purpose)
-
-1.5.0 - 2023-12-07
-- (new) [sh:inversePath eli-dl:decided_on_a_realization_of]
-
-1.3.0 - 2023-09-26
-- (new) dcterms:creator
-
-1.1 - 2023-04-12
-- (new) object properties: eli-dl:adopts, epvoc:isAboutSubjectMatter, epvoc:isAboutDirectoryCode
-- (new) inverse object (from eli-dl:Process) property eli-dl:created_a_realization_of
-- (rfc) change of sh:datatype for eli:date_document from xsd:dateTime to xsd:date
-- (rfc) ta:Corrigendum do not have the same properties as ta:AdoptedText
-- (rfc) remove controlled vocabularies or other enrichment shapes, as this data will not be provided in dumps. Yet, it will be somehow provded via APIs.
-- (new) add sh:pattern and skos:example in properties. 
-- (new) prefix file-type, op-aut
-- (new) add owl:versionInfo for classes and properties"""@en;
-  adms:status <https://publications.europa.eu/resource/authority/dataset-status/COMPLETED>;
-  owl:versionIRI <https://data.europarl.europa.eu/def/adopted-texts#>;
-  dcterms:conformsTo <https://www.w3.org/TR/shacl>;
-  dcterms:created "2022-11-18"^^xsd:date;
-  dcterms:modified "2026-09-22T00:00:00.000Z"^^xsd:dateTime;
-  dcterms:dateCopyrighted "2022"^^xsd:gYear;
-  dcterms:license <https://creativecommons.org/licenses/by/4.0/>;
-  dcterms:creator <https://publications.europa.eu/resource/authority/corporate-body/EP>;
-  dcterms:publisher <https://publications.europa.eu/resource/authority/corporate-body/EP>;
-  dcterms:rigthsHolder <https://publications.europa.eu/resource/authority/corporate-body/EURUN>;
-  dcat:distribution _:74bce3cf5b0248d0815942ea94fd0f411014 .
-
-_:74bce3cf5b0248d0815942ea94fd0f411014 dcterms:format <https://www.iana.org/assignments/media-types/text/turtle>;
-  dcat:downloadURL <https://europarl.github.io/eli-ep/2.5.0/dsd/adopted-texts/eli-ep_adopted-texts.shacl.ttl> .
-
-ta:Work-TA a sh:NodeShape;
-  owl:versionInfo "2.5.0";
-  rdfs:comment "This node shape represents a subset of eli:Work"@en;
-  sh:target ta:Work-TA-target;
-  skos:example "https://data.europarl.europa.eu/eli/dl/doc/TA-9-2021-0362";
-  sh:nodeKind sh:IRI;
-  sh:node shacl-ep:Work-TA-Node;
-  sh:closed "true"^^xsd:boolean;
-  sh:ignoredProperties _:74bce3cf5b0248d0815942ea94fd0f411015;
-  sh:order "1"^^xsd:integer;
-  rdfs:label "Adopted text"@en;
-  sh:property ta:Work-TA_type, ta:Work-TA_identifier, ta:Work-TA_work_type, ta:Work-TA_date_document,
-    ta:Work-TA_identifierYear, ta:Work-TA_title, ta:Work-TA_label, ta:Work-TA_epNumber,
-    ta:Work-TA_notation, ta:Work-TA_parliamentary_term, ta:Work-TA_is_about, ta:Work-TA_publisher,
-    ta:Work-TA_creator, ta:Work-TA_is_realized_by, ta:Work-TA_isAboutSubjectMatter, ta:Work-TA_isAboutDirectoryCode,
-    ta:Work-TA_adopts, ta:Work-TA_inversePath_corrects, ta:Work-TA_inversePath_refers_to,
-    ta:Work-TA_inversePath_created_a_realization_of, ta:Work-TA_inversePath_decided_on_a_realization_of,
-    ta:Work-TA_inversePath_is_annex_of, ta:Work-TA_inversePath_answers_to .
-
-ta:Work-TA-target sh:select """PREFIX eli: <http://data.europa.eu/eli/ontology#>
-SELECT ?this
-WHERE {
- ?this eli:work_type <https://data.europarl.europa.eu/def/ep-document-types/TEXT_ADOPTED>.
-}""" .
-
-_:74bce3cf5b0248d0815942ea94fd0f411015 rdf:first rdf:type;
-  rdf:rest rdf:nil .
-
-ta:Work-TA-ANN-BudgetEpDraft a sh:NodeShape;
-  owl:versionInfo "2.5.0";
-  rdfs:comment "This node shape represents a subset of eli:Work"@en;
-  sh:target ta:Work-TA-ANN-BudgetEpDraft-target;
-  skos:example "https://data.europarl.europa.eu/eli/dl/doc/TA-9-2022-04-07-ANN01";
-  sh:nodeKind sh:IRI;
-  sh:node shacl-ep:Work-TA-ANN-Node;
-  sh:closed "true"^^xsd:boolean;
-  sh:ignoredProperties _:74bce3cf5b0248d0815942ea94fd0f411016;
-  sh:order "2"^^xsd:integer;
-  rdfs:label "Budget EP draft"@en;
-  sh:property ta:Work-TA-ANN-BudgetEpDraft_type, ta:Work-TA-ANN-BudgetEpDraft_identifier,
-    ta:Work-TA-ANN-BudgetEpDraft_work_type, ta:Work-TA-ANN-BudgetEpDraft_date_document,
-    ta:Work-TA-ANN-BudgetEpDraft_identifierYear, ta:Work-TA-ANN-BudgetEpDraft_title, ta:Work-TA-ANN-BudgetEpDraft_numbering,
-    ta:Work-TA-ANN-BudgetEpDraft_number, ta:Work-TA-ANN-BudgetEpDraft_parliamentary_term,
-    ta:Work-TA-ANN-BudgetEpDraft_publisher, ta:Work-TA-ANN-BudgetEpDraft_creator, ta:Work-TA-ANN-BudgetEpDraft_is_annex_of,
-    ta:Work-TA-ANN-BudgetEpDraft_is_realized_by .
-
-ta:Work-TA-ANN-BudgetEpDraft-target sh:select """PREFIX eli: <http://data.europa.eu/eli/ontology#>
-SELECT ?this
-WHERE {
- ?this eli:work_type <https://data.europarl.europa.eu/def/ep-document-types/BUDGET_EP_DRAFT>.
-}""" .
-
-_:74bce3cf5b0248d0815942ea94fd0f411016 rdf:first rdf:type;
-  rdf:rest rdf:nil .
-
-ta:Work-TA-ANN-AmendmentBudgetEuDraft a sh:NodeShape;
-  owl:versionInfo "2.5.0";
-  rdfs:comment "This node shape represents a subset of eli:Work"@en;
-  sh:target ta:Work-TA-ANN-AmendmentBudgetEuDraft-target;
-  skos:example "https://data.europarl.europa.eu/eli/dl/doc/TA-9-2021-10-21-ANN01";
-  sh:nodeKind sh:IRI;
-  sh:node shacl-ep:Work-TA-ANN-Node;
-  sh:closed "true"^^xsd:boolean;
-  sh:ignoredProperties _:74bce3cf5b0248d0815942ea94fd0f411017;
-  sh:order "3"^^xsd:integer;
-  rdfs:label "Amendment Budget EU draft"@en;
-  sh:property ta:Work-TA-ANN-AmendmentBudgetEuDraft_type, ta:Work-TA-ANN-AmendmentBudgetEuDraft_identifier,
-    ta:Work-TA-ANN-AmendmentBudgetEuDraft_work_type, ta:Work-TA-ANN-AmendmentBudgetEuDraft_date_document,
-    ta:Work-TA-ANN-AmendmentBudgetEuDraft_identifierYear, ta:Work-TA-ANN-AmendmentBudgetEuDraft_title,
-    ta:Work-TA-ANN-AmendmentBudgetEuDraft_numbering, ta:Work-TA-ANN-AmendmentBudgetEuDraft_number,
-    ta:Work-TA-ANN-AmendmentBudgetEuDraft_parliamentary_term, ta:Work-TA-ANN-AmendmentBudgetEuDraft_publisher,
-    ta:Work-TA-ANN-AmendmentBudgetEuDraft_creator, ta:Work-TA-ANN-AmendmentBudgetEuDraft_is_realized_by,
-    ta:Work-TA-ANN-AmendmentBudgetEuDraft_inversePath_created_a_realization_of .
-
-ta:Work-TA-ANN-AmendmentBudgetEuDraft-target sh:select """PREFIX eli: <http://data.europa.eu/eli/ontology#>
-SELECT ?this
-WHERE {
- ?this eli:work_type <https://data.europarl.europa.eu/def/ep-document-types/AMENDMENT_BUDGET_EU_DRAFT>.
-}""" .
-
-_:74bce3cf5b0248d0815942ea94fd0f411017 rdf:first rdf:type;
-  rdf:rest rdf:nil .
-
-ta:Work-TA-COR a sh:NodeShape;
-  owl:versionInfo "2.5.0";
-  rdfs:comment "This node shape represents a subset of eli:Work"@en;
-  sh:target ta:Work-TA-COR-target;
-  skos:example "https://data.europarl.europa.eu/eli/dl/doc/TA-9-2021-0362-COR01";
-  sh:nodeKind sh:IRI;
-  sh:node shacl-ep:Work-TA-COR-Node;
-  sh:closed "true"^^xsd:boolean;
-  sh:ignoredProperties _:74bce3cf5b0248d0815942ea94fd0f411018;
-  sh:order "5"^^xsd:integer;
-  rdfs:label "Corrigendum to Adopted text"@en;
-  sh:property ta:Work-TA-COR_type, ta:Work-TA-COR_identifier, ta:Work-TA-COR_work_type,
-    ta:Work-TA-COR_date_document, ta:Work-TA-COR_identifierYear, ta:Work-TA-COR_title,
-    ta:Work-TA-COR_numbering, ta:Work-TA-COR_number, ta:Work-TA-COR_parliamentary_term,
-    ta:Work-TA-COR_publisher, ta:Work-TA-COR_creator, ta:Work-TA-COR_is_realized_by, ta:Work-TA-COR_corrects,
-    ta:Work-TA-COR_refers_to .
-
-ta:Work-TA-COR-target sh:select """PREFIX eli: <http://data.europa.eu/eli/ontology#>
-SELECT ?this
-WHERE {
- ?this eli:work_type <https://data.europarl.europa.eu/def/ep-document-types/CORRIGENDUM>.
-}""" .
-
-_:74bce3cf5b0248d0815942ea94fd0f411018 rdf:first rdf:type;
-  rdf:rest rdf:nil .
-
-ta:Expression a sh:NodeShape;
-  owl:versionInfo "1.0";
-  rdfs:comment "This node shape represents a subset of eli:Expression"@en;
-  sh:targetClass eli:Expression;
-  skos:example "https://data.europarl.europa.eu/eli/dl/doc/TA-9-2021-0362/en";
-  sh:nodeKind sh:IRI;
-  sh:node shacl-ep:Expression-Node;
-  sh:closed "true"^^xsd:boolean;
-  sh:ignoredProperties _:74bce3cf5b0248d0815942ea94fd0f411019;
-  sh:order "6"^^xsd:integer;
-  rdfs:label "Expression"@en;
-  sh:property ta:Expression_type, ta:Expression_title, ta:Expression_title_alternative,
-    ta:Expression_is_embodied_by, ta:Expression_language .
-
-_:74bce3cf5b0248d0815942ea94fd0f411019 rdf:first rdf:type;
-  rdf:rest rdf:nil .
-
-ta:Manifestation a sh:NodeShape;
-  owl:versionInfo "1.0";
-  rdfs:comment "This node shape represents a subset of eli:Manifestation"@en;
-  sh:targetClass eli:Manifestation;
-  skos:example "https://data.europarl.europa.eu/eli/dl/doc/TA-9-2021-0362/en/pdf";
-  sh:nodeKind sh:IRI;
-  sh:node shacl-ep:Manifestation-Node;
-  sh:closed "true"^^xsd:boolean;
-  sh:ignoredProperties _:74bce3cf5b0248d0815942ea94fd0f411020;
-  sh:order "7"^^xsd:integer;
-  rdfs:label "Manifestation"@en;
-  sh:property ta:Manifestation_type, ta:Manifestation_issued, ta:Manifestation_is_exemplified_by,
-    ta:Manifestation_byteSize, ta:Manifestation_format, ta:Manifestation_media_type .
-
-_:74bce3cf5b0248d0815942ea94fd0f411020 rdf:first rdf:type;
-  rdf:rest rdf:nil .
-
-ta:Work-TA_type owl:versionInfo "1.0";
-  sh:path rdf:type;
-  sh:name "type"@en;
-  sh:minCount "1"^^xsd:integer;
-  sh:maxCount "1"^^xsd:integer;
-  shacl-play:shortname "type";
-  sh:in _:74bce3cf5b0248d0815942ea94fd0f411042 .
-
-ta:Work-TA_identifier owl:versionInfo "2.5.0";
-  sh:path dcterms:identifier;
-  sh:name "identifier"@en;
-  skos:example "TA-9-2022-0269";
-  sh:minCount "1"^^xsd:integer;
-  sh:maxCount "1"^^xsd:integer;
-  sh:nodeKind sh:Literal;
-  sh:datatype xsd:string;
-  sh:pattern "TA-(?<parliamentaryTerm>[0-9]{1,2})-(?<year>[0-9]{4})-(?<number>[0-9]{4})";
-  shacl-play:shortname "identifier" .
-
-ta:Work-TA_work_type owl:versionInfo "2.5.0";
-  sh:path eli:work_type;
-  sh:name "work type"@en;
-  skos:example "https://data.europarl.europa.eu/def/ep-document-types/TEXT_ADOPTED";
-  sh:minCount "1"^^xsd:integer;
-  sh:maxCount "1"^^xsd:integer;
-  sh:nodeKind sh:IRI;
-  sh:node shacl-ep:WorkType-Node;
-  shacl-play:shortname "work_type";
-  sh:in _:74bce3cf5b0248d0815942ea94fd0f411043 .
-
-ta:Work-TA_date_document owl:versionInfo "1.1";
-  sh:path eli:date_document;
-  sh:name "date document"@en;
-  sh:minCount "1"^^xsd:integer;
-  sh:maxCount "1"^^xsd:integer;
-  sh:nodeKind sh:Literal;
-  sh:datatype xsd:date;
-  shacl-play:shortname "date_document" .
-
-ta:Work-TA_identifierYear owl:versionInfo "2.3.0";
-  sh:path epvoc:identifierYear;
-  sh:name "identifier year"@en;
-  sh:minCount "1"^^xsd:integer;
-  sh:maxCount "1"^^xsd:integer;
-  sh:nodeKind sh:Literal;
-  sh:datatype xsd:string;
-  sh:pattern "[0-9]{4}";
-  shacl-play:shortname "identifierYear" .
-
-ta:Work-TA_title owl:versionInfo "1.0";
-  sh:path dcterms:title;
-  sh:name "title"@en;
-  sh:minCount "1"^^xsd:integer;
-  sh:nodeKind sh:Literal;
-  sh:datatype rdf:langString;
-  shacl-play:shortname "title_dcterms" .
-
-ta:Work-TA_label owl:versionInfo "2.3.0";
-  sh:path rdfs:label;
-  sh:name "label"@en;
-  skos:example "T9-0269/2022";
-  sh:minCount "1"^^xsd:integer;
-  sh:maxCount "1"^^xsd:integer;
-  sh:nodeKind sh:Literal;
-  sh:datatype xsd:string;
-  sh:pattern "T[0-9]{1,2}-[0-9]{4}/[0-9]{4}";
-  shacl-play:shortname "label" .
-
-ta:Work-TA_epNumber owl:versionInfo "2.3.0";
-  sh:path epvoc:epNumber;
-  sh:name "ep number"@en;
-  skos:example "PE693.594";
-  sh:minCount "1"^^xsd:integer;
-  sh:maxCount "1"^^xsd:integer;
-  sh:nodeKind sh:Literal;
-  sh:datatype xsd:string;
-  sh:pattern "PE[0-9]{3}.[0-9]{3}";
-  shacl-play:shortname "epNumber" .
-
-ta:Work-TA_notation owl:versionInfo "2.3.0";
-  sh:path skos:notation;
-  sh:name "notation"@en;
-  skos:example "P9_TA(2022)0269";
-  sh:minCount "1"^^xsd:integer;
-  sh:maxCount "1"^^xsd:integer;
-  sh:nodeKind sh:Literal;
-  sh:datatype epvoc:publicRegister;
-  sh:pattern "P[0-9]{1,2}_TA\\([0-9]{4}\\)[0-9]{4}";
-  shacl-play:shortname "notation_publicRegister" .
-
-ta:Work-TA_parliamentary_term owl:versionInfo "1.1";
-  sh:path eli-dl:parliamentary_term;
-  sh:name "parliamentary term"@en;
-  skos:example "https://data.europarl.europa.eu/org/ep-9";
-  sh:minCount "1"^^xsd:integer;
-  sh:maxCount "1"^^xsd:integer;
-  sh:nodeKind sh:IRI;
-  sh:pattern "^https://data.europarl.europa.eu/org/ep-[0-9].*$";
-  shacl-play:shortname "parliamentary_term" .
-
-ta:Work-TA_is_about owl:versionInfo "2.5.0";
-  sh:path eli:is_about;
-  sh:name "is about"@en;
-  skos:example "http://eurovoc.europa.eu/2836";
-  sh:nodeKind sh:IRI;
-  sh:node shacl-ep:Concept-Eurovoc-Node;
-  sh:pattern "http://eurovoc.europa.eu/.*$";
-  shacl-play:shortname "is_about" .
-
-ta:Work-TA_publisher owl:versionInfo "2.5.0";
-  sh:path dcterms:publisher;
-  sh:name "publisher"@en;
-  skos:example "https://data.europarl.europa.eu/org/EU_PARLIAMENT";
-  sh:minCount "1"^^xsd:integer;
-  sh:maxCount "1"^^xsd:integer;
-  sh:nodeKind sh:IRI;
-  sh:node shacl-ep:Organization-Node;
-  shacl-play:shortname "publisher";
-  sh:in _:74bce3cf5b0248d0815942ea94fd0f411044 .
-
-ta:Work-TA_creator owl:versionInfo "2.5.0";
-  sh:path dcterms:creator;
-  sh:name "creator"@en;
-  skos:example "https://data.europarl.europa.eu/org/EU_PARLIAMENT";
-  sh:minCount "0"^^xsd:integer;
-  sh:maxCount "1"^^xsd:integer;
-  sh:nodeKind sh:IRI;
-  sh:node shacl-ep:Organization-Node;
-  shacl-play:shortname "creator";
-  sh:in _:74bce3cf5b0248d0815942ea94fd0f411045 .
-
-ta:Work-TA_is_realized_by owl:versionInfo "1.0";
-  sh:path eli:is_realized_by;
-  sh:name "is realized by"@en;
-  sh:nodeKind sh:IRI;
-  sh:node ta:Expression;
-  shacl-play:shortname "is_realized_by" .
-
-ta:Work-TA_isAboutSubjectMatter owl:versionInfo "2.5.0";
-  sh:path epvoc:isAboutSubjectMatter;
-  sh:name "is about subject matter"@en;
-  skos:example "http://publications.europa.eu/resource/authority/subject-matter/MARI";
-  sh:nodeKind sh:IRI;
-  sh:node shacl-ep:Concept-SubjectMatter-Node;
-  sh:pattern "http://publications.europa.eu/resource/authority/subject-matter/.*$";
-  shacl-play:shortname "isAboutSubjectMatter" .
-
-ta:Work-TA_isAboutDirectoryCode owl:versionInfo "2.5.0";
-  sh:path epvoc:isAboutDirectoryCode;
-  sh:name "is about directory code"@en;
-  skos:example "http://publications.europa.eu/resource/authority/dir-eu-legal-act/062020";
-  sh:nodeKind sh:IRI;
-  sh:node shacl-ep:Concept-DirEuLegalAct-Node;
-  sh:pattern "http://publications.europa.eu/resource/authority/dir-eu-legal-act/.*$";
-  shacl-play:shortname "isAboutDirectoryCode" .
-
-ta:Work-TA_adopts owl:versionInfo "2.5.0";
-  sh:path eli-dl:adopts;
-  sh:name "adopts"@en;
-  sh:description """1) with
-2) without TA-10-2024-0046 (PV-10-2024-11-27_EN.html#pvitem6)"""@en;
-  skos:example "https://data.europarl.europa.eu/eli/dl/doc/B-9-2021-0412";
-  sh:minCount "0"^^xsd:integer;
-  sh:nodeKind sh:IRI;
-  sh:pattern "^https://data.europarl.europa.eu/eli/dl/doc/[A-Za-z0-9\\-_]+$";
-  shacl-play:shortname "adopts" .
-
-ta:Work-TA_inversePath_corrects owl:versionInfo "2.5.0";
-  sh:path _:74bce3cf5b0248d0815942ea94fd0f411021;
-  sh:name "inverse corrects"@en;
-  sh:nodeKind sh:IRI;
-  sh:node ta:Work-TA-COR;
-  shacl-play:shortname "inverse_corrects" .
-
-_:74bce3cf5b0248d0815942ea94fd0f411021 sh:inversePath eli:corrects .
-
-ta:Work-TA_inversePath_refers_to owl:versionInfo "2.5.0";
-  sh:path _:74bce3cf5b0248d0815942ea94fd0f411022;
-  sh:name "inverse refers to"@en;
-  sh:nodeKind sh:IRI;
-  sh:or _:74bce3cf5b0248d0815942ea94fd0f411025 .
-
-_:74bce3cf5b0248d0815942ea94fd0f411022 sh:inversePath eli:refers_to .
-
-_:74bce3cf5b0248d0815942ea94fd0f411023 sh:node shacl-ep:Work-PV-ITM-L1-Node .
-
-_:74bce3cf5b0248d0815942ea94fd0f411024 sh:node shacl-ep:Work-PV-ITM-L2-Node .
-
-_:74bce3cf5b0248d0815942ea94fd0f411025 a rdf:List;
-  rdf:first _:74bce3cf5b0248d0815942ea94fd0f411023;
-  rdf:rest _:74bce3cf5b0248d0815942ea94fd0f411026 .
-
-_:74bce3cf5b0248d0815942ea94fd0f411026 rdf:first _:74bce3cf5b0248d0815942ea94fd0f411024;
-  rdf:rest rdf:nil .
-
-ta:Work-TA_inversePath_created_a_realization_of owl:versionInfo "2.5.0";
-  sh:path _:74bce3cf5b0248d0815942ea94fd0f411027;
-  sh:name "inverse created a realization of"@en;
-  sh:nodeKind sh:IRI;
-  sh:or _:74bce3cf5b0248d0815942ea94fd0f411031;
-  shacl-play:shortname "inverse_created_a_realization_of" .
-
-_:74bce3cf5b0248d0815942ea94fd0f411027 sh:inversePath eli-dl:created_a_realization_of .
-
-_:74bce3cf5b0248d0815942ea94fd0f411028 sh:node shacl-ep:Activity-PVCRE-ITM-L1-Node .
-
-_:74bce3cf5b0248d0815942ea94fd0f411029 sh:node shacl-ep:Process-Node .
-
-_:74bce3cf5b0248d0815942ea94fd0f411030 sh:node shacl-ep:Activity-PVCRE-ITM-L2-Node .
-
-_:74bce3cf5b0248d0815942ea94fd0f411031 a rdf:List;
-  rdf:first _:74bce3cf5b0248d0815942ea94fd0f411028;
-  rdf:rest _:74bce3cf5b0248d0815942ea94fd0f411032 .
-
-_:74bce3cf5b0248d0815942ea94fd0f411032 rdf:first _:74bce3cf5b0248d0815942ea94fd0f411029;
-  rdf:rest _:74bce3cf5b0248d0815942ea94fd0f411033 .
-
-_:74bce3cf5b0248d0815942ea94fd0f411033 rdf:first _:74bce3cf5b0248d0815942ea94fd0f411030;
-  rdf:rest rdf:nil .
-
-ta:Work-TA_inversePath_decided_on_a_realization_of owl:versionInfo "2.5.0";
-  sh:path _:74bce3cf5b0248d0815942ea94fd0f411034;
-  sh:name "inverse decided on a realization of"@en;
-  sh:nodeKind sh:IRI;
-  sh:node shacl-ep:Decision-DCPL-Node;
-  shacl-play:shortname "inverse_decided_on_a_realization_of" .
-
-_:74bce3cf5b0248d0815942ea94fd0f411034 sh:inversePath eli-dl:decided_on_a_realization_of .
-
-ta:Work-TA_inversePath_is_annex_of owl:versionInfo "2.5.0";
-  sh:path _:74bce3cf5b0248d0815942ea94fd0f411035;
-  sh:name "inverse is annex of"@en;
-  sh:nodeKind sh:IRI;
-  sh:node shacl-ep:Work-TA-ANN-BudgetEpDraft;
-  shacl-play:shortname "inverse_is_annex_of" .
-
-_:74bce3cf5b0248d0815942ea94fd0f411035 sh:inversePath eli:is_annex_of .
-
-ta:Work-TA_inversePath_answers_to owl:versionInfo "2.5.0";
-  sh:path _:74bce3cf5b0248d0815942ea94fd0f411036;
-  sh:name "inverse answers to"@en;
-  sh:nodeKind sh:IRI;
-  sh:node shacl-ep:Work-SP-Node;
-  shacl-play:shortname "inverse_answers_to" .
-
-_:74bce3cf5b0248d0815942ea94fd0f411036 sh:inversePath eli-dl:answers_to .
-
-ta:Work-TA-ANN-BudgetEpDraft_type owl:versionInfo "2.1.0";
-  sh:path rdf:type;
-  sh:name "type"@en;
-  sh:minCount "1"^^xsd:integer;
-  sh:maxCount "1"^^xsd:integer;
-  shacl-play:shortname "type";
-  sh:in _:74bce3cf5b0248d0815942ea94fd0f411046 .
-
-ta:Work-TA-ANN-BudgetEpDraft_identifier owl:versionInfo "2.3.0";
-  sh:path dcterms:identifier;
-  sh:name "identifier"@en;
-  sh:minCount "1"^^xsd:integer;
-  sh:maxCount "1"^^xsd:integer;
-  sh:nodeKind sh:Literal;
-  sh:datatype xsd:string;
-  sh:pattern "TA-[0-9]{1,2}-[0-9]{4}-[0-9]{2}-[0-9]{2}-ANN[0-9]{2}";
-  shacl-play:shortname "identifier" .
-
-ta:Work-TA-ANN-BudgetEpDraft_work_type owl:versionInfo "2.5.0";
-  sh:path eli:work_type;
-  sh:name "work type"@en;
-  sh:minCount "1"^^xsd:integer;
-  sh:maxCount "1"^^xsd:integer;
-  sh:nodeKind sh:IRI;
-  sh:node shacl-ep:WorkType-Node;
-  shacl-play:shortname "work_type";
-  sh:in _:74bce3cf5b0248d0815942ea94fd0f411047 .
-
-ta:Work-TA-ANN-BudgetEpDraft_date_document owl:versionInfo "2.1.0";
-  sh:path eli:date_document;
-  sh:name "date document"@en;
-  sh:minCount "1"^^xsd:integer;
-  sh:maxCount "1"^^xsd:integer;
-  sh:nodeKind sh:Literal;
-  sh:datatype xsd:date;
-  shacl-play:shortname "date_document" .
-
-ta:Work-TA-ANN-BudgetEpDraft_identifierYear owl:versionInfo "2.3.0";
-  sh:path epvoc:identifierYear;
-  sh:name "identifier year"@en;
-  sh:minCount "1"^^xsd:integer;
-  sh:maxCount "1"^^xsd:integer;
-  sh:nodeKind sh:Literal;
-  sh:datatype xsd:string;
-  sh:pattern "[0-9]{4}";
-  shacl-play:shortname "identifierYear" .
-
-ta:Work-TA-ANN-BudgetEpDraft_title owl:versionInfo "2.1.0";
-  sh:path dcterms:title;
-  sh:name "title"@en;
-  sh:minCount "1"^^xsd:integer;
-  sh:nodeKind sh:Literal;
-  sh:datatype rdf:langString;
-  shacl-play:shortname "title_dcterms" .
-
-ta:Work-TA-ANN-BudgetEpDraft_numbering owl:versionInfo "2.3.0";
-  sh:path epvoc:numbering;
-  sh:name "numbering"@en;
-  sh:minCount "1"^^xsd:integer;
-  sh:maxCount "1"^^xsd:integer;
-  sh:nodeKind sh:Literal;
-  sh:datatype xsd:integer;
-  shacl-play:shortname "numbering" .
-
-ta:Work-TA-ANN-BudgetEpDraft_number owl:versionInfo "2.3.0";
-  sh:path eli:number;
-  sh:name "number"@en;
-  sh:minCount "1"^^xsd:integer;
-  sh:maxCount "1"^^xsd:integer;
-  sh:nodeKind sh:Literal;
-  sh:datatype xsd:string .
-
-ta:Work-TA-ANN-BudgetEpDraft_parliamentary_term owl:versionInfo "2.1.0";
-  sh:path eli-dl:parliamentary_term;
-  sh:name "parliamentary term"@en;
-  sh:minCount "1"^^xsd:integer;
-  sh:maxCount "1"^^xsd:integer;
-  sh:nodeKind sh:IRI;
-  sh:pattern "^https://data.europarl.europa.eu/org/ep-[0-9].*$";
-  shacl-play:shortname "parliamentary_term" .
-
-ta:Work-TA-ANN-BudgetEpDraft_publisher owl:versionInfo "2.5.0";
-  sh:path dcterms:publisher;
-  sh:name "publisher"@en;
-  sh:minCount "1"^^xsd:integer;
-  sh:maxCount "1"^^xsd:integer;
-  sh:nodeKind sh:IRI;
-  sh:node shacl-ep:Organization-Node;
-  shacl-play:shortname "publisher";
-  sh:in _:74bce3cf5b0248d0815942ea94fd0f411048 .
-
-ta:Work-TA-ANN-BudgetEpDraft_creator owl:versionInfo "3.1.1";
-  sh:path dcterms:creator;
-  sh:name "creator"@en;
-  sh:minCount "0"^^xsd:integer;
-  sh:maxCount "1"^^xsd:integer;
-  sh:nodeKind sh:IRI;
-  sh:node shacl-ep:Organization-Node;
-  shacl-play:shortname "creator";
-  sh:in _:74bce3cf5b0248d0815942ea94fd0f411049 .
-
-ta:Work-TA-ANN-BudgetEpDraft_is_annex_of owl:versionInfo "2.5.0";
-  sh:path eli:is_annex_of;
-  sh:name "is annex of"@en;
-  sh:minCount "1"^^xsd:integer;
-  sh:maxCount "1"^^xsd:integer;
-  sh:nodeKind sh:IRI;
-  sh:node shacl-ep:Work-TA-Node;
-  shacl-play:shortname "is_annex_of" .
-
-ta:Work-TA-ANN-BudgetEpDraft_is_realized_by owl:versionInfo "2.1.0";
-  sh:path eli:is_realized_by;
-  sh:name "is realized by"@en;
-  sh:minCount "1"^^xsd:integer;
-  sh:nodeKind sh:IRI;
-  sh:node ta:Expression;
-  shacl-play:shortname "is_realized_by" .
-
-ta:Work-TA-ANN-AmendmentBudgetEuDraft_type owl:versionInfo "2.1.0";
-  sh:path rdf:type;
-  sh:name "type"@en;
-  sh:minCount "1"^^xsd:integer;
-  sh:maxCount "1"^^xsd:integer;
-  shacl-play:shortname "type";
-  sh:in _:74bce3cf5b0248d0815942ea94fd0f411050 .
-
-ta:Work-TA-ANN-AmendmentBudgetEuDraft_identifier owl:versionInfo "2.3.0";
-  sh:path dcterms:identifier;
-  sh:name "identifier"@en;
-  sh:minCount "1"^^xsd:integer;
-  sh:maxCount "1"^^xsd:integer;
-  sh:nodeKind sh:Literal;
-  sh:datatype xsd:string;
-  sh:pattern "TA-[0-9]{1,2}-[0-9]{4}-[0-9]{2}-[0-9]{2}-ANN[0-9]{2}";
-  shacl-play:shortname "identifier" .
-
-ta:Work-TA-ANN-AmendmentBudgetEuDraft_work_type owl:versionInfo "2.5.0";
-  sh:path eli:work_type;
-  sh:name "work type"@en;
-  sh:minCount "1"^^xsd:integer;
-  sh:maxCount "1"^^xsd:integer;
-  sh:nodeKind sh:IRI;
-  sh:node shacl-ep:WorkType-Node;
-  shacl-play:shortname "work_type";
-  sh:in _:74bce3cf5b0248d0815942ea94fd0f411051 .
-
-ta:Work-TA-ANN-AmendmentBudgetEuDraft_date_document owl:versionInfo "2.1.0";
-  sh:path eli:date_document;
-  sh:name "date document"@en;
-  sh:minCount "1"^^xsd:integer;
-  sh:maxCount "1"^^xsd:integer;
-  sh:nodeKind sh:Literal;
-  sh:datatype xsd:date;
-  shacl-play:shortname "date_document" .
-
-ta:Work-TA-ANN-AmendmentBudgetEuDraft_identifierYear owl:versionInfo "2.3.0";
-  sh:path epvoc:identifierYear;
-  sh:name "identifier year"@en;
-  sh:minCount "1"^^xsd:integer;
-  sh:maxCount "1"^^xsd:integer;
-  sh:nodeKind sh:Literal;
-  sh:datatype xsd:string;
-  sh:pattern "[0-9]{4}";
-  shacl-play:shortname "identifierYear" .
-
-ta:Work-TA-ANN-AmendmentBudgetEuDraft_title owl:versionInfo "2.1.0";
-  sh:path dcterms:title;
-  sh:name "title"@en;
-  sh:minCount "1"^^xsd:integer;
-  sh:nodeKind sh:Literal;
-  sh:datatype rdf:langString;
-  shacl-play:shortname "title_dcterms" .
-
-ta:Work-TA-ANN-AmendmentBudgetEuDraft_numbering owl:versionInfo "2.3.0";
-  sh:path epvoc:numbering;
-  sh:name "numbering"@en;
-  sh:minCount "1"^^xsd:integer;
-  sh:maxCount "1"^^xsd:integer;
-  sh:nodeKind sh:Literal;
-  sh:datatype xsd:integer;
-  shacl-play:shortname "numbering" .
-
-ta:Work-TA-ANN-AmendmentBudgetEuDraft_number owl:versionInfo "2.3.0";
-  sh:path eli:number;
-  sh:name "number"@en;
-  sh:minCount "1"^^xsd:integer;
-  sh:maxCount "1"^^xsd:integer;
-  sh:nodeKind sh:Literal;
-  sh:datatype xsd:string .
-
-ta:Work-TA-ANN-AmendmentBudgetEuDraft_parliamentary_term owl:versionInfo "2.1.0";
-  sh:path eli-dl:parliamentary_term;
-  sh:name "parliamentary term"@en;
-  sh:minCount "1"^^xsd:integer;
-  sh:maxCount "1"^^xsd:integer;
-  sh:nodeKind sh:IRI;
-  sh:pattern "^https://data.europarl.europa.eu/org/ep-[0-9].*$";
-  shacl-play:shortname "parliamentary_term" .
-
-ta:Work-TA-ANN-AmendmentBudgetEuDraft_publisher owl:versionInfo "2.5.0";
-  sh:path dcterms:publisher;
-  sh:name "publisher"@en;
-  sh:minCount "1"^^xsd:integer;
-  sh:maxCount "1"^^xsd:integer;
-  sh:nodeKind sh:IRI;
-  sh:node shacl-ep:Organization-Node;
-  shacl-play:shortname "publisher";
-  sh:in _:74bce3cf5b0248d0815942ea94fd0f411052 .
-
-ta:Work-TA-ANN-AmendmentBudgetEuDraft_creator owl:versionInfo "2.5.0";
-  sh:path dcterms:creator;
-  sh:name "creator"@en;
-  sh:minCount "0"^^xsd:integer;
-  sh:maxCount "1"^^xsd:integer;
-  sh:nodeKind sh:IRI;
-  sh:node shacl-ep:Organization-Node;
-  shacl-play:shortname "creator";
-  sh:in _:74bce3cf5b0248d0815942ea94fd0f411053 .
-
-ta:Work-TA-ANN-AmendmentBudgetEuDraft_is_realized_by owl:versionInfo "2.1.0";
-  sh:path eli:is_realized_by;
-  sh:name "is realized by"@en;
-  sh:nodeKind sh:IRI;
-  sh:node ta:Expression;
-  shacl-play:shortname "is_realized_by" .
-
-ta:Work-TA-ANN-AmendmentBudgetEuDraft_inversePath_created_a_realization_of owl:versionInfo
-    "2.5.0";
-  sh:path _:74bce3cf5b0248d0815942ea94fd0f411037;
-  sh:name "inverse created a realization of"@en;
-  sh:nodeKind sh:IRI;
-  sh:or _:74bce3cf5b0248d0815942ea94fd0f411040;
-  shacl-play:shortname "inverse_created_a_realization_of" .
-
-_:74bce3cf5b0248d0815942ea94fd0f411037 sh:inversePath eli-dl:created_a_realization_of .
-
-_:74bce3cf5b0248d0815942ea94fd0f411038 sh:node shacl-ep:Activity-PVCRE-ITM-L1-Node .
-
-_:74bce3cf5b0248d0815942ea94fd0f411039 sh:node <http://www.w3.org/ns/shacl#node%20shacl-ep:Activity-PVCRE-ITM-L2-Node> .
-
-_:74bce3cf5b0248d0815942ea94fd0f411040 a rdf:List;
-  rdf:first _:74bce3cf5b0248d0815942ea94fd0f411038;
-  rdf:rest _:74bce3cf5b0248d0815942ea94fd0f411041 .
-
-_:74bce3cf5b0248d0815942ea94fd0f411041 rdf:first _:74bce3cf5b0248d0815942ea94fd0f411039;
-  rdf:rest rdf:nil .
-
-ta:Work-TA-COR_type owl:versionInfo "1.0";
-  sh:path rdf:type;
-  sh:name "type"@en;
-  sh:minCount "1"^^xsd:integer;
-  sh:maxCount "1"^^xsd:integer;
-  shacl-play:shortname "type";
-  sh:in _:74bce3cf5b0248d0815942ea94fd0f411054 .
-
-ta:Work-TA-COR_identifier owl:versionInfo "1.0";
-  sh:path dcterms:identifier;
-  sh:name "identifier"@en;
-  sh:minCount "1"^^xsd:integer;
-  sh:maxCount "1"^^xsd:integer;
-  sh:nodeKind sh:Literal;
-  sh:datatype xsd:string;
-  shacl-play:shortname "identifier" .
-
-ta:Work-TA-COR_work_type owl:versionInfo "2.1.0";
-  sh:path eli:work_type;
-  sh:name "work type"@en;
-  skos:example "https://data.europarl.europa.eu/def/ep-document-types/CORRIGENDUM";
-  sh:minCount "1"^^xsd:integer;
-  sh:maxCount "1"^^xsd:integer;
-  sh:nodeKind sh:IRI;
-  shacl-play:shortname "work_type";
-  sh:in _:74bce3cf5b0248d0815942ea94fd0f411055 .
-
-ta:Work-TA-COR_date_document owl:versionInfo "1.1";
-  sh:path eli:date_document;
-  sh:name "date document"@en;
-  sh:minCount "1"^^xsd:integer;
-  sh:maxCount "1"^^xsd:integer;
-  sh:nodeKind sh:Literal;
-  sh:datatype xsd:date;
-  shacl-play:shortname "date_document" .
-
-ta:Work-TA-COR_identifierYear owl:versionInfo "2.3.0";
-  sh:path epvoc:identifierYear;
-  sh:name "identifier year"@en;
-  sh:minCount "1"^^xsd:integer;
-  sh:maxCount "1"^^xsd:integer;
-  sh:nodeKind sh:Literal;
-  sh:datatype xsd:string;
-  shacl-play:shortname "identifierYear" .
-
-ta:Work-TA-COR_title owl:versionInfo "1.0";
-  sh:path dcterms:title;
-  sh:name "title"@en;
-  sh:minCount "1"^^xsd:integer;
-  sh:nodeKind sh:Literal;
-  sh:datatype rdf:langString;
-  shacl-play:shortname "title_dcterms" .
-
-ta:Work-TA-COR_numbering owl:versionInfo "2.3.0";
-  sh:path epvoc:numbering;
-  sh:name "numbering"@en;
-  sh:minCount "1"^^xsd:integer;
-  sh:maxCount "1"^^xsd:integer;
-  sh:nodeKind sh:Literal;
-  sh:datatype xsd:integer;
-  shacl-play:shortname "numbering" .
-
-ta:Work-TA-COR_number owl:versionInfo "2.3.0";
-  sh:path eli:number;
-  sh:name "number"@en;
-  sh:minCount "1"^^xsd:integer;
-  sh:maxCount "1"^^xsd:integer;
-  sh:nodeKind sh:Literal;
-  sh:datatype xsd:string .
-
-ta:Work-TA-COR_parliamentary_term owl:versionInfo "2.3.0";
-  sh:path eli-dl:parliamentary_term;
-  sh:name "parliamentary term"@en;
-  skos:example "https://data.europarl.europa.eu/org/ep-9";
-  sh:minCount "1"^^xsd:integer;
-  sh:maxCount "1"^^xsd:integer;
-  sh:nodeKind sh:IRI;
-  sh:pattern "^https://data.europarl.europa.eu/org/ep-[0-9].*$";
-  shacl-play:shortname "parliamentary_term" .
-
-ta:Work-TA-COR_publisher owl:versionInfo "2.5.0";
-  sh:path dcterms:publisher;
-  sh:name "publisher"@en;
-  skos:example "https://data.europarl.europa.eu/org/EU_PARLIAMENT";
-  sh:minCount "1"^^xsd:integer;
-  sh:maxCount "1"^^xsd:integer;
-  sh:nodeKind sh:IRI;
-  sh:node shacl-ep:Organization-Node;
-  shacl-play:shortname "publisher";
-  sh:in _:74bce3cf5b0248d0815942ea94fd0f411056 .
-
-ta:Work-TA-COR_creator owl:versionInfo "3.1.1";
-  sh:path dcterms:creator;
-  sh:name "creator"@en;
-  skos:example "https://data.europarl.europa.eu/org/EU_PARLIAMENT";
-  sh:minCount "0"^^xsd:integer;
-  sh:maxCount "1"^^xsd:integer;
-  sh:nodeKind sh:IRI;
-  sh:node shacl-ep:Organization-Node;
-  shacl-play:shortname "creator";
-  sh:in _:74bce3cf5b0248d0815942ea94fd0f411057 .
-
-ta:Work-TA-COR_is_realized_by owl:versionInfo "1.0";
-  sh:path eli:is_realized_by;
-  sh:name "is realized by"@en;
-  sh:nodeKind sh:IRI;
-  sh:node ta:Expression;
-  shacl-play:shortname "is_realized_by" .
-
-ta:Work-TA-COR_corrects owl:versionInfo "2.5.0";
-  sh:path eli:corrects;
-  sh:name "corrects"@en;
-  sh:maxCount "1"^^xsd:integer;
-  sh:nodeKind sh:IRI;
-  sh:node shacl-ep:Work-TA-Node;
-  shacl-play:shortname "corrects" .
-
-ta:Work-TA-COR_refers_to owl:versionInfo "2.5.0";
-  sh:path eli:refers_to;
-  sh:name "refers to"@en;
-  sh:minCount "1"^^xsd:integer;
-  sh:maxCount "1"^^xsd:integer;
-  sh:nodeKind sh:IRI;
-  sh:node shacl-ep:Work-TA-Node;
-  shacl-play:shortname "refers_to" .
-
-ta:Expression_type owl:versionInfo "1.0";
-  sh:path rdf:type;
-  sh:name "type"@en;
-  sh:minCount "1"^^xsd:integer;
-  sh:maxCount "1"^^xsd:integer;
-  sh:nodeKind sh:IRI;
-  shacl-play:shortname "type";
-  sh:in _:74bce3cf5b0248d0815942ea94fd0f411058 .
-
-ta:Expression_title owl:versionInfo "1.0";
-  sh:path eli:title;
-  sh:name "title"@en;
-  sh:minCount "1"^^xsd:integer;
-  sh:nodeKind sh:Literal;
-  sh:datatype rdf:langString;
-  shacl-play:shortname "title" .
-
-ta:Expression_title_alternative owl:versionInfo "1.0";
-  sh:path eli:title_alternative;
-  sh:name "alternative title"@en;
-  sh:nodeKind sh:Literal;
-  sh:datatype rdf:langString;
-  shacl-play:shortname "title_alternative" .
-
-ta:Expression_is_embodied_by owl:versionInfo "1.0";
-  sh:path eli:is_embodied_by;
-  sh:name "is embodied by"@en;
-  sh:nodeKind sh:IRI;
-  sh:node ta:Manifestation;
-  shacl-play:shortname "is_embodied_by" .
-
-ta:Expression_language owl:versionInfo "2.3.0";
-  sh:path eli:language;
-  sh:name "language"@en;
-  skos:example "http://publications.europa.eu/resource/authority/language/ENG";
-  sh:minCount "1"^^xsd:integer;
-  sh:maxCount "1"^^xsd:integer;
-  sh:nodeKind sh:IRI;
-  sh:node shacl-ep:LinguisticSystem-Node;
-  sh:pattern "http://publications.europa.eu/resource/authority/language/.*$";
-  shacl-play:shortname "language" .
-
-ta:Manifestation_type owl:versionInfo "1.0";
-  sh:path rdf:type;
-  sh:name "type"@en;
-  sh:minCount "1"^^xsd:integer;
-  sh:maxCount "1"^^xsd:integer;
-  sh:nodeKind sh:IRI;
-  shacl-play:shortname "type";
-  sh:in _:74bce3cf5b0248d0815942ea94fd0f411059 .
-
-ta:Manifestation_issued owl:versionInfo "1.0";
-  sh:path dcterms:issued;
-  sh:name "issued"@en;
-  sh:minCount "1"^^xsd:integer;
-  sh:maxCount "1"^^xsd:integer;
-  sh:nodeKind sh:Literal;
-  sh:datatype xsd:dateTime;
-  shacl-play:shortname "issued" .
-
-ta:Manifestation_is_exemplified_by owl:versionInfo "2.3.0";
-  sh:path eli:is_exemplified_by;
-  sh:name "is exemplified by"@en;
-  sh:minCount "1"^^xsd:integer;
-  sh:maxCount "1"^^xsd:integer;
-  sh:nodeKind sh:IRI;
-  sh:pattern "^https://data.europarl.europa.eu/distribution/.*$";
-  shacl-play:shortname "is_exemplified_by" .
-
-ta:Manifestation_byteSize owl:versionInfo "2.3.0";
-  sh:path epvoc:byteSize;
-  sh:name "byte size"@en;
-  sh:minCount "1"^^xsd:integer;
-  sh:maxCount "1"^^xsd:integer;
-  sh:nodeKind sh:Literal;
-  sh:datatype xsd:long;
-  shacl-play:shortname "byteSize" .
-
-ta:Manifestation_format owl:versionInfo "2.5.0";
-  sh:path dcterms:format;
-  sh:name "format"@en;
-  sh:description "Remark: XML format is expected only for TEXT_ADOPTED, not CORRIGENDUM."@en;
-  skos:example "http://publications.europa.eu/resource/authority/file-type/PDF";
-  sh:minCount "1"^^xsd:integer;
-  sh:maxCount "1"^^xsd:integer;
-  sh:nodeKind sh:IRI;
-  sh:node shacl-ep:MediaTypeOrExtent-Node;
-  shacl-play:shortname "dcterms_format";
-  sh:in _:74bce3cf5b0248d0815942ea94fd0f411060 .
-
-ta:Manifestation_media_type owl:versionInfo "2.5.0";
-  sh:path eli:media_type;
-  sh:name "media type"@en;
-  skos:example "https://www.iana.org/assignments/media-types/application/pdf";
-  sh:minCount "1"^^xsd:integer;
-  sh:maxCount "1"^^xsd:integer;
-  sh:nodeKind sh:IRI;
-  shacl-play:shortname "media_type";
-  sh:in _:74bce3cf5b0248d0815942ea94fd0f411064 .
-
-_:74bce3cf5b0248d0815942ea94fd0f411042 a rdf:List;
-  rdf:first eli:Work;
-  rdf:rest rdf:nil .
-
-_:74bce3cf5b0248d0815942ea94fd0f411043 a rdf:List;
-  rdf:first ep-document-types:TEXT_ADOPTED;
-  rdf:rest rdf:nil .
-
-_:74bce3cf5b0248d0815942ea94fd0f411044 a rdf:List;
-  rdf:first ep-org:EU_PARLIAMENT;
-  rdf:rest rdf:nil .
-
-_:74bce3cf5b0248d0815942ea94fd0f411045 a rdf:List;
-  rdf:first ep-org:EU_PARLIAMENT;
-  rdf:rest rdf:nil .
-
-_:74bce3cf5b0248d0815942ea94fd0f411046 a rdf:List;
-  rdf:first eli:Work;
-  rdf:rest rdf:nil .
-
-_:74bce3cf5b0248d0815942ea94fd0f411047 a rdf:List;
-  rdf:first ep-document-types:BUDGET_EP_DRAFT;
-  rdf:rest rdf:nil .
-
-_:74bce3cf5b0248d0815942ea94fd0f411048 a rdf:List;
-  rdf:first ep-org:EU_PARLIAMENT;
-  rdf:rest rdf:nil .
-
-_:74bce3cf5b0248d0815942ea94fd0f411049 a rdf:List;
-  rdf:first ep-org:EU_PARLIAMENT;
-  rdf:rest rdf:nil .
-
-_:74bce3cf5b0248d0815942ea94fd0f411050 a rdf:List;
-  rdf:first eli:Work;
-  rdf:rest rdf:nil .
-
-_:74bce3cf5b0248d0815942ea94fd0f411051 a rdf:List;
-  rdf:first ep-document-types:AMENDMENT_BUDGET_EU_DRAFT;
-  rdf:rest rdf:nil .
-
-_:74bce3cf5b0248d0815942ea94fd0f411052 a rdf:List;
-  rdf:first ep-org:EU_PARLIAMENT;
-  rdf:rest rdf:nil .
-
-_:74bce3cf5b0248d0815942ea94fd0f411053 a rdf:List;
-  rdf:first ep-org:EU_PARLIAMENT;
-  rdf:rest rdf:nil .
-
-_:74bce3cf5b0248d0815942ea94fd0f411054 a rdf:List;
-  rdf:first eli:Work;
-  rdf:rest rdf:nil .
-
-_:74bce3cf5b0248d0815942ea94fd0f411055 a rdf:List;
-  rdf:first ep-document-types:CORRIGENDUM;
-  rdf:rest rdf:nil .
-
-_:74bce3cf5b0248d0815942ea94fd0f411056 a rdf:List;
-  rdf:first ep-org:EU_PARLIAMENT;
-  rdf:rest rdf:nil .
-
-_:74bce3cf5b0248d0815942ea94fd0f411057 a rdf:List;
-  rdf:first ep-org:EU_PARLIAMENT;
-  rdf:rest rdf:nil .
-
-_:74bce3cf5b0248d0815942ea94fd0f411058 a rdf:List;
-  rdf:first eli:Expression;
-  rdf:rest rdf:nil .
-
-_:74bce3cf5b0248d0815942ea94fd0f411059 a rdf:List;
-  rdf:first eli:Manifestation;
-  rdf:rest rdf:nil .
-
-_:74bce3cf5b0248d0815942ea94fd0f411060 a rdf:List;
-  rdf:first file-type:PDF;
-  rdf:rest _:74bce3cf5b0248d0815942ea94fd0f411061 .
-
-_:74bce3cf5b0248d0815942ea94fd0f411061 rdf:first file-type:XML;
-  rdf:rest _:74bce3cf5b0248d0815942ea94fd0f411062 .
-
-_:74bce3cf5b0248d0815942ea94fd0f411062 rdf:first file-type:DOCX;
-  rdf:rest _:74bce3cf5b0248d0815942ea94fd0f411063 .
-
-_:74bce3cf5b0248d0815942ea94fd0f411063 rdf:first file-type:DOC;
-  rdf:rest rdf:nil .
-
-_:74bce3cf5b0248d0815942ea94fd0f411064 a rdf:List;
-  rdf:first iana:pdf;
-  rdf:rest _:74bce3cf5b0248d0815942ea94fd0f411065 .
-
-_:74bce3cf5b0248d0815942ea94fd0f411065 rdf:first iana:msword;
-  rdf:rest _:74bce3cf5b0248d0815942ea94fd0f411066 .
-
-_:74bce3cf5b0248d0815942ea94fd0f411066 rdf:first iana:vnd.openxmlformats-officedocument.wordprocessingml.document;
-  rdf:rest _:74bce3cf5b0248d0815942ea94fd0f411067 .
-
-_:74bce3cf5b0248d0815942ea94fd0f411067 rdf:first iana:xml;
-  rdf:rest rdf:nil .
+@prefix adms:                 <http://www.w3.org/ns/adms#> .
+@prefix api:                  <https://data.europarl.europa.eu/def/api#> .
+@prefix dc:                   <http://purl.org/dc/elements/1.1/> .
+@prefix dcat:                 <http://www.w3.org/ns/dcat#> .
+@prefix dcterms:              <http://purl.org/dc/terms/> .
+@prefix descriptors:          <https://data.europarl.europa.eu/def/descriptors#> .
+@prefix doap:                 <http://usefulinc.com/ns/doap#> .
+@prefix eli:                  <http://data.europa.eu/eli/ontology#> .
+@prefix eli-dl:               <http://data.europa.eu/eli/eli-draft-legislation-ontology#> .
+@prefix eli-ep:               <https://data.europarl.europa.eu/def/eli-ep#> .
+@prefix ep-activities:        <https://data.europarl.europa.eu/def/ep-activities/> .
+@prefix ep-decision-methods:  <https://data.europarl.europa.eu/def/ep-decision-methods/> .
+@prefix ep-doc:               <https://data.europarl.europa.eu/eli/dl/doc/> .
+@prefix ep-document-types:    <https://data.europarl.europa.eu/def/ep-document-types/> .
+@prefix ep-entities:          <https://data.europarl.europa.eu/def/ep-entities/> .
+@prefix ep-event:             <https://data.europarl.europa.eu/eli/dl/event/> .
+@prefix ep-org:               <https://data.europarl.europa.eu/org/> .
+@prefix ep-person:            <https://data.europarl.europa.eu/person/> .
+@prefix ep-proc:              <https://data.europarl.europa.eu/eli/dl/proc/> .
+@prefix ep-procedure-types:   <https://data.europarl.europa.eu/def/ep-procedure-types/> .
+@prefix ep-roles:             <https://data.europarl.europa.eu/def/ep-roles/> .
+@prefix ep-statuses:          <https://data.europarl.europa.eu/def/ep-statuses/> .
+@prefix epvoc:                <https://data.europarl.europa.eu/def/epvoc#> .
+@prefix euvoc:                <http://publications.europa.eu/ontology/euvoc#> .
+@prefix file-status:          <http://publications.europa.eu/resource/authority/file-status/> .
+@prefix file-type:            <http://publications.europa.eu/resource/authority/file-type/> .
+@prefix foaf:                 <http://xmlns.com/foaf/0.1/> .
+@prefix iana:                 <https://www.iana.org/assignments/media-types/application/> .
+@prefix language:             <http://publications.europa.eu/resource/authority/language/> .
+@prefix locn:                 <http://www.w3.org/ns/locn#> .
+@prefix org:                  <http://www.w3.org/ns/org#> .
+@prefix owl:                  <http://www.w3.org/2002/07/owl#> .
+@prefix person:               <http://www.w3.org/ns/person#> .
+@prefix place:                <http://publications.europa.eu/resource/authority/place/> .
+@prefix proc-ta:              <https://data.europarl.europa.eu/def/proc-ta#> .
+@prefix procedure-phase:      <http://publications.europa.eu/resource/authority/procedure-phase/> .
+@prefix prov:                 <http://www.w3.org/ns/prov#> .
+@prefix pv-corrigendum:       <https://data.europarl.europa.eu/def/pv-corrigendum#> .
+@prefix pv-mtg:               <https://data.europarl.europa.eu/def/pv-mtg#> .
+@prefix qb:                   <http://purl.org/linked-data/cube#> .
+@prefix rdf:                  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:                 <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema:               <http://schema.org/> .
+@prefix sda-core:             <https://data.europarl.europa.eu/def/sda-core#> .
+@prefix sh:                   <http://www.w3.org/ns/shacl#> .
+@prefix shacl-ep:             <https://data.europarl.europa.eu/def/shacl-ep#> .
+@prefix shacl-play:           <https://shacl-play.sparna.fr/ontology#> .
+@prefix shui:                 <http://www.w3.org/ns/shacl-ui#> .
+@prefix site:                 <http://publications.europa.eu/resource/authority/site/> .
+@prefix skos:                 <http://www.w3.org/2004/02/skos/core#> .
+@prefix skosthes:             <http://purl.org/iso25964/skos-thes#> .
+@prefix skosxl:               <http://www.w3.org/2008/05/skos-xl#> .
+@prefix subdivision:          <http://publications.europa.eu/resource/authority/subdivision/> .
+@prefix ta:                   <https://data.europarl.europa.eu/def/adopted-texts#> .
+@prefix ta-ann-ameubudg-core: <https://data.europarl.europa.eu/def/ta-ann-ameubudg-core#> .
+@prefix ta-ann-epbudg-core:   <https://data.europarl.europa.eu/def/ta-ann-epbudg-core#> .
+@prefix ta-ann-format:        <https://data.europarl.europa.eu/def/ta-ann-format#> .
+@prefix ta-ann-lg:            <https://data.europarl.europa.eu/def/ta-ann-lg#> .
+@prefix ta-cor-core:          <https://data.europarl.europa.eu/def/ta-cor-core#> .
+@prefix ta-cor-format:        <https://data.europarl.europa.eu/def/ta-cor-format#> .
+@prefix ta-cor-lg:            <https://data.europarl.europa.eu/def/ta-cor-lg#> .
+@prefix ta-core:              <https://data.europarl.europa.eu/def/ta-core#> .
+@prefix ta-format:            <https://data.europarl.europa.eu/def/ta-format#> .
+@prefix ta-lg:                <https://data.europarl.europa.eu/def/ta-lg#> .
+@prefix ta-proc:              <https://data.europarl.europa.eu/def/ta-proc#> .
+@prefix tc-core:              <https://data.europarl.europa.eu/def/tc-core#> .
+@prefix tc-format:            <https://data.europarl.europa.eu/def/tc-format#> .
+@prefix tc-lg:                <https://data.europarl.europa.eu/def/tc-lg#> .
+@prefix vann:                 <http://purl.org/vocab/vann/> .
+@prefix vcard:                <http://www.w3.org/2006/vcard/ns#> .
+@prefix xls2rdf:              <https://xls2rdf.sparna.fr/vocabulary#> .
+@prefix xsd:                  <http://www.w3.org/2001/XMLSchema#> .
+
+ta:Work-TA_identifier
+        owl:versionInfo    "3.0.0" ;
+        skos:example       "TA-9-2022-0269" ;
+        sh:datatype        xsd:string ;
+        sh:maxCount        1 ;
+        sh:minCount        1 ;
+        sh:name            "identifier"@en ;
+        sh:node            shacl-ep:identifier-Work-TA-Node ;
+        sh:nodeKind        sh:Literal ;
+        sh:path            dcterms:identifier ;
+        shui:propertyRole  shui:IDRole ;
+        epvoc:variant      ta-core:Work-TA_identifier .
+
+ta:Work-TC  rdf:type          sh:NodeShape ;
+        rdfs:comment          "This node shape represents a subset of eli:Work"@en ;
+        rdfs:label            "Consolidated Text"@en ;
+        owl:versionInfo       "3.0.0" ;
+        skos:example          "https://data.europarl.europa.eu/eli/dl/doc/TC1-COD-2010-0362" ;
+        sh:closed             true ;
+        sh:ignoredProperties  ( rdf:type ) ;
+        sh:minCount           0 ;
+        sh:node               shacl-ep:Work-TC-Node ;
+        sh:nodeKind           sh:IRI ;
+        sh:order              4 ;
+        sh:property           ta:Work-TC_date_document , ta:Work-TC_type , ta:Work-TC_identifierYear , ta:Work-TC_is_derivative_of , ta:Work-TC_parliamentary_term , ta:Work-TC_notation_publicRegister , ta:Work-TC_publisher , ta:Work-TC_identifier , ta:Work-TC_epNumber , ta:Work-TC_isAboutDirectoryCode , ta:Work-TC_work_type , ta:Work-TC_is_realized_by , ta:Work-TC_relatedToProcess , ta:Work-TC_label , ta:Work-TC_title , ta:Work-TC_is_about , ta:Work-TC_isAboutSubjectMatter ;
+        sh:sparql             shacl-ep:Constraint-doc-URI-identifier ;
+        sh:target             ta:Work-TC-target ;
+        shacl-play:isRootOf   ta: .
+
+shacl-ep:Constraint-URI-Expression-Work
+        rdf:type             sh:SPARQLConstraint ;
+        dcterms:description  "The Expression URI must start with the URI of the Work referencing this entity with eli:is_realized_by"@en .
+
+ta:Work-TA-ANN-AmendmentBudgetEuDraft_is_realized_by
+        owl:versionInfo  "3.0.0" ;
+        sh:minCount      0 ;
+        sh:name          "is realized by"@en ;
+        sh:node          ta:Expression ;
+        sh:nodeKind      sh:IRI ;
+        sh:path          eli:is_realized_by ;
+        epvoc:variant    ta-ann-lg:Work-TA-ANN_is_realized_by .
+
+shacl-ep:Constraint-URI-Manifestation-Expression
+        rdf:type             sh:SPARQLConstraint ;
+        dcterms:description  "The Manifestation URI must start with the URI of the Expression referencing this entity with eli:is_embodied_by"@en .
+
+ta:Expression_title_alternative
+        owl:versionInfo  "3.0.0" ;
+        sh:datatype      rdf:langString ;
+        sh:maxCount      1 ;
+        sh:minCount      0 ;
+        sh:name          "alternative title"@en ;
+        sh:nodeKind      sh:Literal ;
+        sh:path          eli:title_alternative ;
+        epvoc:variant    tc-lg:Expression_title_alternative , ta-lg:Expression_title_alternative .
+
+ta:Work-TC_date_document
+        owl:versionInfo  "3.0.0" ;
+        sh:datatype      xsd:date ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "date document"@en ;
+        sh:node          shacl-ep:dateEP-Node ;
+        sh:nodeKind      sh:Literal ;
+        sh:path          eli:date_document ;
+        epvoc:variant    tc-core:Work-TC_date_document .
+
+ta:Work-TA-ANN-BudgetEpDraft_label
+        owl:versionInfo  "3.0.0" ;
+        sh:datatype      xsd:string ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "label"@en ;
+        sh:node          shacl-ep:label-Work-TA-ANN-Node ;
+        sh:nodeKind      sh:Literal ;
+        sh:path          rdfs:label ;
+        epvoc:variant    ta-ann-epbudg-core:Work-TA-ANN-BudgetEpDraft_label .
+
+ta:Work-TA-COR_parliamentary_term
+        owl:versionInfo  "2.3.0" ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "parliamentary term"@en ;
+        sh:node          shacl-ep:ParliamentaryTerm-Node ;
+        sh:nodeKind      sh:IRI ;
+        sh:path          eli-dl:parliamentary_term ;
+        epvoc:variant    ta-cor-core:Work-TA-COR_parliamentary_term .
+
+ta:Work-TA-COR_publisher
+        owl:versionInfo  "3.0.0" ;
+        sh:in            [ rdf:type   rdf:List ;
+                           rdf:first  ep-org:EU_PARLIAMENT ;
+                           rdf:rest   ()
+                         ] ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "publisher"@en ;
+        sh:node          shacl-ep:Organization-Node ;
+        sh:nodeKind      sh:IRI ;
+        sh:path          dcterms:publisher ;
+        epvoc:variant    ta-cor-core:Work-TA-COR_publisher .
+
+ta:Work-TA-ANN-BudgetEpDraft_publisher
+        owl:versionInfo  "2.5.0" ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "publisher"@en ;
+        sh:node          shacl-ep:Organization-Node ;
+        sh:nodeKind      sh:IRI ;
+        sh:path          dcterms:publisher ;
+        epvoc:variant    ta-ann-epbudg-core:Work-TA-ANN-BudgetEpDraft_publisher .
+
+ta:Work-TC_parliamentary_term
+        owl:versionInfo  "3.0.0" ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "parliamentary term"@en ;
+        sh:node          shacl-ep:ParliamentaryTerm-Node ;
+        sh:nodeKind      sh:IRI ;
+        sh:path          eli-dl:parliamentary_term ;
+        epvoc:variant    tc-core:Work-TC_parliamentary_term .
+
+ta:Expression_type  owl:versionInfo  "3.0.0" ;
+        sh:in            [ rdf:type   rdf:List ;
+                           rdf:first  eli:Expression ;
+                           rdf:rest   ()
+                         ] ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "type"@en ;
+        sh:nodeKind      sh:IRI ;
+        sh:path          rdf:type ;
+        epvoc:variant    ta-lg:Expression_type , tc-lg:Expression_type , ta-ann-lg:Expression_type , ta-cor-lg:Expression_type .
+
+ta:Work-TA_parliamentary_term
+        owl:versionInfo  "1.1" ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "parliamentary term"@en ;
+        sh:node          shacl-ep:ParliamentaryTerm-Node ;
+        sh:nodeKind      sh:IRI ;
+        sh:path          eli-dl:parliamentary_term ;
+        epvoc:variant    ta-core:Work-TA_parliamentary_term .
+
+ta:Work-TA-COR_numbering
+        owl:versionInfo  "2.3.0" ;
+        sh:datatype      xsd:integer ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "numbering"@en ;
+        sh:node          shacl-ep:numbering-Node ;
+        sh:nodeKind      sh:Literal ;
+        sh:path          epvoc:numbering ;
+        epvoc:variant    ta-cor-core:Work-TA-COR_numbering .
+
+ta:Work-TA-ANN-BudgetEpDraft_numbering
+        owl:versionInfo  "2.3.0" ;
+        sh:datatype      xsd:integer ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "numbering"@en ;
+        sh:node          shacl-ep:numbering-Node ;
+        sh:nodeKind      sh:Literal ;
+        sh:path          epvoc:numbering ;
+        epvoc:variant    ta-ann-epbudg-core:Work-TA-ANN-BudgetEpDraft_numbering .
+
+ta:Work-TA-target  sh:select  "PREFIX eli: <http://data.europa.eu/eli/ontology#>\nPREFIX dcterms: <http://purl.org/dc/terms/>\nSELECT ?this\nWHERE {\n ?this eli:work_type <https://data.europarl.europa.eu/def/ep-document-types/TEXT_ADOPTED>.\n ?this dcterms:publisher ?o .\n}" .
+
+ta:Work-TA-COR_work_type
+        owl:versionInfo  "3.0.0" ;
+        sh:in            [ rdf:type   rdf:List ;
+                           rdf:first  ep-document-types:CORRIGENDUM ;
+                           rdf:rest   ()
+                         ] ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "work type"@en ;
+        sh:node          shacl-ep:WorkType-Node ;
+        sh:nodeKind      sh:IRI ;
+        sh:path          eli:work_type ;
+        epvoc:variant    ta-cor-core:Work-TA-COR_work_type .
+
+ta:Work-TA_inversePath_created_a_realization_of
+        owl:versionInfo  "3.0.0" ;
+        sh:minCount      0 ;
+        sh:name          "inverse created a realization of"@en ;
+        sh:nodeKind      sh:IRI ;
+        sh:or            [ rdf:type   rdf:List ;
+                           rdf:first  [ sh:node  shacl-ep:Activity-PVCRE-ITM-L1-Node ] ;
+                           rdf:rest   ( [ sh:node  shacl-ep:Activity-PVCRE-ITM-L2-Node ]
+                                      )
+                         ] ;
+        sh:path          [ sh:inversePath  eli-dl:created_a_realization_of ] ;
+        epvoc:variant    proc-ta:ProcessProc_created_a_realization_of , ta-proc:ProcessProc_created_a_realization_of .
+
+ta:Work-TA-ANN-BudgetEpDraft_work_type
+        owl:versionInfo  "3.0.0" ;
+        sh:in            [ rdf:type   rdf:List ;
+                           rdf:first  ep-document-types:BUDGET_EP_DRAFT ;
+                           rdf:rest   ()
+                         ] ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "work type"@en ;
+        sh:node          shacl-ep:WorkType-Node ;
+        sh:nodeKind      sh:IRI ;
+        sh:path          eli:work_type ;
+        epvoc:variant    ta-ann-epbudg-core:Work-TA-ANN-BudgetEpDraft_work_type .
+
+ta:Work-TA_relatedToProcess
+        owl:versionInfo  "3.0.0" ;
+        sh:minCount      1 ;
+        sh:name          "relatedToProcess"@en ;
+        sh:node          shacl-ep:Process-Node ;
+        sh:nodeKind      sh:IRI ;
+        sh:path          epvoc:relatedToProcess ;
+        epvoc:variant    ta-proc:Work-TA_relatedToProcess .
+
+ta:Work-TA_publisher  owl:versionInfo  "3.0.0" ;
+        sh:in            [ rdf:type   rdf:List ;
+                           rdf:first  ep-org:EU_PARLIAMENT ;
+                           rdf:rest   ()
+                         ] ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "publisher"@en ;
+        sh:node          shacl-ep:Organization-Node ;
+        sh:nodeKind      sh:IRI ;
+        sh:path          dcterms:publisher ;
+        epvoc:variant    ta-core:Work-TA_publisher .
+
+ta:Work-TA_identifierYear
+        owl:versionInfo  "3.0.0" ;
+        sh:datatype      xsd:integer ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "identifier year"@en ;
+        sh:node          shacl-ep:yearEP-Node ;
+        sh:nodeKind      sh:Literal ;
+        sh:path          epvoc:identifierYear ;
+        epvoc:variant    ta-core:Work-TA_identifierYear .
+
+ta:Work-TA-ANN-BudgetEpDraft
+        rdf:type              sh:NodeShape ;
+        rdfs:comment          "This node shape represents a subset of eli:Work"@en ;
+        rdfs:label            "Budget EP draft"@en ;
+        owl:versionInfo       "3.0.0" ;
+        skos:example          "https://data.europarl.europa.eu/eli/dl/doc/TA-9-2022-04-07-ANN01" ;
+        sh:closed             true ;
+        sh:ignoredProperties  ( rdf:type ) ;
+        sh:minCount           0 ;
+        sh:node               shacl-ep:Work-TA-ANN-Node ;
+        sh:nodeKind           sh:IRI ;
+        sh:order              2 ;
+        sh:property           ta:Work-TA-ANN-BudgetEpDraft_identifierYear , ta:Work-TA-ANN-BudgetEpDraft_publisher , ta:Work-TA-ANN-BudgetEpDraft_identifier , ta:Work-TA-ANN-BudgetEpDraft_parliamentary_term , ta:Work-TA-ANN-BudgetEpDraft_is_realized_by , ta:Work-TA-ANN-BudgetEpDraft_is_annex_of , ta:Work-TA-ANN-BudgetEpDraft_number , ta:Work-TA-ANN-BudgetEpDraft_label , ta:Work-TA-ANN-BudgetEpDraft_numbering , ta:Work-TA-ANN-BudgetEpDraft_date_document , ta:Work-TA-ANN-BudgetEpDraft_title , ta:Work-TA-ANN-BudgetEpDraft_type , ta:Work-TA-ANN-BudgetEpDraft_work_type ;
+        sh:sparql             shacl-ep:Constraint-doc-URI-identifier ;
+        sh:target             ta:Work-TA-ANN-BudgetEpDraft-target ;
+        shacl-play:isRootOf   ta: .
+
+ta:Work-TA_work_type  owl:versionInfo  "3.0.0" ;
+        sh:in            [ rdf:type   rdf:List ;
+                           rdf:first  ep-document-types:TEXT_ADOPTED ;
+                           rdf:rest   ()
+                         ] ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "work type"@en ;
+        sh:node          shacl-ep:WorkType-Node ;
+        sh:nodeKind      sh:IRI ;
+        sh:path          eli:work_type ;
+        epvoc:variant    ta-core:Work-TA_work_type .
+
+ta:Work-TA-ANN-BudgetEpDraft_date_document
+        owl:versionInfo  "2.1.0" ;
+        sh:datatype      xsd:date ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "date document"@en ;
+        sh:node          shacl-ep:dateEP-Node ;
+        sh:nodeKind      sh:Literal ;
+        sh:path          eli:date_document ;
+        epvoc:variant    ta-ann-epbudg-core:Work-TA-ANN-BudgetEpDraft_date_document .
+
+shacl-ep:Constraint-doc-URI-identifier
+        rdf:type             sh:SPARQLConstraint ;
+        dcterms:description  "The local part of the URI must be identical to the content of dcterms:identifier"@en .
+
+ta:Work-TA-ANN-BudgetEpDraft_identifierYear
+        owl:versionInfo  "3.0.0" ;
+        sh:datatype      xsd:integer ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "identifier year"@en ;
+        sh:node          shacl-ep:yearEP-Node ;
+        sh:nodeKind      sh:Literal ;
+        sh:path          epvoc:identifierYear ;
+        epvoc:variant    ta-ann-epbudg-core:Work-TA-ANN-BudgetEpDraft_identifierYear .
+
+ta:Work-TA-ANN-AmendmentBudgetEuDraft_title
+        owl:versionInfo  "3.0.0" ;
+        sh:datatype      rdf:langString ;
+        sh:minCount      1 ;
+        sh:name          "title"@en ;
+        sh:nodeKind      sh:Literal ;
+        sh:path          dcterms:title ;
+        epvoc:variant    ta-ann-lg:Work-TA-ANN_title .
+
+ta:Work-TC_publisher  owl:versionInfo  "3.0.0" ;
+        sh:in            [ rdf:type   rdf:List ;
+                           rdf:first  ep-org:EU_PARLIAMENT ;
+                           rdf:rest   ()
+                         ] ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "publisher"@en ;
+        sh:node          shacl-ep:Organization-Node ;
+        sh:nodeKind      sh:IRI ;
+        sh:path          dcterms:publisher ;
+        epvoc:variant    tc-core:Work-TC_publisher .
+
+ta:Work-TA-COR  rdf:type      sh:NodeShape ;
+        rdfs:comment          "This node shape represents a subset of eli:Work"@en ;
+        rdfs:label            "Corrigendum to Adopted text"@en ;
+        owl:versionInfo       "3.0.0" ;
+        skos:example          "https://data.europarl.europa.eu/eli/dl/doc/TA-9-2021-0362-COR01" ;
+        sh:closed             true ;
+        sh:ignoredProperties  ( rdf:type ) ;
+        sh:minCount           0 ;
+        sh:node               shacl-ep:Work-TA-COR-Node ;
+        sh:nodeKind           sh:IRI ;
+        sh:order              5 ;
+        sh:property           ta:Work-TA-COR_inversePath_decided_on_a_realization_of , ta:Work-TA-COR_title , ta:Work-TA-COR_corrects , ta:Work-TA-COR_numbering , ta:Work-TA-COR_publisher , ta:Work-TA-COR_is_realized_by , ta:Work-TA-COR_notation_publicRegister , ta:Work-TA-COR_identifierYear , ta:Work-TA-COR_date_document , ta:Work-TA-COR_label , ta:Work-TA-COR_work_type , ta:Work-TA-COR_type , ta:Work-TA-COR_identifier , ta:Work-TA-COR_number , ta:Work-TA-COR_parliamentary_term ;
+        sh:sparql             shacl-ep:Constraint-doc-URI-identifier ;
+        sh:target             ta:Work-TA-COR-target ;
+        shacl-play:isRootOf   ta: .
+
+ta:Work-TA_inversePath_is_annex_of
+        owl:versionInfo  "2.5.0" ;
+        sh:minCount      0 ;
+        sh:name          "inverse is annex of"@en ;
+        sh:node          shacl-ep:Work-TA-ANN-BudgetEpDraft-Node ;
+        sh:nodeKind      sh:IRI ;
+        sh:path          [ sh:inversePath  eli:is_annex_of ] ;
+        epvoc:variant    ta-ann-epbudg-core:Work-TA-ANN-BudgetEpDraft_is_annex_of .
+
+ta:Work-TA_isAboutDirectoryCode
+        owl:versionInfo  "3.0.0" ;
+        sh:minCount      0 ;
+        sh:name          "is about directory code"@en ;
+        sh:node          shacl-ep:Concept-DirEuLegalAct-Node ;
+        sh:nodeKind      sh:IRI ;
+        sh:path          epvoc:isAboutDirectoryCode ;
+        epvoc:variant    descriptors:Work_isAboutDirectoryCode .
+
+ta:Work-TA-ANN-BudgetEpDraft_identifier
+        owl:versionInfo    "2.3.0" ;
+        sh:datatype        xsd:string ;
+        sh:maxCount        1 ;
+        sh:minCount        1 ;
+        sh:name            "identifier"@en ;
+        sh:node            shacl-ep:identifier-Work-TA-ANN-BudgetEpDraft-Node ;
+        sh:nodeKind        sh:Literal ;
+        sh:path            dcterms:identifier ;
+        shui:propertyRole  shui:IDRole ;
+        epvoc:variant      ta-ann-epbudg-core:Work-TA-ANN-BudgetEpDraft_identifier .
+
+ta:Work-TA-ANN-BudgetEpDraft_is_annex_of
+        owl:versionInfo  "2.5.0" ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "is annex of"@en ;
+        sh:node          shacl-ep:Work-TA-Node ;
+        sh:nodeKind      sh:IRI ;
+        sh:path          eli:is_annex_of ;
+        epvoc:variant    ta-ann-epbudg-core:Work-TA-ANN-BudgetEpDraft_is_annex_of .
+
+ta:Work-TA  rdf:type          sh:NodeShape ;
+        rdfs:comment          "This node shape represents a subset of eli:Work"@en ;
+        rdfs:label            "Adopted text"@en ;
+        owl:versionInfo       "3.0.0" ;
+        skos:example          "https://data.europarl.europa.eu/eli/dl/doc/TA-9-2021-0362" ;
+        sh:closed             true ;
+        sh:ignoredProperties  ( rdf:type ) ;
+        sh:minCount           0 ;
+        sh:node               shacl-ep:Work-TA-Node ;
+        sh:nodeKind           sh:IRI ;
+        sh:order              1 ;
+        sh:property           ta:Work-TA_title , ta:Work-TA_epNumber , ta:Work-TA_relatedToProcess , ta:Work-TA_work_type , ta:Work-TA_isAboutSubjectMatter , ta:Work-TA_type , ta:Work-TA_inversePath_decided_on_a_realization_of , ta:Work-TA_isAboutDirectoryCode , ta:Work-TA_publisher , ta:Work-TA_identifierYear , ta:Work-TA_label , ta:Work-TA_inversePath_answers_to , ta:Work-TA_inversePath_is_annex_of , ta:Work-TA_inversePath_created_a_realization_of , ta:Work-TA_parliamentary_term , ta:Work-TA_adopts , ta:Work-TA_identifier , ta:Work-TA_date_document , ta:Work-TA_inversePath_corrects , ta:Work-TA_is_realized_by , ta:Work-TA_is_about , ta:Work-TA_notation_publicRegister , ta:Work-TA_inversePath_refers_to ;
+        sh:sparql             shacl-ep:Constraint-doc-URI-identifier ;
+        sh:target             ta:Work-TA-target ;
+        shacl-play:isRootOf   ta: .
+
+ta:Work-TA-COR_date_document
+        owl:versionInfo  "1.1" ;
+        sh:datatype      xsd:date ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "date document"@en ;
+        sh:node          shacl-ep:dateEP-Node ;
+        sh:nodeKind      sh:Literal ;
+        sh:path          eli:date_document ;
+        epvoc:variant    ta-cor-core:Work-TA-COR_date_document .
+
+ta:Work-TC_work_type  owl:versionInfo  "3.0.0" ;
+        sh:in            [ rdf:type   rdf:List ;
+                           rdf:first  ep-document-types:CONSOLIDATED_TEXT ;
+                           rdf:rest   ()
+                         ] ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "work type"@en ;
+        sh:node          shacl-ep:WorkType-Node ;
+        sh:nodeKind      sh:IRI ;
+        sh:path          eli:work_type ;
+        epvoc:variant    tc-core:Work-TC_work_type .
+
+shacl-ep:Constraint-Manifestation_is_exemplified_by
+        rdf:type             sh:SPARQLConstraint ;
+        dcterms:description  "The value of eli:is_exemplified_by must start with the same identifier as the one of its subject Manifestation (the part immediately after \"/distribution/doc\" must be start with the part after the \"/eli/dl/doc/\" part of the Manifestation URI)"@en .
+
+ta:Work-TA_title  owl:versionInfo  "3.0.0" ;
+        sh:datatype        rdf:langString ;
+        sh:minCount        1 ;
+        sh:name            "title"@en ;
+        sh:nodeKind        sh:Literal ;
+        sh:path            dcterms:title ;
+        shui:propertyRole  shui:LabelRole ;
+        epvoc:variant      ta-lg:Work-TA_title .
+
+ta:Manifestation_media_type
+        owl:versionInfo  "2.4.0" ;
+        sh:in            [ rdf:type   rdf:List ;
+                           rdf:first  iana:msword ;
+                           rdf:rest   ( iana:vnd.openxmlformats-officedocument.wordprocessingml.document iana:xml iana:pdf )
+                         ] ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "media type"@en ;
+        sh:node          shacl-ep:MediaType-Node ;
+        sh:nodeKind      sh:IRI ;
+        sh:path          eli:media_type ;
+        epvoc:variant    ta-format:Manifestation_media_type , ta-cor-format:Manifestation_media_type , tc-format:Manifestation_media_type , ta-ann-format:Manifestation_media_type .
+
+ta:Work-TA-COR_type  owl:versionInfo  "3.0.0" ;
+        sh:in            [ rdf:type   rdf:List ;
+                           rdf:first  eli:Work ;
+                           rdf:rest   ()
+                         ] ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "type"@en ;
+        sh:path          rdf:type ;
+        epvoc:variant    ta-cor-core:Work-TA-COR_type .
+
+ta:Work-TA-ANN-AmendmentBudgetEuDraft_numbering
+        owl:versionInfo  "2.3.0" ;
+        sh:datatype      xsd:integer ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "numbering"@en ;
+        sh:node          shacl-ep:numbering-Node ;
+        sh:nodeKind      sh:Literal ;
+        sh:path          epvoc:numbering ;
+        epvoc:variant    ta-ann-ameubudg-core:Work-TA-ANN-AmendmentBudgetEuDraft_numbering .
+
+ta:Expression_title  owl:versionInfo  "3.0.0" ;
+        sh:datatype      rdf:langString ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "title"@en ;
+        sh:nodeKind      sh:Literal ;
+        sh:path          eli:title ;
+        epvoc:variant    ta-cor-lg:Expression_title , ta-ann-lg:Expression_title , ta-lg:Expression_title , tc-lg:Expression_title .
+
+ta:Work-TC_isAboutDirectoryCode
+        owl:versionInfo  "3.0.0" ;
+        sh:minCount      0 ;
+        sh:name          "is about directory code"@en ;
+        sh:node          shacl-ep:Concept-DirEuLegalAct-Node ;
+        sh:nodeKind      sh:IRI ;
+        sh:path          epvoc:isAboutDirectoryCode ;
+        epvoc:variant    descriptors:Work_isAboutDirectoryCode .
+
+ta:Work-TA-COR_number
+        owl:versionInfo  "2.3.0" ;
+        sh:datatype      xsd:string ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "number"@en ;
+        sh:node          shacl-ep:number-Work-Addendum-Node ;
+        sh:nodeKind      sh:Literal ;
+        sh:path          eli:number ;
+        epvoc:variant    ta-cor-core:Work-TA-COR_number .
+
+ta:Work-TA-COR_title  owl:versionInfo  "3.0.0" ;
+        sh:datatype      rdf:langString ;
+        sh:minCount      1 ;
+        sh:name          "title"@en ;
+        sh:nodeKind      sh:Literal ;
+        sh:path          dcterms:title ;
+        epvoc:variant    ta-cor-lg:Work-TA-COR_title .
+
+ta:Work-TC_is_derivative_of
+        owl:versionInfo  "3.0.0" ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "is derivative of"@en ;
+        sh:node          shacl-ep:Work-TA-Node ;
+        sh:nodeKind      sh:IRI ;
+        sh:path          eli:is_derivative_of ;
+        epvoc:variant    tc-core:Work-TC_is_derivative_of .
+
+ta:Work-TA-ANN-AmendmentBudgetEuDraft_label
+        owl:versionInfo  "3.0.0" ;
+        sh:datatype      xsd:string ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "label"@en ;
+        sh:node          shacl-ep:label-Work-TA-ANN-Node ;
+        sh:nodeKind      sh:Literal ;
+        sh:path          rdfs:label ;
+        epvoc:variant    ta-ann-ameubudg-core:Work-TA-ANN-AmendmentBudgetEuDraft_label .
+
+ta:Work-TA_date_document
+        owl:versionInfo  "1.1" ;
+        sh:datatype      xsd:date ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "date document"@en ;
+        sh:node          shacl-ep:dateEP-Node ;
+        sh:nodeKind      sh:Literal ;
+        sh:path          eli:date_document ;
+        epvoc:variant    ta-core:Work-TA_date_document .
+
+ta:Work-TA_inversePath_corrects
+        owl:versionInfo  "3.0.0" ;
+        sh:description   "In JSON-LD, \"inverse_corrects\" property will be provided, when a root target is TEXT_ADOPTED"@en ;
+        sh:minCount      0 ;
+        sh:name          "inverse corrects"@en ;
+        sh:node          ta:Work-TA-COR ;
+        sh:nodeKind      sh:IRI ;
+        sh:path          [ sh:inversePath  eli:corrects ] ;
+        epvoc:variant    pv-corrigendum:Work-TA-COR_corrects .
+
+ta:Work-TA-ANN-AmendmentBudgetEuDraft
+        rdf:type              sh:NodeShape ;
+        rdfs:comment          "This node shape represents a subset of eli:Work"@en ;
+        rdfs:label            "Amendment Budget EU draft"@en ;
+        owl:versionInfo       "3.0.0" ;
+        skos:example          "https://data.europarl.europa.eu/eli/dl/doc/TA-9-2021-10-21-ANN01" ;
+        sh:closed             true ;
+        sh:ignoredProperties  ( rdf:type ) ;
+        sh:minCount           0 ;
+        sh:node               shacl-ep:Work-TA-ANN-Node ;
+        sh:nodeKind           sh:IRI ;
+        sh:order              3 ;
+        sh:property           ta:Work-TA-ANN-AmendmentBudgetEuDraft_work_type , ta:Work-TA-ANN-AmendmentBudgetEuDraft_date_document , ta:Work-TA-ANN-AmendmentBudgetEuDraft_type , ta:Work-TA-ANN-AmendmentBudgetEuDraft_numbering , ta:Work-TA-ANN-AmendmentBudgetEuDraft_is_realized_by , ta:Work-TA-ANN-AmendmentBudgetEuDraft_identifierYear , ta:Work-TA-ANN-AmendmentBudgetEuDraft_publisher , ta:Work-TA-ANN-AmendmentBudgetEuDraft_inversePath_created_a_realization_of , ta:Work-TA-ANN-AmendmentBudgetEuDraft_number , ta:Work-TA-ANN-AmendmentBudgetEuDraft_label , ta:Work-TA-ANN-AmendmentBudgetEuDraft_parliamentary_term , ta:Work-TA-ANN-AmendmentBudgetEuDraft_title , ta:Work-TA-ANN-AmendmentBudgetEuDraft_identifier ;
+        sh:sparql             shacl-ep:Constraint-doc-URI-identifier ;
+        sh:target             ta:Work-TA-ANN-AmendmentBudgetEuDraft-target ;
+        shacl-play:isRootOf   ta: .
+
+ta:Work-TA_is_realized_by
+        owl:versionInfo  "3.0.0" ;
+        sh:minCount      0 ;
+        sh:name          "is realized by"@en ;
+        sh:node          ta:Expression ;
+        sh:nodeKind      sh:IRI ;
+        sh:path          eli:is_realized_by ;
+        epvoc:variant    ta-lg:Work-TA_is_realized_by .
+
+ta:Work-TA_label  owl:versionInfo  "2.3.0" ;
+        sh:datatype      xsd:string ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "label"@en ;
+        sh:node          shacl-ep:label-Work-TA-Node ;
+        sh:nodeKind      sh:Literal ;
+        sh:path          rdfs:label ;
+        epvoc:variant    ta-core:Work-TA_label .
+
+ta:Expression_is_embodied_by
+        owl:versionInfo  "3.0.0" ;
+        sh:minCount      0 ;
+        sh:name          "is embodied by"@en ;
+        sh:node          ta:Manifestation ;
+        sh:nodeKind      sh:IRI ;
+        sh:path          eli:is_embodied_by ;
+        epvoc:variant    ta-format:Expression_is_embodied_by , ta-ann-format:Expression_is_embodied_by , tc-format:Expression_is_embodied_by , ta-cor-format:Expression_is_embodied_by .
+
+ta:     rdf:type                 adms:Asset , owl:Ontology , sh:ShapesGraph ;
+        rdfs:label               "Adopted texts dataset description"@en ;
+        dc:type                  "DUMP" , "API" ;
+        dcterms:conformsTo       <https://www.w3.org/TR/shacl> ;
+        dcterms:created          "2022-11-18"^^xsd:date ;
+        dcterms:creator          <https://publications.europa.eu/resource/authority/corporate-body/EP> ;
+        dcterms:dateCopyrighted  "2022"^^xsd:gYear ;
+        dcterms:description      "This Dataset Description is a subset of the general ELI-EP application profile and it includes classes and properties used in Adopted texts datasets. Descriptions of classes and properties can be found in ELI-EP application profile."@en ;
+        dcterms:license          <https://creativecommons.org/licenses/by/4.0/> ;
+        dcterms:modified         "2026-11-10T00:00:00.000Z"^^xsd:dateTime ;
+        dcterms:publisher        <https://publications.europa.eu/resource/authority/corporate-body/EP> ;
+        dcterms:rigthsHolder     <https://publications.europa.eu/resource/authority/corporate-body/EURUN> ;
+        dcterms:title            "Adopted texts dataset description"@en ;
+        dcterms:type             <https://publications.europa.eu/resource/authority/dataset-type/DSCRP_SERV> ;
+        owl:imports              <https://data.europarl.europa.eu/def/shacl-ep> ;
+        owl:versionIRI           ta: ;
+        owl:versionInfo          "3.0.0" ;
+        adms:status              <https://publications.europa.eu/resource/authority/dataset-status/COMPLETED> ;
+        adms:versionNotes        "3.0.0 - 2026-11-10 \n- (rfc) change minCount=0 for eli-dl:adopts (use case: TA-10-2024-0046)\n- (info) improve template: add shacl-play:isRootOf\n- (rfc) ta:Work-TA-COR becomes also a root target for APIs\n- (rfc) added lable for TA-ANN\n- (new) add epvoc:relatedToProcess on TA/TC\n- (rfc) rdfs:label and skos:notation on TA-COR\n- (bug) correct cardinalities for eli:alternative\n- (info) add min/maxCount to classes; add target for validation purposes\n- (info) move all values in sh:hasValue in sh:in\n- (rfc) add sh:node (remove pattern) for \"eli:is_exemplified_by\"\n- (rfc) remove property \"dcterms:creator\" from each shape\n- (rfc) change epvoc:identifierYear sh:datatype from xsd:string to xsd:integer\n- (rfc) add [sh:inversePath eli-dl:decided_on_a_realization_of] for node Work-TA-COR\n- (bug) cardinality eli:title (eli:Expression) -> [1,1]\n- (new) add Work-TC\n- (info) shacl template improvement, integrating sh:maxCount^^xsd:integer(ignoreIf=\"n\"), and (separator=\",\" wrapper=\"sh:or\") for sh:datatype, sh:node andsh:class\n\n2.5.0 - 2025-07-22 - 2025-02-27\n- (rfc) added sh:in for Manifestation iana values\n- (info) Integrated shacl-ep\n- (bug) correct sh:hasValue for eli:work_type of ta:Work-TA-ANN-AmendmentBudgetEuDraft\n- (new) add inverse eli-dl:answers_to for ta:Work-TA\n- (info) add missing prefixes, owl:imports (shacl-ep), new column sh:node in classes tab\n- (rfc) remove eli:is_consolidated_by\n- (new) add eli:refers_to\n- (info) rename shapes\n\n2.3.0 - 2025-01-23 (minor/patch)\n- (new) add inverse eli:is_annex_of for ta:AdoptedTextWork\n\n2.3.0 - 2024-10-26 (minor/patch)\n- (rfc) change wrong sh:datatype for epvoc:numbering (previously xsd:string) \n- (new) add eli:number\n- (info) added regex pattern to local-ids of URIs, also to some properties\n- (info) added missing cardinalities\n- (info) added sh:hasValue, sh:in\n- (info) add shacl-play:background-color\n- (info) rename some shapes for background-colour formula\n\n2.1.0 - 2024-03-21\n- (new) new shapes (document types) BUDGET_EP_DRAFT and AMENDMENT_BUDGET_EU_DRAFT \n- (new) extended scope for [sh:inversePath eli-dl:created_a_realization_of] to retrieve not only ta:ProcessReference, but also ta:PlenarySittingActivityReference\n- (rfc) eli:work_type[eli:WorkType] values based on EP taxonomy ep-document-types (TEXT_ADOPTED, CORRIGENDUM) and not EU AT (op-aut:resource-type)\n- (rfc) dcterms:creator and dcterms:publisher (value EU_PARLIAMENT) based on org-ep data and not EU AT (op-aut:corporate-body)\n- (rfc) change of JSON key using \"inverse_\" (impact on api/v2 only)\n- (rfc) add ta:ProcessReference, ta:DecisionReference, ta:PlenarySittingActivityReference (no impact on data, only for documentation purpose)\n\n1.5.0 - 2023-12-07\n- (new) [sh:inversePath eli-dl:decided_on_a_realization_of]\n\n1.3.0 - 2023-09-26\n- (new) dcterms:creator\n\n1.1 - 2023-04-12\n- (new) object properties: eli-dl:adopts, epvoc:isAboutSubjectMatter, epvoc:isAboutDirectoryCode\n- (new) inverse object (from eli-dl:Process) property eli-dl:created_a_realization_of\n- (update) change of sh:datatype for eli:date_document from xsd:dateTime to xsd:date\n- (update) ta:Corrigendum do not have the same properties as ta:AdoptedText\n- (update) remove controlled vocabularies or other enrichment shapes, as this data will not be provided in dumps. Yet, it will be somehow provded via APIs.\n- (new) add sh:pattern and skos:example in properties. \n- (new) prefix file-type, op-aut\n- (new) add owl:versionInfo for classes and properties"@en ;
+        dcat:distribution        [ dcterms:format    <https://www.iana.org/assignments/media-types/text/turtle> ;
+                                   dcat:downloadURL  <https://europarl.github.io/eli-ep/3.0.0/dsd/adopted-texts/eli-ep_adopted-texts.shacl.ttl>
+                                 ] .
+
+shacl-ep:Constraint-Manifestation_is_exemplified_by_format
+        rdf:type             sh:SPARQLConstraint ;
+        dcterms:description  "The value of eli:is_exemplified_by must be consistent with the URI of the Manifestation (the part after \"/distribution/doc\" must be consistent with the part after the \"/eli/dl/doc/\" part of the Manifestation URI)"@en .
+
+ta:Work-TA-COR_identifier
+        owl:versionInfo    "1.0" ;
+        sh:datatype        xsd:string ;
+        sh:maxCount        1 ;
+        sh:minCount        1 ;
+        sh:name            "identifier"@en ;
+        sh:node            shacl-ep:identifier-Work-TA-COR-Node ;
+        sh:nodeKind        sh:Literal ;
+        sh:path            dcterms:identifier ;
+        shui:propertyRole  shui:IDRole ;
+        epvoc:variant      ta-cor-core:Work-TA-COR_identifier .
+
+ta:Work-TA_isAboutSubjectMatter
+        owl:versionInfo  "3.0.0" ;
+        sh:minCount      0 ;
+        sh:name          "is about subject matter"@en ;
+        sh:node          shacl-ep:Concept-SubjectMatter-Node ;
+        sh:nodeKind      sh:IRI ;
+        sh:path          epvoc:isAboutSubjectMatter ;
+        epvoc:variant    descriptors:Work_isAboutSubjectMatter .
+
+ta:Work-TA_type  owl:versionInfo  "3.0.0" ;
+        sh:in            [ rdf:type   rdf:List ;
+                           rdf:first  eli:Work ;
+                           rdf:rest   ()
+                         ] ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "type"@en ;
+        sh:path          rdf:type ;
+        epvoc:variant    ta-core:Work-TA_type .
+
+ta:Work-TA-ANN-BudgetEpDraft_is_realized_by
+        owl:versionInfo  "3.0.0" ;
+        sh:minCount      1 ;
+        sh:name          "is realized by"@en ;
+        sh:node          ta:Expression ;
+        sh:nodeKind      sh:IRI ;
+        sh:path          eli:is_realized_by ;
+        epvoc:variant    ta-ann-lg:Work-TA-ANN_is_realized_by .
+
+ta:Work-TA-ANN-BudgetEpDraft_number
+        owl:versionInfo  "2.3.0" ;
+        sh:datatype      xsd:string ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "number"@en ;
+        sh:node          shacl-ep:number-Work-Addendum-Node ;
+        sh:nodeKind      sh:Literal ;
+        sh:path          eli:number ;
+        epvoc:variant    ta-ann-epbudg-core:Work-TA-ANN-BudgetEpDraft_number .
+
+ta:Work-TA_is_about  owl:versionInfo  "3.0.0" ;
+        sh:minCount      0 ;
+        sh:name          "is about"@en ;
+        sh:node          shacl-ep:Concept-Eurovoc-Node ;
+        sh:nodeKind      sh:IRI ;
+        sh:path          eli:is_about ;
+        epvoc:variant    descriptors:Work_is_about .
+
+ta:Work-TA-COR_label  owl:versionInfo  "3.0.0" ;
+        sh:datatype      xsd:string ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "label"@en ;
+        sh:node          shacl-ep:label-Work-TA-COR-Node ;
+        sh:nodeKind      sh:Literal ;
+        sh:path          rdfs:label ;
+        epvoc:variant    ta-cor-core:Work-TA-COR_label .
+
+ta:Work-TA-COR-target
+        sh:select  "PREFIX eli: <http://data.europa.eu/eli/ontology#>\nSELECT ?this\nWHERE {\n ?this eli:work_type <https://data.europarl.europa.eu/def/ep-document-types/CORRIGENDUM>.\n}" .
+
+ta:Work-TA-ANN-BudgetEpDraft_parliamentary_term
+        owl:versionInfo  "2.1.0" ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "parliamentary term"@en ;
+        sh:node          shacl-ep:ParliamentaryTerm-Node ;
+        sh:nodeKind      sh:IRI ;
+        sh:path          eli-dl:parliamentary_term ;
+        epvoc:variant    ta-ann-epbudg-core:Work-TA-ANN-BudgetEpDraft_parliamentary_term .
+
+ta:Expression_language
+        owl:versionInfo  "2.3.0" ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "language"@en ;
+        sh:node          shacl-ep:LinguisticSystem-Node ;
+        sh:nodeKind      sh:IRI ;
+        sh:path          eli:language ;
+        epvoc:variant    ta-cor-lg:Expression_language , ta-lg:Expression_language , ta-ann-lg:Expression_language , tc-lg:Expression_language .
+
+ta:Work-TA-ANN-BudgetEpDraft_type
+        owl:versionInfo  "3.0.0" ;
+        sh:in            [ rdf:type   rdf:List ;
+                           rdf:first  eli:Work ;
+                           rdf:rest   ()
+                         ] ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "type"@en ;
+        sh:path          rdf:type ;
+        epvoc:variant    ta-ann-epbudg-core:Work-TA-ANN-BudgetEpDraft_type .
+
+ta:Work-TC_isAboutSubjectMatter
+        owl:versionInfo  "3.0.0" ;
+        sh:minCount      0 ;
+        sh:name          "is about subject matter"@en ;
+        sh:node          shacl-ep:Concept-SubjectMatter-Node ;
+        sh:nodeKind      sh:IRI ;
+        sh:path          epvoc:isAboutSubjectMatter ;
+        epvoc:variant    descriptors:Work_isAboutSubjectMatter .
+
+ta:Work-TC_identifierYear
+        owl:versionInfo  "3.0.0" ;
+        sh:datatype      xsd:integer ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "identifier year"@en ;
+        sh:node          shacl-ep:yearEP-Node ;
+        sh:nodeKind      sh:Literal ;
+        sh:path          epvoc:identifierYear ;
+        epvoc:variant    tc-core:Work-TC_identifierYear .
+
+ta:Work-TA-ANN-AmendmentBudgetEuDraft_type
+        owl:versionInfo  "3.0.0" ;
+        sh:in            [ rdf:type   rdf:List ;
+                           rdf:first  eli:Work ;
+                           rdf:rest   ()
+                         ] ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "type"@en ;
+        sh:path          rdf:type ;
+        epvoc:variant    ta-ann-ameubudg-core:Work-TA-ANN-AmendmentBudgetEuDraft_type .
+
+ta:Manifestation_issued
+        owl:versionInfo  "1.0" ;
+        sh:datatype      xsd:dateTime ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "issued"@en ;
+        sh:node          shacl-ep:dateTimeEP-TimeZone-Node ;
+        sh:nodeKind      sh:Literal ;
+        sh:path          dcterms:issued ;
+        epvoc:variant    ta-ann-format:Manifestation_issued , ta-format:Manifestation_issued , ta-cor-format:Manifestation_issued , tc-format:Manifestation_issued .
+
+ta:Work-TC_epNumber  owl:versionInfo  "3.0.0" ;
+        sh:datatype      xsd:string ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "ep number"@en ;
+        sh:node          shacl-ep:epNumber-Node ;
+        sh:nodeKind      sh:Literal ;
+        sh:path          epvoc:epNumber ;
+        epvoc:variant    tc-core:Work-TC_epNumber .
+
+ta:Manifestation_byteSize
+        owl:versionInfo  "2.3.0" ;
+        sh:datatype      xsd:long ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "byte size"@en ;
+        sh:nodeKind      sh:Literal ;
+        sh:path          epvoc:byteSize ;
+        epvoc:variant    ta-ann-format:Manifestation_byteSize , ta-format:Manifestation_byteSize , tc-format:Manifestation_byteSize , ta-cor-format:Manifestation_byteSize .
+
+ta:Work-TA-ANN-BudgetEpDraft-target
+        sh:select  "PREFIX eli: <http://data.europa.eu/eli/ontology#>\nPREFIX dcterms: <http://purl.org/dc/terms/>\nSELECT ?this\nWHERE {\n ?this eli:work_type <https://data.europarl.europa.eu/def/ep-document-types/BUDGET_EP_DRAFT>.\n ?this dcterms:publisher ?o .\n}" .
+
+ta:Work-TA-ANN-AmendmentBudgetEuDraft_parliamentary_term
+        owl:versionInfo  "2.1.0" ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "parliamentary term"@en ;
+        sh:node          shacl-ep:ParliamentaryTerm-Node ;
+        sh:nodeKind      sh:IRI ;
+        sh:path          eli-dl:parliamentary_term ;
+        epvoc:variant    ta-ann-ameubudg-core:Work-TA-ANN-AmendmentBudgetEuDraft_parliamentary_term .
+
+ta:Work-TA_inversePath_decided_on_a_realization_of
+        owl:versionInfo  "2.5.0" ;
+        sh:minCount      0 ;
+        sh:name          "inverse decided on a realization of"@en ;
+        sh:node          shacl-ep:Decision-DCPL-Node ;
+        sh:nodeKind      sh:IRI ;
+        sh:path          [ sh:inversePath  eli-dl:decided_on_a_realization_of ] ;
+        epvoc:variant    proc-ta:DecisionDCPL_decided_on_a_realization_of , ta-proc:DecisionDCPL_decided_on_a_realization_of .
+
+ta:Work-TA_inversePath_refers_to
+        owl:versionInfo  "3.0.0" ;
+        sh:minCount      0 ;
+        sh:name          "inverse refers to"@en ;
+        sh:nodeKind      sh:IRI ;
+        sh:or            [ rdf:type   rdf:List ;
+                           rdf:first  [ sh:node  shacl-ep:WorkSubdivision-PV-ITM-L2-Node ] ;
+                           rdf:rest   ( [ sh:node  shacl-ep:WorkSubdivision-PV-ITM-L1-Node ]
+                                      )
+                         ] ;
+        sh:path          [ sh:inversePath  eli:refers_to ] ;
+        epvoc:variant    ta-cor-core:Work-TA-COR_refers_to .
+
+ta:Work-TA-COR_identifierYear
+        owl:versionInfo  "3.0.0" ;
+        sh:datatype      xsd:integer ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "identifier year"@en ;
+        sh:node          shacl-ep:yearEP-Node ;
+        sh:nodeKind      sh:Literal ;
+        sh:path          epvoc:identifierYear ;
+        epvoc:variant    ta-cor-core:Work-TA-COR_identifierYear .
+
+ta:Work-TA-COR_notation_publicRegister
+        owl:versionInfo  "3.0.0" ;
+        sh:datatype      epvoc:publicRegister ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "notation"@en ;
+        sh:node          shacl-ep:notation-publicRegister-Work-TA-Node ;
+        sh:nodeKind      sh:Literal ;
+        sh:path          skos:notation ;
+        epvoc:variant    ta-cor-core:Work-TA-COR_notation_publicRegister .
+
+ta:Work-TA_adopts  owl:versionInfo  "3.0.0" ;
+        sh:description   "1) with\n2) without TA-10-2024-0046 (PV-10-2024-11-27_EN.html#pvitem6)"@en ;
+        sh:minCount      0 ;
+        sh:name          "adopts"@en ;
+        sh:nodeKind      sh:IRI ;
+        sh:or            [ rdf:type   rdf:List ;
+                           rdf:first  [ sh:node  shacl-ep:Work-A-Node ] ;
+                           rdf:rest   ( [ sh:node  shacl-ep:Work-B-Node ]
+                                        [ sh:node  shacl-ep:Work-C-Node ]
+                                        [ sh:node  shacl-ep:Work-RC-Node ]
+                                      )
+                         ] ;
+        sh:path          eli-dl:adopts ;
+        epvoc:variant    ta-core:Work-TA_adopts .
+
+ta:Work-TA-ANN-AmendmentBudgetEuDraft_inversePath_created_a_realization_of
+        owl:versionInfo  "3.0.0" ;
+        sh:minCount      0 ;
+        sh:name          "inverse created a realization of"@en ;
+        sh:nodeKind      sh:IRI ;
+        sh:or            [ rdf:type   rdf:List ;
+                           rdf:first  [ sh:node  shacl-ep:Activity-PVCRE-ITM-L1-Node ] ;
+                           rdf:rest   ( [ sh:node  shacl-ep:Activity-PVCRE-ITM-L2-Node ]
+                                      )
+                         ] ;
+        sh:path          [ sh:inversePath  eli-dl:created_a_realization_of ] ;
+        epvoc:variant    pv-mtg:Activity-PVCRE-ITM-L1_created_a_realization_of .
+
+ta:Work-TC_is_about  owl:versionInfo  "3.0.0" ;
+        sh:minCount      0 ;
+        sh:name          "is about"@en ;
+        sh:node          shacl-ep:Concept-Eurovoc-Node ;
+        sh:nodeKind      sh:IRI ;
+        sh:path          eli:is_about ;
+        epvoc:variant    descriptors:Work_is_about .
+
+ta:Work-TC-target  sh:select  "PREFIX eli: <http://data.europa.eu/eli/ontology#>\nPREFIX dcterms: <http://purl.org/dc/terms/>\nSELECT ?this\nWHERE {\n ?this eli:work_type <https://data.europarl.europa.eu/def/ep-document-types/CONSOLIDATED_TEXT>.\n ?this dcterms:publisher ?o .\n}" .
+
+ta:Work-TC_title  owl:versionInfo  "3.0.0" ;
+        sh:datatype      rdf:langString ;
+        sh:minCount      1 ;
+        sh:name          "title"@en ;
+        sh:nodeKind      sh:Literal ;
+        sh:path          dcterms:title ;
+        epvoc:variant    tc-lg:Work-TC_title .
+
+ta:Manifestation  rdf:type    sh:NodeShape ;
+        rdfs:comment          "This node shape represents a subset of eli:Manifestation"@en ;
+        rdfs:label            "Manifestation"@en ;
+        owl:versionInfo       "3.0.0" ;
+        skos:example          "https://data.europarl.europa.eu/eli/dl/doc/TA-9-2021-0362/en/pdf" ;
+        sh:closed             true ;
+        sh:ignoredProperties  ( rdf:type ) ;
+        sh:minCount           1 ;
+        sh:node               shacl-ep:Manifestation-ISO2-Node ;
+        sh:nodeKind           sh:IRI ;
+        sh:order              7 ;
+        sh:property           ta:Manifestation_byteSize , ta:Manifestation_type , ta:Manifestation_is_exemplified_by , ta:Manifestation_issued , ta:Manifestation_format , ta:Manifestation_media_type ;
+        sh:sparql             shacl-ep:Constraint-URI-Manifestation-Expression , shacl-ep:Constraint-Manifestation_is_exemplified_by_format , shacl-ep:Constraint-Manifestation_is_exemplified_by ;
+        sh:targetClass        eli:Manifestation .
+
+ta:Expression  rdf:type       sh:NodeShape ;
+        rdfs:comment          "This node shape represents a subset of eli:Expression"@en ;
+        rdfs:label            "Expression"@en ;
+        owl:versionInfo       "3.0.0" ;
+        skos:example          "https://data.europarl.europa.eu/eli/dl/doc/TA-9-2021-0362/en" ;
+        sh:closed             true ;
+        sh:ignoredProperties  ( rdf:type ) ;
+        sh:minCount           1 ;
+        sh:node               shacl-ep:Expression-ISO2-Node ;
+        sh:nodeKind           sh:IRI ;
+        sh:order              6 ;
+        sh:property           ta:Expression_title_alternative , ta:Expression_is_embodied_by , ta:Expression_language , ta:Expression_title , ta:Expression_type ;
+        sh:sparql             shacl-ep:Constraint-URI-Expression-Work ;
+        sh:targetClass        eli:Expression .
+
+ta:Work-TA-COR_corrects
+        owl:versionInfo  "3.0.0" ;
+        sh:description   "In JSON-LD, \"corrects\" property will be provided, when a root target is CORRIGENDUM"@en ;
+        sh:maxCount      1 ;
+        sh:minCount      0 ;
+        sh:name          "corrects"@en ;
+        sh:node          shacl-ep:Work-TA-Node ;
+        sh:nodeKind      sh:IRI ;
+        sh:path          eli:corrects ;
+        epvoc:variant    pv-corrigendum:Work-TA-COR_corrects .
+
+ta:Work-TA-ANN-AmendmentBudgetEuDraft_identifierYear
+        owl:versionInfo  "3.0.0" ;
+        sh:datatype      xsd:integer ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "identifier year"@en ;
+        sh:node          shacl-ep:yearEP-Node ;
+        sh:nodeKind      sh:Literal ;
+        sh:path          epvoc:identifierYear ;
+        epvoc:variant    ta-ann-ameubudg-core:Work-TA-ANN-AmendmentBudgetEuDraft_identifierYear .
+
+ta:Work-TC_is_realized_by
+        owl:versionInfo  "3.0.0" ;
+        sh:minCount      0 ;
+        sh:name          "is realized by"@en ;
+        sh:node          ta:Expression ;
+        sh:nodeKind      sh:IRI ;
+        sh:path          eli:is_realized_by ;
+        epvoc:variant    tc-lg:Work-TC_is_realized_by .
+
+ta:Work-TA-ANN-AmendmentBudgetEuDraft_publisher
+        owl:versionInfo  "3.0.0" ;
+        sh:in            [ rdf:type   rdf:List ;
+                           rdf:first  ep-org:EU_PARLIAMENT ;
+                           rdf:rest   ()
+                         ] ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "publisher"@en ;
+        sh:node          shacl-ep:Organization-Node ;
+        sh:nodeKind      sh:IRI ;
+        sh:path          dcterms:publisher ;
+        epvoc:variant    ta-ann-ameubudg-core:Work-TA-ANN-AmendmentBudgetEuDraft_publisher .
+
+ta:Work-TA-ANN-AmendmentBudgetEuDraft_number
+        owl:versionInfo  "2.3.0" ;
+        sh:datatype      xsd:string ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "number"@en ;
+        sh:node          shacl-ep:number-Work-Addendum-Node ;
+        sh:nodeKind      sh:Literal ;
+        sh:path          eli:number ;
+        epvoc:variant    ta-ann-ameubudg-core:Work-TA-ANN-AmendmentBudgetEuDraft_number .
+
+ta:Work-TA-ANN-AmendmentBudgetEuDraft_work_type
+        owl:versionInfo  "3.0.0" ;
+        sh:in            [ rdf:type   rdf:List ;
+                           rdf:first  ep-document-types:AMENDMENT_BUDGET_EU_DRAFT ;
+                           rdf:rest   ()
+                         ] ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "work type"@en ;
+        sh:node          shacl-ep:WorkType-Node ;
+        sh:nodeKind      sh:IRI ;
+        sh:path          eli:work_type ;
+        epvoc:variant    ta-ann-ameubudg-core:Work-TA-ANN-AmendmentBudgetEuDraft_work_type .
+
+ta:Work-TC_identifier
+        owl:versionInfo    "3.0.0" ;
+        skos:example       "TC1-COD-2010-0362" ;
+        sh:datatype        xsd:string ;
+        sh:maxCount        1 ;
+        sh:minCount        1 ;
+        sh:name            "identifier"@en ;
+        sh:node            shacl-ep:identifier-Work-TC-Node ;
+        sh:nodeKind        sh:Literal ;
+        sh:path            dcterms:identifier ;
+        shui:propertyRole  shui:IDRole ;
+        epvoc:variant      tc-core:Work-TC_identifier .
+
+ta:Work-TA_notation_publicRegister
+        owl:versionInfo  "2.3.0" ;
+        sh:datatype      epvoc:publicRegister ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "notation"@en ;
+        sh:node          shacl-ep:notation-publicRegister-Work-TA-Node ;
+        sh:nodeKind      sh:Literal ;
+        sh:path          skos:notation ;
+        epvoc:variant    ta-core:Work-TA_notation_publicRegister .
+
+ta:Work-TA-COR_inversePath_decided_on_a_realization_of
+        owl:versionInfo  "3.0.0" ;
+        sh:minCount      0 ;
+        sh:name          "inverse decided on a realization of"@en ;
+        sh:node          shacl-ep:Activity-PVCRE-ITM-L1-Node ;
+        sh:nodeKind      sh:IRI ;
+        sh:path          [ sh:inversePath  eli-dl:decided_on_a_realization_of ] ;
+        epvoc:variant    pv-mtg:Activity-PVCRE-ITM-L1_decided_on_a_realization_of .
+
+ta:Work-TC_label  owl:versionInfo  "3.0.0" ;
+        sh:datatype      xsd:string ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "label"@en ;
+        sh:node          shacl-ep:label-Work-TC-Node ;
+        sh:nodeKind      sh:Literal ;
+        sh:path          rdfs:label ;
+        epvoc:variant    tc-core:Work-TC_label .
+
+ta:Manifestation_is_exemplified_by
+        owl:versionInfo  "3.0.0" ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "is exemplified by"@en ;
+        sh:node          shacl-ep:IsExemplifiedBy-Node ;
+        sh:nodeKind      sh:IRI ;
+        sh:path          eli:is_exemplified_by ;
+        epvoc:variant    ta-ann-format:Manifestation_is_exemplified_by , ta-cor-format:Manifestation_is_exemplified_by , ta-format:Manifestation_is_exemplified_by , tc-format:Manifestation_is_exemplified_by .
+
+ta:Work-TC_relatedToProcess
+        owl:versionInfo  "3.0.0" ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "related to process"@en ;
+        sh:node          shacl-ep:Process-Node ;
+        sh:nodeKind      sh:IRI ;
+        sh:path          epvoc:relatedToProcess ;
+        epvoc:variant    tc-core:Work-TC_relatedToProcess .
+
+ta:Work-TA_epNumber  owl:versionInfo  "2.3.0" ;
+        sh:datatype      xsd:string ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "ep number"@en ;
+        sh:node          shacl-ep:epNumber-Node ;
+        sh:nodeKind      sh:Literal ;
+        sh:path          epvoc:epNumber ;
+        epvoc:variant    ta-core:Work-TA_epNumber .
+
+ta:Work-TA-ANN-BudgetEpDraft_title
+        owl:versionInfo  "3.0.0" ;
+        sh:datatype      rdf:langString ;
+        sh:minCount      1 ;
+        sh:name          "title"@en ;
+        sh:nodeKind      sh:Literal ;
+        sh:path          dcterms:title ;
+        epvoc:variant    ta-ann-lg:Work-TA-ANN_title .
+
+ta:Work-TA-COR_is_realized_by
+        owl:versionInfo  "3.0.0" ;
+        sh:minCount      0 ;
+        sh:name          "is realized by"@en ;
+        sh:node          ta:Expression ;
+        sh:nodeKind      sh:IRI ;
+        sh:path          eli:is_realized_by ;
+        epvoc:variant    ta-cor-lg:Work-TA-COR_is_realized_by .
+
+ta:Manifestation_type
+        owl:versionInfo  "3.0.0" ;
+        sh:in            [ rdf:type   rdf:List ;
+                           rdf:first  eli:Manifestation ;
+                           rdf:rest   ()
+                         ] ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "type"@en ;
+        sh:nodeKind      sh:IRI ;
+        sh:path          rdf:type ;
+        epvoc:variant    ta-ann-format:Manifestation_type , ta-format:Manifestation_type , ta-cor-format:Manifestation_type , tc-format:Manifestation_type .
+
+ta:Work-TA-ANN-AmendmentBudgetEuDraft_identifier
+        owl:versionInfo    "2.3.0" ;
+        sh:datatype        xsd:string ;
+        sh:maxCount        1 ;
+        sh:minCount        1 ;
+        sh:name            "identifier"@en ;
+        sh:node            shacl-ep:identifier-Work-TA-ANN-AmendmentBudgetEuDraft-Node ;
+        sh:nodeKind        sh:Literal ;
+        sh:path            dcterms:identifier ;
+        shui:propertyRole  shui:IDRole ;
+        epvoc:variant      ta-ann-ameubudg-core:Work-TA-ANN-AmendmentBudgetEuDraft_identifier .
+
+ta:Manifestation_format
+        owl:versionInfo  "1.1" ;
+        sh:description   "Remark: XML format is expected only for TEXT_ADOPTED."@en ;
+        sh:in            [ rdf:type   rdf:List ;
+                           rdf:first  file-type:DOCX ;
+                           rdf:rest   ( file-type:DOC file-type:XML file-type:PDF )
+                         ] ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "format"@en ;
+        sh:node          shacl-ep:MediaTypeOrExtent-Node ;
+        sh:nodeKind      sh:IRI ;
+        sh:path          dcterms:format ;
+        epvoc:variant    ta-ann-format:Manifestation_format , ta-cor-format:Manifestation_format , ta-format:Manifestation_format , tc-format:Manifestation_format .
+
+ta:Work-TA-ANN-AmendmentBudgetEuDraft-target
+        sh:select  "PREFIX eli: <http://data.europa.eu/eli/ontology#>\nPREFIX dcterms: <http://purl.org/dc/terms/>\nSELECT ?this\nWHERE {\n ?this eli:work_type <https://data.europarl.europa.eu/def/ep-document-types/AMENDMENT_BUDGET_EU_DRAFT>.\n ?this dcterms:publisher ?o .\n}" .
+
+ta:Work-TA-ANN-AmendmentBudgetEuDraft_date_document
+        owl:versionInfo  "2.1.0" ;
+        sh:datatype      xsd:date ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "date document"@en ;
+        sh:node          shacl-ep:dateEP-Node ;
+        sh:nodeKind      sh:Literal ;
+        sh:path          eli:date_document ;
+        epvoc:variant    ta-ann-ameubudg-core:Work-TA-ANN-AmendmentBudgetEuDraft_date_document .
+
+ta:Work-TC_type  owl:versionInfo  "3.0.0" ;
+        sh:in            [ rdf:type   rdf:List ;
+                           rdf:first  eli:Work ;
+                           rdf:rest   ()
+                         ] ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "type"@en ;
+        sh:path          rdf:type ;
+        epvoc:variant    tc-core:Work-TC_type .
+
+ta:Work-TA_inversePath_answers_to
+        owl:versionInfo  "2.5.0" ;
+        sh:minCount      0 ;
+        sh:name          "inverse answers to"@en ;
+        sh:node          shacl-ep:Work-SP-Node ;
+        sh:nodeKind      sh:IRI ;
+        sh:path          [ sh:inversePath  eli-dl:answers_to ] ;
+        epvoc:variant    sda-core:Work-ActFollowUp_answers_to .
+
+ta:Work-TC_notation_publicRegister
+        owl:versionInfo  "3.0.0" ;
+        sh:datatype      epvoc:publicRegister ;
+        sh:maxCount      1 ;
+        sh:minCount      1 ;
+        sh:name          "notation"@en ;
+        sh:node          shacl-ep:notation-publicRegister-Work-TC-Node ;
+        sh:nodeKind      sh:Literal ;
+        sh:path          skos:notation ;
+        epvoc:variant    tc-core:Work-TC_notation_publicRegister .
